@@ -1,0 +1,45 @@
+ public static void Check(string id,bool final){
+ Init(); bool ma=id=="ma";string baseline=ma?"15":"R22";
+ var policy=File.ReadAllLines("work/"+id+".policy").Select(double.Parse).ToArray();
+ 
+ var lines=File.ReadAllLines("work/"+id+".all");
+ if(final)lines=lines.Where(l=>File.ReadAllLines("work/"+id+".short").Contains(l.Split(' ')[0])).ToArray();
+ int size=lines.Length,N=final?300000:25000;
+ var opts=new System.Threading.Tasks.ParallelOptions{MaxDegreeOfParallelism=8};
+ for(int m=1;m<=2;m++){
+ int[][] f=new int[size][];
+ System.Threading.Tasks.Parallel.For(0,size,opts,i=>{
+ rng=new Random((final?963111:2222)+i+50*m);
+ var s=lines[i].Split(' ');
+ if(lines[i].Count(x=>x=='W')!=(42)||lines[i].Count(x=>x=='O')!=(7)) throw new Exception(lines[i]);
+ var a=new Plot(s[1]);
+ var row=f[i]=new int[2048];
+ for(int j=0;j<N;j++){
+ int v=a.Day(m);row[v/100%100+32*(ma?v/10000:v%100)+(0)]++;
+ }
+ });
+ double[] val=new double[2048],err=new double[2048];
+ var keys=Enumerable.Range(0,2048).Where(k=>f.Any(row=>row[k]>0)).OrderByDescending(k=>f.Max(row=>row[k])).ToArray();
+ System.Threading.Tasks.Parallel.ForEach(keys,opts,k=>{
+ rng=new Random((final?752111:21111)+k+8000*m);
+ double rate=(double)f.Max(row=>row[k])/N;
+ int runs=(final?350:70)+(int)((final?180000:26000)*rate);
+ double sum=0,sq=0;
+ for(int t=0;t<runs;t++){double v=Sim(ma,k%32,k/512,k/32%16,m,policy);sum+=v;sq+=v*v;}
+ val[k]=sum/runs;err[k]=(sq/runs-val[k]*val[k])/runs;
+ });
+ double[] scores=f.Select(row=>keys.Sum(k=>row[k]*val[k])/N).ToArray();
+ double[] noise=f.Select((row,i)=>keys.Sum(k=>row[k]*Math.Pow(val[k]-scores[i],2))/N/N).ToArray();
+ var output=new List<string>();
+ foreach(int i in Enumerable.Range(0,size).OrderByDescending(i=>scores[i])){
+ var row=f[i];double se=Math.Sqrt(noise[0]+noise[i]+keys.Sum(k=>Math.Pow((row[k]-f[0][k])/(double)N,2)*err[k]));
+ string msg=$"{id} {m} {lines[i].Split(' ')[0]} {scores[i]:F4} {scores[i]-scores[0]:F4} {1.96*se:F4} {keys.Sum(k=>row[k]*(k%32))/(double)N:F4} {keys.Sum(k=>row[k]*(k/32%16))/(double)N:F4} {keys.Sum(k=>row[k]*(k/512))/(double)N:F4}";
+ output.Add(msg);
+ }
+ File.WriteAllLines("work/"+id+""+(final?".final":".screen")+m,output);
+ }}
+}
+
+
+
+

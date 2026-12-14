@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env*
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.key
+*.pem
+.DS_Store
+/replay.txt
+/candidate*.json
+/observations*.csv
+/private/

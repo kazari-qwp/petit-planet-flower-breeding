@@ -1,0 +1,47 @@
+name: 提交花田观测
+description: 不用编程。每份表格对应一个账号一天的结果，零子代也欢迎。
+title: "[观测] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容和提交者的 GitHub 用户名会公开。请用随机代号，勿填游戏 UID、昵称或联系方式。请勿上传原图。
+        每个地块每个目标深度写一行。如有不确定项，请在备注中注明。
+  - type: input
+    id: source
+    attributes:
+      label: 账号代号
+      description: 自选 ext- 开头的小写字母与数字组合，同一游戏账号沿用同一代号。
+      placeholder: ext-mint72
+    validations:
+      required: true
+  - type: input
+    id: day
+    attributes:
+      label: 结算日期
+      placeholder: "2026-12-15"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 地块、花种、亲本配方、好友浇水次数、目标深度、子代总数、新色数
+      description: 复制也算子代。混合田共用地块名，归因不明可注明待核。只提交实测。
+      placeholder: |
+        north 冰凌花 白橙 4 1 3 1
+        south 月季 紫霞自交 2 2 0 0
+    validations:
+      required: true
+  - type: textarea
+    id: grid
+    attributes:
+      label: 结算前布局、子代位置与备注（选填）
+      description: 一行一排，点为空地，井号为障碍。请注明字母含义、颜色疑点、其他田是否触顶，若为纠错请附上原记录编号。
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开确认
+      options:
+        - label: 我有权公开这些观测，已去除个人信息，重复提交或更正已注明。
+          required: true

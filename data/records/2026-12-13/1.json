@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-13",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-main",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 2,
+          "notes": "白紫"
+        }
+      ]
+    },
+    {
+      "id": "ma-upper",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "白嫣红"
+        }
+      ]
+    }
+  ]
+}

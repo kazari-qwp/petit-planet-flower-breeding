@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "source": "ext9",
+  "plots": [
+    {
+      "id": "strip",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 11,
+          "new_color": 3,
+          "notes": "奶黄三株按色相"
+        }
+      ]
+    },
+    {
+      "id": "cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "共享白花"
+        }
+      ]
+    }
+  ]
+}

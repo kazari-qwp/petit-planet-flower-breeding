@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-13",
+  "source": "3",
+  "plots": [
+    {
+      "id": "ice",
+      "species": "ice",
+      "water": 2,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "白红"
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "species": "rose",
+      "water": 2,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "搬离墙"
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "species": "rose",
+      "water": 1,
+      "results": [
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "道路和其他花阻挡"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-14",
+  "source": "3",
+  "plots": [
+    {
+      "id": "fig3",
+      "species": "ice",
+      "water": 2,
+      "results": [
+        {
+          "depth": 1,
+          "children": 6,
+          "new_color": 1,
+          "notes": "含遮挡红色"
+        }
+      ]
+    },
+    {
+      "id": "fig4",
+      "species": "ice",
+      "water": 2,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "中心橙色已更正"
+        }
+      ]
+    },
+    {
+      "id": "fig5",
+      "species": "rose",
+      "water": 2,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "紫霞自交"
+        }
+      ]
+    }
+  ]
+}

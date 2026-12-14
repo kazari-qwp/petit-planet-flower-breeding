@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-14",
+  "source": "2",
+  "plots": [
+    {
+      "id": "fig1",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 1,
+          "notes": "奶桃按色相"
+        }
+      ]
+    },
+    {
+      "id": "fig2",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 7,
+          "new_color": 1,
+          "notes": "奶黄按色相"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "与上一行共享亲本联合拟合"
+        }
+      ]
+    }
+  ]
+}

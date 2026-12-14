@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-mint72",
+  "plots": [
+    {
+      "id": "north",
+      "species": "ice",
+      "water": 4,
+      "blocks": [["WWW", "WOW", "W.W"]],
+      "results": [
+        {"depth": 1, "children": 1, "new_color": 0, "notes": "示例，底部中央复制白色"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "source": "1",
+  "plots": [
+    {
+      "id": "fig6",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "奶桃确认"
+        }
+      ]
+    },
+    {
+      "id": "fig7",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 5,
+          "new_color": 2,
+          "notes": "嫣红两株确认"
+        }
+      ]
+    }
+  ]
+}

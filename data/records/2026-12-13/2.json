@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 6,
+          "new_color": 1,
+          "notes": "已更正奶黄"
+        }
+      ]
+    }
+  ]
+}

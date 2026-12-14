@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-14",
+  "source": "ext8",
+  "plots": [
+    {
+      "id": "top",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "左连片1右独立0"
+        }
+      ]
+    },
+    {
+      "id": "cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "四块依次1/0/1/0"
+        }
+      ]
+    },
+    {
+      "id": "blue",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 1,
+          "notes": "中心浅蓝为亲本"
+        }
+      ]
+    }
+  ]
+}
