@@ -1,0 +1,49 @@
+{
+  "source": "ext-b03",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW.",
+          "WBW.",
+          "W.W."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 1,
+          "notes": "12月16日图13，整田按图初判新色G、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "........",
+          "WWW.WWW.",
+          ".HWHWH..",
+          "WWWWWWWW",
+          ".WH.HWHW",
+          ".W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 0,
+          "notes": "12月16日图14，整田按图初判新色-、复制WWH。"
+        }
+      ]
+    }
+  ]
+}

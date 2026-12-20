@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-18",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-red",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".WWWWWWWWWWW",
+          ".E.E.E.E.E.E",
+          ".WWWWWWWWWWW",
+          ".E.E.E.E.E.E",
+          ".WWWWWWWWWWW",
+          ".E.E.E.E.E.E",
+          ".WWWWWWWWWWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 11,
+          "new_color": 0,
+          "notes": "新色 -，复制 WWWWWWWWEEE。账号1，第四行3株初判为复制嫣红。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "YYYYYYYYY",
+          ".TT.T.TT.",
+          "YYYY.YYYY"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "新色 -，复制 Y。账号1，最右花苞初判复制黄。；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

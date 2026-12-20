@@ -1,0 +1,46 @@
+{
+  "source": "ext-b02",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.WWWWWWW.WWW.W",
+          ".HWHWHWHWHWHWH.",
+          "W.W.W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 5,
+          "new_color": 2,
+          "notes": "12月16日图9+10，整田按图初判新色BB、复制WWH。核对重叠奶黄和浅蓝，合并为7株奶黄亲本"
+        }
+      ]
+    },
+    {
+      "id": "ice-base",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "O.O.O.O.O",
+          "OWOWOWOWO",
+          "OOOOOOOOO"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 0,
+          "notes": "12月16日图11，整田按图初判新色-、复制OOO。"
+        }
+      ]
+    }
+  ]
+}

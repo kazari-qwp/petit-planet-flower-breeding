@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-18",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W..W.W..W.W..W.W",
+          "WBW..WBW..WBW..WBW",
+          "WWW..WWW..WWW..WWW",
+          "..................",
+          "..................",
+          "W.W..W.W..........",
+          "WBW..WBW..........",
+          "WWW..WWW.........."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 3,
+          "new_color": 1,
+          "notes": "新色 G，复制 WW。账号2，第二排左侧按寒霜。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ice-left",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W.W.W.W",
+          "WHWHWHWHW",
+          "WHWHWHWHW",
+          "W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 5,
+          "new_color": 1,
+          "notes": "新色 B，复制 HHWW。账号2，左；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ice-right",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W.W.W.W",
+          "WHWHWHWHW",
+          "WHWHWHWHW",
+          "W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 5,
+          "new_color": 1,
+          "notes": "新色 B，复制 HHWW。账号2，右；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-19",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-red",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".WWWWWWWWWWWWW",
+          ".E.E.E.E.E.E.E",
+          ".WWWWWWWWWWWWW",
+          ".E.E.E.E.E.E.E",
+          ".WWWWWWWWWWWWW",
+          ".E.E.E.E.E.E.E",
+          ".WWWWWWWWWWWWW",
+          ".............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 12,
+          "new_color": 5,
+          "notes": "新色 TTTTT，复制 EWWEWEE。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".........",
+          "YYYYYYYYY",
+          ".TT.T.TT.",
+          "YYYYYYYYY"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 3,
+          "new_color": 2,
+          "notes": "新色 GG，复制 Y。左两株确认金色；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "source": "ext-b05",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-goldpair",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW..WWW",
+          "WBW..WBW",
+          "W.W..W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "12月16日图21，整田按图初判新色-、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW.",
+          "WBW.",
+          "W.W."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 1,
+          "notes": "12月16日图25，整田按图初判新色G、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-upper",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".........",
+          "WWWWWWWWW",
+          "WHWHWHWHW",
+          "W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 1,
+          "notes": "12月16日图22，整田按图初判新色B、复制HW。"
+        }
+      ]
+    },
+    {
+      "id": "ice-line",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".............",
+          "WWWWWWWWWWWWW",
+          "WHWHWHWHWHWHW",
+          "W.W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "12月16日图23+26，整田按图初判新色-、复制W。共同白花苞只计一次。"
+        }
+      ]
+    },
+    {
+      "id": "ice-base",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "OOO",
+          "OWO",
+          "O.O",
+          "...",
+          ".OW",
+          "OW.",
+          ".OW",
+          ".W."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 1,
+          "notes": "12月16日图24，整田按图初判新色H、复制-。花苞暂判奶黄"
+        }
+      ]
+    }
+  ]
+}

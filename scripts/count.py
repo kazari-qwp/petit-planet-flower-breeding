@@ -28,7 +28,7 @@ for w in sorted({x[3] for x in rows}):
     group=[r for r in rows if r[3]==w]
     print('water',w,'new / total',summarise(group)[:2])
     if w!=4 or capped:continue
-    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('all',group)]:
+    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('AB',[x for x in group if x[4] in ('1','2','3','4') or x[4].startswith('ext-b')]),('all',group)]:
         k,n,l=summarise(sub)
         levels=[summarise([x for x in sub if x[0]==d]) for d in (1,2,3)]
         print(label,[(a,b) for a,b,_ in levels],'shared q',round((1+k)/(2+n),6),

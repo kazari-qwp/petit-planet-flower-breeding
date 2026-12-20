@@ -1,0 +1,64 @@
+{
+  "source": "1",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ma-main",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".............",
+          "......W.WPY..",
+          "...P.PWEWPW..",
+          "...WW.WWW.Y..",
+          "...EPP.E.P...",
+          "..WWWWWWW....",
+          ".WEE..E.P....",
+          ".PWWWW.WWW...",
+          "...E..P.EPP..",
+          "..WWWW.WWW...",
+          ".WEWE.P.P....",
+          ".WPW.W.Y.....",
+          "............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 9,
+          "new_color": 2,
+          "notes": "12月16日图28，整田按图初判新色TETE、复制PWPPWWPWP。混合田分层为暂估，拟合只用全田合计。粉紫7株暂分2嫣红5紫，嫣红可能为复制。奶桃2株较清晰。"
+        },
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 2,
+          "notes": "12月16日图28，整田按图初判新色TETE、复制PWPPWWPWP。混合田分层为暂估，拟合只用全田合计。粉紫7株暂分2嫣红5紫，嫣红可能为复制。奶桃2株较清晰。"
+        }
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "......",
+          ".YYYY.",
+          "..TT..",
+          ".YYYY.",
+          "......"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "12月16日图28，整田按图初判新色-、复制YY。"
+        }
+      ]
+    }
+  ]
+}

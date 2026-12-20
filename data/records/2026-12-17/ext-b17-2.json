@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-17",
+  "source": "ext-b17-2",
+  "plots": [
+    {
+      "id": "ice-yellow",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".........",
+          "W.W...W.W",
+          "WHWWWWWHW",
+          "WWWHWHWWW",
+          "..W.W.W.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 1,
+          "notes": "新色 B，复制 WWW。含上缘白色。"
+        }
+      ]
+    }
+  ]
+}

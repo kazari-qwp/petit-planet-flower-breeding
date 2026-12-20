@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-20",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-red",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "..............",
+          ".WWWWWWWWWWWWW",
+          ".EEE.E.E.E.EEE",
+          ".WWWWWWWWWWWWW",
+          ".E.E.E.E.E.E.E",
+          ".WWWWWWWWWWWWW",
+          ".EEE.E.E.E.EEE",
+          ".WWWWWWWWWWWWW",
+          ".............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 14,
+          "new_color": 3,
+          "notes": "新色 TTT，复制 WWEEEWEWWWE。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".YYYYYYY.",
+          ".TT.T.TT.",
+          ".YY.Y.YY.",
+          ".TT.T.TT.",
+          ".YYYYYYY.",
+          "........."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 7,
+          "new_color": 1,
+          "notes": "新色 G，复制 YTTTTY。确认本田新增奶桃4株，另1株按金色暂判，位置及金色品种待核；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

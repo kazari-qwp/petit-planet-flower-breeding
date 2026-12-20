@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-17",
+  "source": "ext-b17-1",
+  "plots": [
+    {
+      "id": "ice-mix",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W.W.W.W",
+          "WHWHWHWBW",
+          "WWWWWWWWW",
+          "........."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "新色 B，复制 WW。3奶黄1浅蓝；下方白花苞按第6列。；混合田白复制按距离暂分，两深度各1株，深度比较排除"
+        },
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "混合田暂分"
+        }
+      ]
+    }
+  ]
+}

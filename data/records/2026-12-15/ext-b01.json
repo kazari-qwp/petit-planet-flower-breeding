@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-b01",
+  "plots": [
+    {
+      "id": "ice-line",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 5,
+          "new_color": 2,
+          "notes": "B类 图1 新色 HH 复制 OWW，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          ".........",
+          ".WOWOWOW.",
+          "OWOWOWOWO",
+          ".W.W.W.W."
+        ]
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "B类 图2 新色 - 复制 W，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          ".WWWWW",
+          ".WHWHW",
+          ".W.W.W"
+        ]
+      ]
+    },
+    {
+      "id": "ice-blue",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "B类 图2 新色 - 复制 W，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "WWW",
+          "WBW",
+          "W.W"
+        ]
+      ]
+    },
+    {
+      "id": "bell-pair",
+      "species": "bell",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 1,
+          "notes": "B类 图4 新色 B 复制 -，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "CCCCC",
+          "CYCYC",
+          "C.C.C"
+        ]
+      ]
+    },
+    {
+      "id": "ma-self",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "B类 图5 新色 - 复制 T，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          ".TTT",
+          ".TTT",
+          "..T."
+        ]
+      ]
+    },
+    {
+      "id": "ma-line",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "B类 图6+7 新色 - 复制 YT，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "YYYYYYYYYYYYY",
+          "YTYTYTYTYTYTY",
+          "Y.Y.Y.Y.Y.Y.Y"
+        ]
+      ]
+    }
+  ]
+}

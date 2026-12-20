@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-17",
+  "source": "ext-b17-4",
+  "plots": [
+    {
+      "id": "ice-yellow",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".........",
+          "WWWWWWWWW",
+          "H.H.H.H.H",
+          "WWWWWWWWW",
+          "HH.H.H.HH",
+          "WWWWWWWWW",
+          "........."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 8,
+          "new_color": 2,
+          "notes": "新色 BB，复制 WWWHHH。下方2株奶黄复制。"
+        }
+      ]
+    },
+    {
+      "id": "ice-orange",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 7,
+          "new_color": 2,
+          "notes": "新色 HH，复制 WWWOO。右侧长条。第3行右和第7行左初判新奶黄。"
+        }
+      ]
+    }
+  ]
+}

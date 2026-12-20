@@ -1,0 +1,174 @@
+{
+  "source": "ext-b01",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "......W",
+          "WWWWWHW",
+          "WHWHWHW",
+          "W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 0,
+          "notes": "12月16日图1，整田按图初判新色-、复制WHH。上排黄色亲本暂按奶黄。"
+        }
+      ]
+    },
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW",
+          "WBW",
+          "W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "12月16日图1，整田按图初判新色-、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-line",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".O.O.O.",
+          "WOWOWOW",
+          "WOWOWOW",
+          "W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 2,
+          "notes": "12月16日图2，整田按图初判新色HH、复制O。"
+        }
+      ]
+    },
+    {
+      "id": "bell-upper",
+      "species": "bell",
+      "water": 4,
+      "blocks": [
+        [
+          "..Y.",
+          "YPYP",
+          "YPY.",
+          "...."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "12月16日图3，整田按图初判新色F、复制P。颜色按文件名"
+        }
+      ]
+    },
+    {
+      "id": "bell-self",
+      "species": "bell",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          "WWW.WWW",
+          "WWW.WWW",
+          "WW..WW.",
+          "......."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 1,
+          "notes": "12月16日图4，整田按图初判新色P、复制WWW。最上方白复制据文件名"
+        }
+      ]
+    },
+    {
+      "id": "bell-pair",
+      "species": "bell",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          "CCCCCCC",
+          "CYCYCYC",
+          "C.C.C.C"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "12月16日图5，整田按图初判新色-、复制YY。"
+        }
+      ]
+    },
+    {
+      "id": "ma-line",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "...............",
+          "YYYYYYYYYYYYYYY",
+          "YTYTYTYTYTYTYT.",
+          "Y.Y.Y.Y.Y.Y.Y.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 2,
+          "notes": "12月16日图6+8，整田按图初判新色GG、复制-。长田按亲本朝向拼接，末端列数暂估。橙色花苞暂判焰霞，底边白风铃草归图4。"
+        }
+      ]
+    },
+    {
+      "id": "ma-self",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".TTT",
+          ".TTT",
+          ".TT.",
+          "...."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "12月16日图7，整田按图初判新色-、复制TT。"
+        }
+      ]
+    }
+  ]
+}

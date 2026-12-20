@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-20",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "....................",
+          "WWWWWWWWW..WWW......",
+          "WBWBWBWBW..WBW......",
+          "W.W.W.W.W..W.W......",
+          "....................",
+          "....................",
+          "WWWWWWWWW..WWWWWWWWW",
+          "WBWBWBWBW..WBWBWBWBW",
+          "W.W.W.W.W..W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 4,
+          "new_color": 1,
+          "notes": "新色 G，复制 WWW。不计左侧独立存放的花；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ice-yellow",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".....................",
+          ".W.W.W.W.W.W.W.W.W.W.",
+          "HWHWHWHWHWHWHWHWHWHWH",
+          ".WHWHWHWHWHWHWHWHWHW.",
+          ".W.W.W.W.W.W.W.W.W.W."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 8,
+          "new_color": 4,
+          "notes": "新色 BBBB，复制 WWHW。跨两图去重；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

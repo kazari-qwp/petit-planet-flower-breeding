@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "source": "ext-b17-3",
+  "plots": [
+    {
+      "id": "ice-blue",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W..W.W..W.W..W.W",
+          "WBW..WBW..WBW..WBW",
+          "WWW..WWW..WWW..WWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "新色 -，复制 W。第二块上方白色；其余三块零产出。"
+        }
+      ]
+    }
+  ]
+}

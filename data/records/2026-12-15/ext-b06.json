@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-b06",
+  "plots": [
+    {
+      "id": "ice-orange",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 1,
+          "notes": "B类 图23+24 新色 H 复制 WO，按图初判"
+        }
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 7,
+          "new_color": 3,
+          "notes": "B类 图22+25+26 新色 BBB 复制 HWWW，按图初判"
+        }
+      ]
+    }
+  ]
+}

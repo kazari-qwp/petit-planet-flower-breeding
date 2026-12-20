@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-b04",
+  "plots": [
+    {
+      "id": "ice-line",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 8,
+          "new_color": 2,
+          "notes": "B类 图14+15 新色 HH 复制 OOOWWW，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "....W.W.W.W.W.W..",
+          "WOWOWOWOWOWOWOWOW",
+          "WOWOWOWOWOWOWOWOW",
+          "..W..W..W.W.W..W."
+        ]
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "B类 图16 新色 B 复制 H，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "W.W.W.W.W.W",
+          "WHW.WHW.WHW",
+          "WWW.WWW.WWW"
+        ]
+      ]
+    },
+    {
+      "id": "ma-base",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 6,
+          "new_color": 2,
+          "notes": "B类 图17 新色 EE 复制 PPPW，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "...........",
+          "WPWPWPWPWP.",
+          "WPWPWPWPW..",
+          "..........."
+        ]
+      ]
+    },
+    {
+      "id": "ma-upper",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "B类 图18 新色 - 复制 E，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "WWWW",
+          ".EE.",
+          "WWWW"
+        ]
+      ]
+    }
+  ]
+}

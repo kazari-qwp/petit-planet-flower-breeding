@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "source": "3",
+  "plots": [
+    {
+      "id": "ice-red",
+      "species": "ice",
+      "water": 3,
+      "results": [
+        {
+          "depth": 1,
+          "children": 11,
+          "new_color": 2,
+          "notes": "A类 图31+34 新色 TT 复制 WWRRRRRRR，按图初判"
+        }
+      ]
+    },
+    {
+      "id": "ice-orange",
+      "species": "ice",
+      "water": 3,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "A类 图33 新色 - 复制 O，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "W.W",
+          "WOW",
+          "WWW"
+        ]
+      ]
+    },
+    {
+      "id": "rose",
+      "species": "rose",
+      "water": 3,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "A类 图32 新色 K 复制 C，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          ".....",
+          ".C.C.",
+          "CC.CC",
+          ".CCC.",
+          "CC.CC"
+        ]
+      ]
+    }
+  ]
+}

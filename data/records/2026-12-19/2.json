@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-19",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "W.W..W.W..W.W..W.W",
+          "WBW..WBW..WBW..WBW",
+          "WWW..WWW..WWW..WWW",
+          "..................",
+          "..................",
+          "W.W..W.W..WWWW....",
+          "WBW..WBW...BB.....",
+          "WWW..WWW..WWWW....",
+          ".................."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 5,
+          "new_color": 2,
+          "notes": "新色 GG，复制 BWW。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ice-top",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".W.W.W.W.W.",
+          "HWHWHWHWHWH",
+          ".WHWHWHWHW.",
+          ".W.W.W.W.W."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 2,
+          "notes": "新色 BB，复制 -。；沿用满浇假设"
+        }
+      ]
+    },
+    {
+      "id": "ice-bottom",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "............",
+          ".W.W.W.W.W..",
+          "HWHWHWHWHWH.",
+          ".WHWHWHWHW..",
+          ".W.W.W.W.W.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 7,
+          "new_color": 2,
+          "notes": "新色 BB，复制 HWWWW。阴影花苞暂判；沿用满浇假设"
+        }
+      ]
+    }
+  ]
+}

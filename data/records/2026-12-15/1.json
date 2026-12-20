@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-15",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-main",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 8,
+          "new_color": 3,
+          "notes": "A类 图29 新色 EEE 复制 PPPWW，按图初判"
+        },
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "A类 图29 新色 T 复制 E，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "............",
+          ".Y....W.WP..",
+          ".PW.WPWPWWW.",
+          ".YWEW.WP.E..",
+          "...WWP..WWW.",
+          "...PW.W.WE..",
+          "...Y.EWEW.W.",
+          "....WWWWW...",
+          "...WE..PP...",
+          "..PWWW.WWW..",
+          ".Y.WP..YP..."
+        ]
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "A类 图29 新色 - 复制 -，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "YYY",
+          "YTY",
+          "Y.Y"
+        ]
+      ]
+    }
+  ]
+}

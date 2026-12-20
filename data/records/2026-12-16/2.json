@@ -1,0 +1,66 @@
+{
+  "source": "2",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-main",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "...............",
+          "..R.R.W...W....",
+          "...WWOWO.OWH...",
+          "...HWOWOW.WWW..",
+          "..WWW..OWO.HOR.",
+          ".ROH...W.WWWW..",
+          "..WW..O.O.H.R..",
+          "..OOOWWWOWWWW..",
+          "...WW.HW..OORR.",
+          "...OO.WWRR.WW..",
+          "...W.WO..W.RR..",
+          "...OO.OWOWRWW..",
+          "..WWWRWWO.OWH..",
+          ".R.R...OW..WOW.",
+          "..............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 14,
+          "new_color": 4,
+          "notes": "12月16日图30，整田按图初判新色BHHHH、复制OWOWRRWWWWRW。混合田分层为暂估，拟合只用全田合计。奶黄与橙按色相暂分。奶黄亦可能来自复制。"
+        },
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 1,
+          "notes": "12月16日图30，整田按图初判新色BHHHH、复制OWOWRRWWWWRW。混合田分层为暂估，拟合只用全田合计。奶黄与橙按色相暂分。奶黄亦可能来自复制。"
+        }
+      ]
+    },
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          ".WWWWW.",
+          "..BWB..",
+          ".WWWWW.",
+          "......."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "12月16日图29，整田按图初判新色-、复制WB。按深色地面还原，第二行中心为白亲本。上缘残影不另计。"
+        }
+      ]
+    }
+  ]
+}

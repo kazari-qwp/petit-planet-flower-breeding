@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-b07",
+  "plots": [
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 1,
+          "notes": "B类 图27 新色 B 复制 WWW，按图初判"
+        }
+      ]
+    }
+  ]
+}

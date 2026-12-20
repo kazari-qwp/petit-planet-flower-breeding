@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-15",
+  "source": "ext-b05",
+  "plots": [
+    {
+      "id": "ice-line",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 5,
+          "new_color": 1,
+          "notes": "B类 图19+20 新色 H 复制 OOWW，按图初判"
+        }
+      ],
+      "blocks": [
+        [
+          "...........",
+          "WOWOWOWOWWW",
+          "W.W.W.W.WOW",
+          "WOWOWOWOW.W",
+          "..........."
+        ]
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 5,
+          "new_color": 1,
+          "notes": "B类 图19+21 新色 B 复制 HWWW，按图初判"
+        }
+      ]
+    }
+  ]
+}

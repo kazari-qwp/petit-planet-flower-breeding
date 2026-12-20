@@ -1,0 +1,197 @@
+{
+  "source": "ext-b04",
+  "date": "2026-12-16",
+  "plots": [
+    {
+      "id": "ice-cream",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW",
+          "WH.",
+          "WWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "12月16日图15，整田按图初判新色-、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-gold",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWW",
+          "WB.",
+          "WWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "12月16日图15，整田按图初判新色-、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-base",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "......",
+          "OWOWOW",
+          "OWOWOW",
+          "......",
+          "OWOWOW",
+          "OWOWOW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "12月16日图16+17，整田按图初判新色-、复制WO。"
+        }
+      ]
+    },
+    {
+      "id": "ma-base",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          ".WPWPWP",
+          ".WPWPWP",
+          ".......",
+          ".WPWP..",
+          ".WPWP..",
+          "......."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 6,
+          "new_color": 1,
+          "notes": "12月16日图16+17+20，整田按图初判新色E、复制WWWWW。粉紫1待核。图27与20完全重复。"
+        }
+      ]
+    },
+    {
+      "id": "ma-upper",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "....W..",
+          "WEWEW..",
+          "WEWEWEW",
+          "..W...."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 1,
+          "notes": "12月16日图17+20，整田按图初判新色T、复制E。"
+        }
+      ]
+    },
+    {
+      "id": "ice-pair",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "O",
+          "W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "12月16日图18+19，整田按图初判新色-、复制-。"
+        }
+      ]
+    },
+    {
+      "id": "ice-upper",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          "WWW.WWW",
+          "WH..WH.",
+          "WWW.WWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "12月16日图18+19，整田按图初判新色-、复制H。"
+        }
+      ]
+    },
+    {
+      "id": "ice-left",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO.",
+          ".WW.",
+          ".OO."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 1,
+          "notes": "12月16日图18+19，整田按图初判新色H、复制OO。"
+        }
+      ]
+    },
+    {
+      "id": "ice-strip",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          "WHWHWHW",
+          "WWWWWWW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "12月16日图18+19，整田按图初判新色-、复制W。白花位置同时靠近上田，按下田暂记。"
+        }
+      ]
+    }
+  ]
+}

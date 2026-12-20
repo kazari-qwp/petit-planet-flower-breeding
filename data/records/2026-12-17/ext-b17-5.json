@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "source": "ext-b17-5",
+  "plots": [
+    {
+      "id": "ma-red",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".............",
+          ".WWWWWWWWWWW.",
+          ".E.E.E.E.E.E.",
+          ".WWWWWWWWWWW.",
+          ".EE.E.E.E.EE.",
+          ".WWWWWWWWWWW."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 9,
+          "new_color": 1,
+          "notes": "新色 T，复制 WWWEEEEE。第4行左外侧奶桃。"
+        }
+      ]
+    },
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "YYYYYYY",
+          ".TT.TT.",
+          "YYYYYYY",
+          "......."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 3,
+          "new_color": 0,
+          "notes": "新色 -，复制 YYY。3株暂判复制黄。奶桃也可自交。"
+        }
+      ]
+    }
+  ]
+}
