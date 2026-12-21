@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>花田实测记录</title>
+  <style>
+    :root{color-scheme:light;--bg:#f5f6f2;--card:#fff;--text:#24332d;--muted:#68766d;--line:#dce3da;--accent:#32694e;--soft:#e7f0e7;--danger:#a84033;--tile:40px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.5}main{max-width:1220px;margin:auto;padding:24px 22px 40px}h1{font-size:27px;margin:0 0 20px;font-weight:720;letter-spacing:-.035em}h2{font-size:17px;margin:0 0 14px}h3,p{margin:0}.workspace{display:grid;grid-template-columns:minmax(390px,1.25fr) minmax(325px,.85fr);gap:16px;align-items:start}.left{display:grid;gap:14px}.card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 14px #263c2910}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:620;color:var(--muted)}input,select,button,textarea{font:inherit;color:var(--text)}input,select,textarea{background:white;border:1px solid #cfd9d0;border-radius:8px;padding:8px 10px;width:100%;min-width:0}button{background:white;border:1px solid #cfd9d0;border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:550}button:hover{border-color:var(--accent);background:#f5f8f4}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #75a98a;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.recipe-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.recipe{display:flex;gap:5px;align-items:center;min-height:35px;font-size:13px}.recipe small{font-size:10px;color:var(--muted);font-weight:500}.recipes select{max-width:240px}.color-chip{display:inline-grid;place-items:center;border:1px solid #172a2540;min-width:18px;height:18px;border-radius:50%;color:var(--chip-ink);background:var(--chip-bg);font-size:10px;font-weight:750}.toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.toolbar .field{width:78px}.toolbar .boundary{width:148px}.toolbar button{padding:8px 10px}.palette{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 14px}.brush{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;font-size:12px}.brush .color-chip{width:19px;height:19px}.obstacle-symbol{background:repeating-linear-gradient(135deg,#bcc7bd 0 4px,#dce3dc 4px 8px);display:inline-block;border:1px solid #aeb9ae;width:17px;height:17px;border-radius:4px}.board-scroll{max-height:550px;overflow:auto;padding:4px 0 8px;overscroll-behavior:contain}.board{display:grid;width:max-content;max-width:none;margin:auto;gap:3px;grid-template-columns:24px repeat(var(--cols),var(--tile));grid-auto-rows:var(--tile);align-items:center;touch-action:pan-x pan-y}.coord{text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.cell{display:grid;place-items:center;position:relative;width:var(--tile);height:var(--tile);border-radius:6px;border:1px solid #d7e1d6;background:#edf2eb;padding:0;touch-action:none;user-select:none;font-size:13px;font-weight:750}.cell:hover{outline:2px solid var(--accent);z-index:1}.cell.planted{color:var(--chip-ink);background:var(--chip-bg);border-color:#23312635}.cell.obstacle{background:repeating-linear-gradient(135deg,#c7d1c7 0 5px,#e1e7e0 5px 10px);border-color:#aebbae;color:#59645a}.cell.empty{color:#94a395;font-size:13px}.hint{margin-top:9px;color:var(--muted);font-size:12px}.drawing-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.count{font-variant-numeric:tabular-nums}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-list{display:grid;gap:9px;margin-top:16px}.result{padding:11px;border-radius:10px;background:#f3f6f1;border:1px solid #e1e8df}.result h3{font-size:13px;font-weight:680;margin:0 0 8px}.result-note{margin-top:8px}.result-note input{padding:6px 8px}.result small{font-weight:500;color:var(--muted)}.json-heading{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:12px;color:var(--muted)}textarea{font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.5;resize:vertical;min-height:150px;max-height:450px;background:#f9faf8}.output-path{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--accent);word-break:break-all;margin:8px 0}.status{font-size:12px;color:var(--muted);min-height:18px;margin:8px 0}.status.bad{color:var(--danger)}.actions{display:flex;gap:8px}.primary{background:var(--accent);color:white;border-color:var(--accent);padding:9px 14px}.primary:hover{background:#25563d;color:white}.secondary{font-size:13px}.recipe-arrow{color:#7a877c}.recipe-choice{max-width:100%;overflow-wrap:anywhere}.wall-hint{display:none;color:#845a2b}.wall-hint.visible{display:block}
+    .left,.card{min-width:0}.board-scroll{width:100%;max-width:100%;max-height:550px;overflow:auto;scrollbar-gutter:stable;scrollbar-color:#9eada0 #e7ece5;scrollbar-width:auto}.board-scroll::-webkit-scrollbar{width:12px;height:12px}.board-scroll::-webkit-scrollbar-track{background:#e7ece5;border-radius:8px}.board-scroll::-webkit-scrollbar-thumb{background:#9eada0;border:2px solid #e7ece5;border-radius:8px}.board-scroll::-webkit-scrollbar-thumb:hover{background:#728c78}.board-scroll::-webkit-scrollbar-corner{background:#e7ece5}.coord{height:var(--tile);display:grid;place-items:center;background:var(--card)}.coord-top{position:sticky;top:0;z-index:2}.coord-left{position:sticky;left:0;z-index:2}.coord-corner{position:sticky;top:0;left:0;z-index:3;background:var(--card)}.draw-modes{display:flex;gap:6px;margin:14px 0 0}.draw-modes button{font-size:12px}.landing-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0}.landing-controls[hidden],.palette[hidden]{display:none}.landing-controls .field{min-width:100px;max-width:180px;flex:1}.landing-controls button{font-size:12px;padding:8px}.cell.landing{border:2px dashed var(--accent);color:var(--chip-ink);background:var(--chip-bg)}.cell.landing .landing-tag{position:absolute;right:-4px;top:-5px;font-size:9px;line-height:1.15;font-weight:700;border-radius:4px;padding:2px 3px;background:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--card)}.cell.landing.copy .landing-tag{background:#6b7b8e}.landing-summary{margin:8px 0 0;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px}.landing-summary button{padding:3px 7px;font-size:11px}.drawing-message{font-size:12px;color:var(--danger);margin-top:6px}.drawing-message:empty{display:none}
+    .scroll-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:5px 0 10px}.scroll-controls[hidden],.scroll-control[hidden]{display:none}.scroll-control{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:var(--muted)}.scroll-control span{white-space:nowrap}.scroll-control input{width:100%;padding:0;border:0;accent-color:var(--accent);cursor:grab;min-width:0}.scroll-control input:active{cursor:grabbing}
+    .zoom-control{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:12px;color:var(--muted);flex-wrap:nowrap}.zoom-control label{white-space:nowrap}.zoom-control input{max-width:230px;border:0;padding:0;accent-color:var(--accent);cursor:grab}.zoom-control button{width:29px;height:29px;padding:0;font-size:17px;line-height:1}.zoom-control output{font-variant-numeric:tabular-nums;min-width:43px;text-align:right;color:var(--text);font-weight:650}.board{--board-scale:1;--coord-size:24px;grid-template-columns:var(--coord-size) repeat(var(--cols),var(--tile));gap:calc(3px * var(--board-scale))}.coord{font-size:clamp(8px,calc(11px * var(--board-scale)),22px)}.cell,.cell.empty{font-size:clamp(8px,calc(13px * var(--board-scale)),24px)}.cell.landing .landing-tag{font-size:clamp(6px,calc(9px * var(--board-scale)),16px);padding:calc(2px * var(--board-scale)) calc(3px * var(--board-scale));right:calc(-3px * var(--board-scale));top:calc(-4px * var(--board-scale))}.color-counts{display:grid;gap:5px;font-size:12px;color:var(--muted);margin-top:7px}.color-count-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.color-count-label{min-width:37px;font-weight:650}.color-count-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--text);font-variant-numeric:tabular-nums}.color-count-chip .color-chip{min-width:15px;height:15px;font-size:9px}.shortcuts{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7;padding-top:10px;border-top:1px solid var(--line)}.shortcuts kbd{border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--bg);font-family:inherit;color:var(--text);font-weight:650;white-space:nowrap}.shortcuts .keys{white-space:nowrap}
+    @media(max-width:800px){main{padding:16px 12px 28px}.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.card{padding:14px}h1{font-size:23px;margin-bottom:15px}:root{--tile:36px}.board{margin:0 auto}.toolbar .field{width:72px}.toolbar .boundary{width:136px}.recipe{font-size:12px}.board-scroll{max-height:460px}}
+    @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a211d;--card:#252d27;--text:#e3ebe3;--muted:#a8b6ab;--line:#38483d;--accent:#8ec6a2;--soft:#304d3d;--danger:#f3a799}input,select,textarea,button{background:#202a24;border-color:#46594a}button:hover{background:#304335}.cell.empty{background:#34443a;border-color:#465c48;color:#a0ad9e}.result{background:#2d3930;border-color:#425445}.primary{background:#609b76;border-color:#609b76;color:#142719}.primary:hover{background:#77b38e;color:#142719}.wall-hint{color:#e9bb82}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>花田实测记录</h1>
+  <div class="workspace">
+    <div class="left">
+      <section class="card recipes" aria-labelledby="recipe-heading">
+        <h2 id="recipe-heading">目标杂交配方</h2>
+        <label class="field">花种<select id="family" aria-label="花种"></select></label>
+        <div class="recipe-list" id="recipes" aria-label="杂交配方"></div>
+      </section>
+      <section class="card" aria-labelledby="draw-heading">
+        <h2 id="draw-heading">手动绘图</h2>
+        <div class="toolbar">
+          <label class="field">行数<input id="rows" type="number" min="3" max="32" step="1" value="7"></label>
+          <label class="field">列数<input id="cols" type="number" min="3" max="32" step="1" value="7"></label>
+          <label class="field boundary">外围地形<select id="boundary"><option value="open_grass">开放草地</option><option value="walled">封闭围墙</option></select></label>
+          <button id="expand" type="button" title="保留原有布局，外围增加一圈空地">扩一圈</button><button id="undo" type="button" disabled>撤销</button><button id="clear" type="button">清空</button>
+        </div>
+        <div class="draw-modes" aria-label="绘图模式"><button id="parentMode" type="button" aria-pressed="true">亲本绘图</button><button id="landingMode" type="button" aria-pressed="false">落点标记</button></div>
+        <div id="palette" class="palette" aria-label="画笔"></div>
+        <div id="landingControls" class="landing-controls" hidden>
+          <label class="field">目标深度<select id="markDepth"></select></label><label class="field">子代类型<select id="markKind"><option value="new">新色</option><option value="copy">亲本复制</option></select></label>
+          <label class="field">出苗花色<select id="markColor"></select></label><button type="button" id="eraseLanding" aria-pressed="false">擦除落点</button>
+        </div>
+        <div class="zoom-control"><label for="zoom">画布缩放</label><button id="zoomOut" type="button" aria-label="缩小画布">−</button><input id="zoom" type="range" min="40" max="180" step="10" value="100"><button id="zoomIn" type="button" aria-label="放大画布">+</button><output id="zoomValue" for="zoom">100%</output></div>
+        <div id="scrollControls" class="scroll-controls" hidden>
+          <label id="scrollColumnsControl" class="scroll-control"><span>左右拖动</span><input id="scrollColumns" aria-label="横向滚动" type="range" min="0" max="0" value="0"></label>
+          <label id="scrollRowsControl" class="scroll-control"><span>上下拖动</span><input id="scrollRows" aria-label="纵向滚动" type="range" min="0" max="0" value="0"></label>
+        </div>
+        <div id="boardScroll" class="board-scroll" tabindex="0" aria-label="花田画布，滚动查看超出范围的行列"><div id="board" class="board" aria-label="花田网格"></div></div>
+        <div class="drawing-info"><span id="counts" class="count">0 株</span></div>
+        <div id="colorCounts" class="color-counts" aria-label="按颜色统计"></div>
+        <div class="shortcuts" aria-label="快捷键说明">
+          <span><kbd>左键</kbd> <span id="drawingHint">标记亲本</span>，按住拖动连续绘制</span><span><kbd>右键</kbd> 点击或拖动擦除</span>
+          <span class="keys"><kbd>1</kbd> 新色&nbsp; <kbd>2</kbd> 复制&nbsp; <kbd>Q</kbd> 切换子代类型</span><span class="keys"><kbd>Ctrl</kbd> + 滚轮 缩放</span>
+        </div>
+        <p id="drawingMessage" class="drawing-message" role="status"></p>
+        <p id="wallHint" class="hint wall-hint">封闭围墙会在导出的网格外增加一圈 #，记录落点时行列坐标各加 1。</p>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="export-heading">
+      <h2 id="export-heading">导出实测 JSON</h2>
+      <div class="form-grid">
+        <label class="field">结算日<input id="date" type="date"></label>
+        <label class="field">匿名账号代号<input id="source" placeholder="ext-mint72" maxlength="27" autocomplete="off" aria-describedby="sourceHint"><span id="sourceHint" class="hint" style="margin-top:0;font-weight:400">投稿代号使用 ext- 前缀。</span></label>
+        <label class="field">地块代号<input id="plot" value="plot-1" maxlength="32"></label>
+        <label class="field">好友浇水次数<select id="water"><option value="">请选择</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      </div>
+      <p class="hint">按结算前的亲本绘图，产出仅填写实际观察值。没有产出时填 0。</p>
+      <div id="results" class="result-list"></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="json-heading"><label for="json">JSON 预览</label></div>
+      <textarea id="json" rows="10" readonly placeholder="填写实测数据后自动生成"></textarea>
+      <p id="path" class="output-path"></p>
+      <div class="actions"><button id="download" type="button" class="primary" disabled>下载 JSON</button><button id="copy" type="button" class="secondary" disabled>复制 JSON</button></div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+/* MaaPetit flowerResearchExport.ts: shared JSON serializer */
+const researchSpecies = {
+    winter_adonis: { species: 'ice', colors: { white: 'W', orange: 'O', red: 'R', cream: 'H', blush: 'T', sky_blue: 'B', frostwhite: 'G' }, depths: [1, 2, 3] },
+    portulaca: { species: 'ma', colors: { white: 'W', purple: 'P', fuchsia: 'E', yellow: 'Y', tangerine: 'A', blush: 'T', sunset: 'G', pink_sunset: 'F' }, depths: [1, 2, 3] },
+    bellflower: { species: 'bell', colors: { white: 'W', coral: 'P', teal: 'C', yellow: 'Y', sky_blue: 'B', rose_pink: 'F', starlace: 'G' }, depths: [1, 2, 3] },
+    moon_rose: { species: 'rose', colors: { mauve: 'C', black_velvet: 'K' }, depths: [2] },
+};
+function researchDepths(family) {
+    return researchSpecies[family]?.depths ?? [];
+}
+/** The research project treats the outside of every block as open ground. */
+function researchLayout(garden) {
+    const mapping = researchSpecies[garden.family];
+    if (!mapping || !garden.rows || !garden.cols || garden.cells.length !== garden.rows * garden.cols ||
+        garden.obstacles.length !== garden.cells.length)
+        return null;
+    const grid = [];
+    for (let r = 0; r < garden.rows; r++) {
+        let row = '';
+        for (let c = 0; c < garden.cols; c++) {
+            const i = r * garden.cols + c;
+            const color = garden.cells[i];
+            if (garden.obstacles[i])
+                row += '#';
+            else if (!color)
+                row += '.';
+            else {
+                const code = mapping.colors[color];
+                if (!code)
+                    return null;
+                row += code;
+            }
+        }
+        grid.push(row);
+    }
+    if (garden.boundaryMode === 'walled') {
+        const wall = '#'.repeat(garden.cols + 2);
+        grid.splice(0, grid.length, wall, ...grid.map(row => `#${row}#`), wall);
+    }
+    return { species: mapping.species, blocks: [grid] };
+}
+/** Keep the exported record compatible with scripts/validate.py, including its note rules. */
+function researchObservation(garden, input) {
+    const layout = researchLayout(garden);
+    const { date, source, id, water, results } = input;
+    if (!layout || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date.startsWith('0000') ||
+        !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date ||
+        !/^(?:[1-4]|ext[a-z0-9-]{1,24})$/.test(source) || !/^[a-z][a-z0-9-]{0,31}$/.test(id) ||
+        !Number.isInteger(water) || water < 0 || water > 4 || !results.length)
+        return null;
+    const depths = researchDepths(garden.family);
+    const caps = [0, 10, 8, 6];
+    if (new Set(results.map(r => r.depth)).size !== results.length || results.some(r => !depths.includes(r.depth) || !Number.isSafeInteger(r.children) || !Number.isSafeInteger(r.new_color) ||
+        r.new_color < 0 || r.children < r.new_color || r.new_color > caps[r.depth] ||
+        (r.notes !== undefined && ([...r.notes].length > 300 || /uid|https?:\/\/|@|[a-z]:[\\/]|[0-9]{8,}|[\x00-\x1f]|^\s*[=+\-]/i.test(r.notes)))))
+        return null;
+    return { date, source, plots: [{ id, species: layout.species, water, blocks: layout.blocks, results }] };
+}
+
+
+// The palette uses MaaPetit color IDs. Recipe depths and supported colors follow the research repository.
+const families = {
+  winter_adonis: { name:'冰凌花', colors:[['white','白','#f4f6f9','#2b3340'],['orange','橙','#ed9857','#452309'],['red','红','#ef7274','#462025'],['cream','奶黄','#f7e7a8','#47360d'],['blush','奶桃','#f6c0cb','#4b2731'],['sky_blue','浅蓝','#a7d5f2','#173b52'],['frostwhite','寒霜','#dceeff','#1e3954']], recipes:[['white','orange','cream',1],['white','red','blush',1],['white','cream','sky_blue',2],['white','sky_blue','frostwhite',3]] },
+  portulaca: { name:'大花马齿苋', colors:[['white','白','#f4f6f9','#2b3340'],['purple','紫','#ad8edc','#382759'],['fuchsia','嫣红','#e5689c','#4b1831'],['yellow','黄','#f8d66b','#513a13'],['tangerine','炽橙','#ef995a','#4e2006'],['blush','奶桃','#f6c0cb','#4b2731'],['sunset','绮霞','#f1ad6b','#452909'],['pink_sunset','霞粉','#f07fa4','#4d1a31']], recipes:[['white','purple','fuchsia',1],['yellow','purple','tangerine',1],['white','fuchsia','blush',2],['yellow','blush','sunset',3],['blush','blush','pink_sunset',3]] },
+  bellflower: { name:'风铃草', colors:[['white','白','#f4f6f9','#2b3340'],['coral','浅粉','#f4b4bc','#4b2731'],['teal','青','#8bc9bd','#153f3b'],['yellow','黄','#f8d66b','#513a13'],['sky_blue','淡蓝','#a7d5f2','#173b52'],['rose_pink','绯粉','#e981ad','#4b1831'],['starlace','星漫','#c9b5ee','#352759']], recipes:[['white','white','coral',1],['teal','yellow','sky_blue',1],['yellow','coral','rose_pink',2],['sky_blue','rose_pink','starlace',3]] },
+  moon_rose: { name:'月季', colors:[['mauve','紫霞','#ac8fc6','#38264b'],['black_velvet','黑绒','#302838','#fff']], recipes:[['mauve','mauve','black_velvet',2]] }
+};
+const byId = id => document.getElementById(id);
+const STORAGE_KEY='petit-flower-research-editor-v1';
+const localDate = () => {const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+const fresh = () => ({family:'winter_adonis',rows:7,cols:7,zoom:100,boundaryMode:'open_grass',cells:Array(49).fill(null),landings:Array(49).fill(null),selected:[0],date:localDate(),source:'',plot:'plot-1',water:'',results:{}});
+let state=fresh();
+try {
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+  if(saved&&families[saved.family]&&Number.isInteger(saved.rows)&&Number.isInteger(saved.cols)&&saved.rows>=3&&saved.rows<=32&&saved.cols>=3&&saved.cols<=32&&Array.isArray(saved.cells)&&saved.cells.length===saved.rows*saved.cols&&Array.isArray(saved.selected)&&saved.selected.every(i=>Number.isInteger(i)&&families[saved.family].recipes[i])&&['open_grass','walled'].includes(saved.boundaryMode)){
+    const valid=new Set(families[saved.family].colors.map(color=>color[0]));
+    if(saved.cells.every(cell=>cell===null||cell==='#'||valid.has(cell))){
+      state={...fresh(),...saved};
+      state.zoom=Number.isFinite(saved.zoom)?Math.max(40,Math.min(180,saved.zoom)):100;
+      const possibleDepths=new Set(saved.selected.map(i=>families[saved.family].recipes[i][3]));
+      state.landings=Array.from({length:saved.cells.length},(_,i)=>{
+        const mark=saved.landings?.[i];
+        return saved.cells[i]===null&&mark&&possibleDepths.has(mark.depth)&&['new','copy'].includes(mark.kind)&&valid.has(mark.color)?mark:null;
+      });
+    }
+  }
+}catch{}
+let brush=families[state.family].recipes[state.selected[0]??0][0];
+let drawMode='parent';
+let markErase=false;
+let history=[];
+let stroke=null;
+let tiles=[];
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}}
+function colorInfo(id){return families[state.family].colors.find(c=>c[0]===id);}
+function swatch(color){const [id,label,bg,ink]=colorInfo(color);const span=document.createElement('span');span.className='color-chip';span.style.setProperty('--chip-bg',bg);span.style.setProperty('--chip-ink',ink);span.textContent=researchSpecies[state.family].colors[id];span.title=label;return span;}
+function labelColor(color){return colorInfo(color)?.[1]??'';}
+function snapshot(){history.push({rows:state.rows,cols:state.cols,cells:state.cells.slice(),landings:state.landings.slice(),selected:state.selected.slice()});if(history.length>50)history.shift();byId('undo').disabled=false;}
+function landingCounts(depth){
+  const marks=state.landings.filter(mark=>mark?.depth===depth);
+  return {children:marks.length,newColor:marks.filter(mark=>mark.kind==='new').length};
+}
+function allLandingCounts(){return Object.fromEntries(selectedDepths().map(depth=>[depth,landingCounts(depth)]));}
+function updateMarkedCounts(before){
+  for(const depth of selectedDepths()){
+    const count=landingCounts(depth),old=before[depth]??{children:0,newColor:0};
+    if(count.children===old.children&&count.newColor===old.newColor)continue;
+    const value=state.results[depth]??{children:'',newColor:'',notes:''};
+    if((value.children===''&&value.newColor==='')||(value.children!==''&&value.newColor!==''&&Number(value.children)===old.children&&Number(value.newColor)===old.newColor)){
+      state.results[depth]={...value,children:String(count.children),newColor:String(count.newColor)};
+    }
+  }
+  renderResults();
+}
+function renderRecipes(){
+  const node=byId('recipes');node.replaceChildren();
+  families[state.family].recipes.forEach(([a,b,result,depth],index)=>{
+    const button=document.createElement('button');button.type='button';button.className='recipe';button.setAttribute('aria-pressed',String(state.selected.includes(index)));button.setAttribute('aria-label',`${labelColor(a)} + ${labelColor(b)} → ${labelColor(result)}`);
+    const title=document.createElement('span');title.className='recipe-choice';title.textContent=`${labelColor(a)} + ${labelColor(b)} → ${labelColor(result)}`;
+    const level=document.createElement('small');level.textContent=`深度 ${depth}`;
+    button.append(swatch(result),title,level);button.addEventListener('click',()=>{
+      const next=state.selected.includes(index)?state.selected.filter(i=>i!==index):[...state.selected,index];
+      if(!next.some(i=>families[state.family].recipes[i][3]===depth)&&state.landings.some(mark=>mark?.depth===depth)){
+        byId('drawingMessage').textContent='该深度已有落点，请先擦除这些落点再取消配方。';return;
+      }
+      state.selected=next;
+      renderRecipes();renderLandingControls();renderResults();updateExport();
+    });node.append(button);
+  });
+}
+function renderPalette(){
+  const node=byId('palette');node.replaceChildren();
+  for(const [id,label] of families[state.family].colors){
+    const button=document.createElement('button');button.type='button';button.className='brush';button.dataset.brush=id;button.setAttribute('aria-label',`画笔 ${label}`);button.append(swatch(id),document.createTextNode(label));node.append(button);
+  }
+  const obstacle=document.createElement('button');obstacle.type='button';obstacle.className='brush';obstacle.dataset.brush='#';obstacle.innerHTML='<i class="obstacle-symbol" aria-hidden="true"></i>障碍';node.append(obstacle);
+  const erase=document.createElement('button');erase.type='button';erase.className='brush';erase.dataset.brush='erase';erase.textContent='擦除';node.append(erase);
+  highlightBrush();
+}
+function highlightBrush(){for(const button of byId('palette').querySelectorAll('[data-brush]'))button.setAttribute('aria-pressed',String(button.dataset.brush===brush));}
+function renderLandingControls(){
+  const depths=selectedDepths(),depthSelect=byId('markDepth'),colorSelect=byId('markColor');
+  const oldDepth=Number(depthSelect.value),oldColor=colorSelect.value;
+  depthSelect.replaceChildren();
+  for(const depth of depths){const option=document.createElement('option');option.value=depth;option.textContent=`深度 ${depth}`;depthSelect.append(option);}
+  if(depths.includes(oldDepth))depthSelect.value=oldDepth;
+  const routes=state.selected.map(i=>families[state.family].recipes[i]).filter(r=>r[3]===Number(depthSelect.value));
+  const colors=[...new Set(routes.flatMap(r=>byId('markKind').value==='new'?[r[2]]:[r[0],r[1]]))];
+  colorSelect.replaceChildren();
+  for(const color of colors){const option=document.createElement('option');option.value=color;option.textContent=`${labelColor(color)} (${researchSpecies[state.family].colors[color]})`;colorSelect.append(option);}
+  if(colors.includes(oldColor))colorSelect.value=oldColor;
+  depthSelect.disabled=colorSelect.disabled=byId('markKind').disabled=!depths.length;
+}
+function setDrawMode(mode){
+  drawMode=mode;markErase=false;
+  byId('parentMode').setAttribute('aria-pressed',String(mode==='parent'));
+  byId('landingMode').setAttribute('aria-pressed',String(mode==='landing'));
+  byId('palette').hidden=mode!=='parent';byId('landingControls').hidden=mode!=='landing';
+  byId('eraseLanding').setAttribute('aria-pressed','false');
+  byId('clear').textContent=mode==='parent'?'清空':'清空落点';
+  byId('drawingHint').textContent=mode==='parent'?'标记亲本':'在空格上标记落点';
+  byId('drawingMessage').textContent='';renderLandingControls();
+}
+function renderCell(index){
+  const cell=tiles[index],value=state.cells[index],mark=state.landings[index],r=Math.floor(index/state.cols)+1,c=index%state.cols+1;
+  cell.className='cell';cell.style.removeProperty('--chip-bg');cell.style.removeProperty('--chip-ink');
+  if(value==='#'){cell.classList.add('obstacle');cell.textContent='#';cell.setAttribute('aria-label',`${r} 行 ${c} 列 障碍`);}
+  else if(mark){
+    const [,title,bg,ink]=colorInfo(mark.color),tag=document.createElement('span');
+    cell.classList.add('landing',mark.kind);cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.textContent=researchSpecies[state.family].colors[mark.color];
+    tag.className='landing-tag';tag.textContent=mark.kind==='new'?'新':'复';cell.append(tag);
+    cell.setAttribute('aria-label',`${r} 行 ${c} 列 深度 ${mark.depth} ${mark.kind==='new'?'新色':'复制'} ${title}`);
+  }
+  else if(value===null){cell.classList.add('empty');cell.textContent='·';cell.setAttribute('aria-label',`${r} 行 ${c} 列 空地`);}
+  else{const [,title,bg,ink]=colorInfo(value);cell.classList.add('planted');cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.textContent=researchSpecies[state.family].colors[value];cell.setAttribute('aria-label',`${r} 行 ${c} 列 ${title}`);}
+  cell.title=cell.getAttribute('aria-label');
+}
+function renderBoard(){
+  const board=byId('board');board.style.setProperty('--cols',state.cols);updateZoomGeometry();board.replaceChildren();tiles=[];
+  const corner=document.createElement('span');corner.className='coord coord-corner';board.append(corner);
+  for(let c=1;c<=state.cols;c++){const header=document.createElement('span');header.className='coord coord-top';header.textContent=c;board.append(header);}
+  for(let r=0;r<state.rows;r++){
+    const header=document.createElement('span');header.className='coord coord-left';header.textContent=r+1;board.append(header);
+    for(let c=0;c<state.cols;c++){
+      const i=r*state.cols+c,cell=document.createElement('button');cell.type='button';cell.dataset.cell=i;tiles[i]=cell;board.append(cell);renderCell(i);
+    }
+  }
+  updateCounts();byId('expand').disabled=state.rows>30||state.cols>30;syncScrollControls();
+}
+function updateZoomGeometry(){
+  const base=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tile'))||40;
+  const scale=state.zoom/100,tile=Math.max(12,Math.round(base*scale)),board=byId('board');
+  board.style.setProperty('--board-scale',String(scale));board.style.setProperty('--tile',`${tile}px`);board.style.setProperty('--coord-size',`${Math.max(14,Math.round(tile*.6))}px`);
+  byId('zoom').value=state.zoom;byId('zoomValue').textContent=`${state.zoom}%`;
+  byId('zoomOut').disabled=state.zoom<=40;byId('zoomIn').disabled=state.zoom>=180;
+}
+function setZoom(value,point){
+  const next=Math.max(40,Math.min(180,Math.round(value/10)*10));if(next===state.zoom)return;
+  const scroller=byId('boardScroll'),board=byId('board'),viewport=scroller.getBoundingClientRect(),before=board.getBoundingClientRect();
+  const anchor=point??{x:viewport.left+scroller.clientWidth/2,y:viewport.top+scroller.clientHeight/2};
+  const x=Math.max(0,Math.min(1,(anchor.x-before.left)/before.width)),y=Math.max(0,Math.min(1,(anchor.y-before.top)/before.height));
+  state.zoom=next;updateZoomGeometry();syncScrollControls();
+  const after=board.getBoundingClientRect();scroller.scrollLeft+=after.left+x*after.width-anchor.x;scroller.scrollTop+=after.top+y*after.height-anchor.y;
+  syncScrollControls();persist();
+}
+function syncScrollControls(){
+  const scroller=byId('boardScroll');
+  const x=Math.max(0,scroller.scrollWidth-scroller.clientWidth),y=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+  const horizontal=byId('scrollColumns'),vertical=byId('scrollRows');
+  horizontal.max=x;horizontal.value=Math.round(scroller.scrollLeft);vertical.max=y;vertical.value=Math.round(scroller.scrollTop);
+  byId('scrollColumnsControl').hidden=x===0;byId('scrollRowsControl').hidden=y===0;byId('scrollControls').hidden=x===0&&y===0;
+}
+function paint(index,chosen){
+  const value=chosen==='erase'?null:chosen;
+  if(state.cells[index]===value)return;
+  const before=allLandingCounts();state.cells[index]=value;
+  if(value!==null&&state.landings[index]){state.landings[index]=null;updateMarkedCounts(before);}
+  renderCell(index);updateCounts();updateExport();
+}
+function paintLanding(index,mark){
+  if(mark&&(!mark.color||!selectedDepths().includes(mark.depth))){byId('drawingMessage').textContent='请先选择目标配方及出苗花色。';return;}
+  if(mark&&state.cells[index]!==null){byId('drawingMessage').textContent='出苗落点只能标在结算前的空格上。';return;}
+  const current=state.landings[index];
+  if(current===mark||(current&&mark&&current.depth===mark.depth&&current.kind===mark.kind&&current.color===mark.color))return;
+  const before=allLandingCounts();state.landings[index]=mark;
+  byId('drawingMessage').textContent='';renderCell(index);updateMarkedCounts(before);updateCounts();updateExport();
+}
+function updateCounts(){
+  const plants=state.cells.filter(v=>v!==null&&v!=='#'),obstacles=state.cells.filter(v=>v==='#').length,landings=state.landings.filter(Boolean);
+  byId('counts').textContent=`${plants.length} 株亲本 · ${obstacles} 个障碍 · ${landings.length} 个落点`;
+  const node=byId('colorCounts');node.replaceChildren();
+  const groups=[['亲本',plants],['新色',landings.filter(mark=>mark.kind==='new').map(mark=>mark.color)],['复制',landings.filter(mark=>mark.kind==='copy').map(mark=>mark.color)]];
+  for(const [name,colors] of groups){
+    if(!colors.length)continue;
+    const counts=new Map();for(const color of colors)counts.set(color,(counts.get(color)||0)+1);
+    const row=document.createElement('div');row.className='color-count-row';row.dataset.countGroup=name;
+    const label=document.createElement('span');label.className='color-count-label';label.textContent=`${name} ${colors.length}`;row.append(label);
+    for(const [color] of families[state.family].colors){
+      if(!counts.has(color))continue;const chip=document.createElement('span');chip.className='color-count-chip';chip.append(swatch(color),document.createTextNode(`${labelColor(color)} ×${counts.get(color)}`));row.append(chip);
+    }
+    node.append(row);
+  }
+}
+function selectedDepths(){return [...new Set(state.selected.map(i=>families[state.family].recipes[i][3]))].sort((a,b)=>a-b);}
+function renderResults(){
+  const node=byId('results');node.replaceChildren();
+  for(const depth of selectedDepths()){
+    const selected=state.selected.map(i=>families[state.family].recipes[i]).filter(r=>r[3]===depth);
+    const resultNames=[...new Set(selected.map(r=>labelColor(r[2])))].join(' / ');
+    const data=state.results[depth]??{children:'',newColor:'',notes:''};
+    const section=document.createElement('div');section.className='result';
+    const heading=document.createElement('h3');heading.textContent=`深度 ${depth} · ${resultNames}`;section.append(heading);
+    const fields=document.createElement('div');fields.className='form-grid';
+    function makeField(label,key,type){const wrapper=document.createElement('label');wrapper.className='field';wrapper.textContent=label;const input=document.createElement('input');input.type=type;input.dataset.depth=depth;input.dataset.key=key;input.value=data[key]??'';if(type==='number'){input.min=0;input.step=1;if(key==='newColor')input.max=[0,10,8,6][depth];}else{input.maxLength=300;input.placeholder='可选，记录出苗位置或疑点';}wrapper.append(input);return wrapper;}
+    fields.append(makeField('子代总数（含复制）','children','number'),makeField('配方新色数','newColor','number'));section.append(fields);
+    const counts=landingCounts(depth);
+    if(counts.children){
+      const summary=document.createElement('div');summary.className='landing-summary';
+      const text=document.createElement('span');text.textContent=`已标记 ${counts.children} 株 · 新色 ${counts.newColor}`;
+      const useMarks=document.createElement('button');useMarks.type='button';useMarks.dataset.useMarks=depth;useMarks.textContent='按落点统计';summary.append(text,useMarks);section.append(summary);
+    }
+    const note=makeField('补充备注（不含 UID）','notes','text');note.classList.add('result-note');section.append(note);node.append(section);
+  }
+}
+function landingNotes(depth){
+  const groups=new Map(),offset=state.boundaryMode==='walled'?1:0;
+  state.landings.forEach((mark,index)=>{
+    if(!mark||mark.depth!==depth)return;
+    const key=`${mark.kind}:${mark.color}`,row=Math.floor(index/state.cols)+1+offset,col=index%state.cols+1+offset;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(`(${row},${col})`);
+  });
+  return groups.size?'落点(行,列)：'+[...groups].map(([key,positions])=>{
+    const [kind,color]=key.split(':');return `${kind==='new'?'新色':'复制'} ${researchSpecies[state.family].colors[color]}${positions.join('')}`;
+  }).join('；'):'';
+}
+function normalizeSource(raw){
+  const value=raw.trim().toLowerCase();
+  if(/^(?:[1-4]|ext[a-z0-9-]{1,24})$/.test(value))return value;
+  return /^[a-z0-9][a-z0-9-]{0,22}$/.test(value)?`ext-${value}`:'';
+}
+function updateExport(){
+  const data={date:state.date,source:normalizeSource(state.source),id:state.plot.trim(),water:Number(state.water),results:[]};
+  const sourceHint=byId('sourceHint');
+  sourceHint.textContent=data.source&&data.source!==state.source.trim()?`实际投稿代号：${data.source}`:data.source?'投稿代号格式有效。':'投稿代号使用小写字母、数字和短横线，自动添加 ext-。';
+  let reason='';
+  if(!state.selected.length)reason='请选择至少一个目标配方。';
+  else if(!state.date)reason='请选择结算日。';
+  else if(!data.source)reason='请填写有效的匿名账号代号，例如 ext-mint72。';
+  else if(!/^[a-z][a-z0-9-]{0,31}$/.test(data.id))reason='地块代号需以小写字母开头，仅使用小写字母、数字或短横线。';
+  else if(state.water==='')reason='请选择实际好友浇水次数。';
+  for(const depth of selectedDepths()){
+    const value=state.results[depth];
+    if(!value||value.children===''||value.newColor===''){if(!reason)reason=`请填写深度 ${depth} 的两项实际数量，零产出填 0。`;continue;}
+    const children=Number(value.children),new_color=Number(value.newColor);
+    if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`深度 ${depth} 的新色数量需要在 0 至子代总数及日上限之间。`;}
+    const marked=landingCounts(depth);
+    if(new_color<marked.newColor||children-new_color<marked.children-marked.newColor){if(!reason)reason=`深度 ${depth} 的实测数量小于已标记的对应子代数量。`;}
+    const notes=[landingNotes(depth),value.notes].filter(Boolean).join('；');
+    if([...notes].length>300&&!reason)reason=`深度 ${depth} 的落点与备注超过目标仓库的 300 字限制，请缩短补充备注或分区记录。`;
+    data.results.push({depth,children,new_color,...(notes?{notes}:{})});
+  }
+  const garden={family:state.family,rows:state.rows,cols:state.cols,boundaryMode:state.boundaryMode,cells:state.cells.map(c=>c==='#'?null:c),obstacles:state.cells.map(c=>c==='#')};
+  const record=reason?null:researchObservation(garden,data);
+  if(!record&&!reason)reason='请核对日期及备注格式，勿填 UID、链接或个人信息。';
+  byId('json').value=record?JSON.stringify(record,null,2):'';
+  byId('status').textContent=reason||'已生成可投稿的 JSON。';byId('status').classList.toggle('bad',Boolean(reason));
+  byId('path').textContent=record?`data/records/${data.date}/${data.source}.json`:'';
+  byId('download').disabled=byId('copy').disabled=!record;
+  byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');persist();
+}
+function renderAll(){
+  for(const key of ['family','rows','cols','boundary','date','source','plot','water'])byId(key).value=state[key==='boundary'?'boundaryMode':key];
+  renderRecipes();renderPalette();renderBoard();renderResults();setDrawMode(drawMode);updateExport();byId('undo').disabled=!history.length;
+}
+for(const [id,family] of Object.entries(families)){const option=document.createElement('option');option.value=id;option.textContent=family.name;byId('family').append(option);}
+byId('family').addEventListener('change',event=>{
+  const next=event.target.value;
+  if((state.cells.some(v=>v!==null)||state.landings.some(Boolean)||Object.keys(state.results).length)&&!confirm('切换花种会清空当前花田和实测数量，继续吗？')){event.target.value=state.family;return;}
+  state.family=next;state.cells=Array(state.rows*state.cols).fill(null);state.landings=Array(state.rows*state.cols).fill(null);state.selected=[0];state.results={};history=[];brush=families[next].recipes[0][0];renderAll();
+});
+for(const key of ['rows','cols'])byId(key).addEventListener('change',()=>{
+  const rows=Math.max(3,Math.min(32,Math.trunc(Number(byId('rows').value)||state.rows))),cols=Math.max(3,Math.min(32,Math.trunc(Number(byId('cols').value)||state.cols)));
+  if(rows!==state.rows||cols!==state.cols){
+    snapshot();const before=allLandingCounts(),oldRows=state.rows,oldCols=state.cols;
+    const resize=values=>Array.from({length:rows*cols},(_,i)=>{const r=Math.floor(i/cols),c=i%cols;return r<oldRows&&c<oldCols?values[r*oldCols+c]:null;});
+    state.cells=resize(state.cells);state.landings=resize(state.landings);state.rows=rows;state.cols=cols;
+    updateMarkedCounts(before);renderBoard();updateExport();
+  }
+  byId('rows').value=rows;byId('cols').value=cols;
+});
+byId('boundary').addEventListener('change',e=>{state.boundaryMode=e.target.value;updateExport();});
+byId('expand').addEventListener('click',()=>{
+  if(state.rows>30||state.cols>30)return;
+  snapshot();const oldRows=state.rows,oldCols=state.cols,rows=oldRows+2,cols=oldCols+2;
+  const pad=values=>Array.from({length:rows*cols},(_,i)=>{const r=Math.floor(i/cols)-1,c=i%cols-1;return r>=0&&r<oldRows&&c>=0&&c<oldCols?values[r*oldCols+c]:null;});
+  state.cells=pad(state.cells);state.landings=pad(state.landings);state.rows=rows;state.cols=cols;
+  byId('rows').value=rows;byId('cols').value=cols;renderBoard();updateExport();
+});
+byId('palette').addEventListener('click',e=>{const button=e.target.closest('[data-brush]');if(button){brush=button.dataset.brush;highlightBrush();}});
+byId('parentMode').addEventListener('click',()=>setDrawMode('parent'));
+byId('landingMode').addEventListener('click',()=>setDrawMode('landing'));
+for(const id of ['markDepth','markKind','markColor'])byId(id).addEventListener('change',()=>{markErase=false;byId('eraseLanding').setAttribute('aria-pressed','false');renderLandingControls();});
+byId('eraseLanding').addEventListener('click',()=>{markErase=!markErase;byId('eraseLanding').setAttribute('aria-pressed',String(markErase));});
+byId('undo').addEventListener('click',()=>{
+  const previous=history.pop();
+  if(previous){
+    const before=allLandingCounts();
+    const {selected,...layout}=previous;Object.assign(state,layout);
+    const missingDepths=new Set(state.landings.filter(Boolean).map(mark=>mark.depth).filter(depth=>!selectedDepths().includes(depth)));
+    state.selected=[...new Set([...state.selected,...selected.filter(i=>missingDepths.has(families[state.family].recipes[i][3]))])];
+    byId('rows').value=state.rows;byId('cols').value=state.cols;
+    updateMarkedCounts(before);renderRecipes();renderLandingControls();renderBoard();updateExport();
+  }
+  byId('undo').disabled=!history.length;
+});
+byId('clear').addEventListener('click',()=>{
+  if(!state.landings.some(Boolean)&&(drawMode==='landing'||state.cells.every(v=>v===null)))return;
+  snapshot();const before=allLandingCounts();state.landings.fill(null);
+  if(drawMode==='parent')state.cells.fill(null);
+  updateMarkedCounts(before);renderBoard();updateExport();
+});
+const board=byId('board');
+const scroller=byId('boardScroll');
+byId('zoom').addEventListener('input',e=>setZoom(Number(e.target.value)));
+byId('zoomOut').addEventListener('click',()=>setZoom(state.zoom-10));
+byId('zoomIn').addEventListener('click',()=>setZoom(state.zoom+10));
+scroller.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();if(e.deltaY!==0)setZoom(state.zoom+(e.deltaY<0?10:-10),{x:e.clientX,y:e.clientY});}},{passive:false});
+byId('scrollColumns').addEventListener('input',e=>{scroller.scrollLeft=Number(e.target.value);});
+byId('scrollRows').addEventListener('input',e=>{scroller.scrollTop=Number(e.target.value);});
+scroller.addEventListener('scroll',syncScrollControls,{passive:true});
+window.addEventListener('resize',()=>{updateZoomGeometry();syncScrollControls();});
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;
+  const key=e.key.toLowerCase();if(!['1','2','q'].includes(key)||!selectedDepths().length)return;
+  e.preventDefault();if(drawMode!=='landing')setDrawMode('landing');
+  byId('markKind').value=key==='q'?(byId('markKind').value==='new'?'copy':'new'):key==='1'?'new':'copy';
+  markErase=false;byId('eraseLanding').setAttribute('aria-pressed','false');renderLandingControls();
+});
+function chosenBrush(erase){return drawMode==='parent'?(erase?'erase':brush):erase||markErase?null:{depth:Number(byId('markDepth').value),kind:byId('markKind').value,color:byId('markColor').value};}
+function applyBrush(index,mode,chosen){if(mode==='landing')paintLanding(index,chosen);else paint(index,chosen);}
+board.addEventListener('pointerdown',e=>{const cell=e.target.closest('[data-cell]');if(!cell||![0,2].includes(e.button))return;e.preventDefault();snapshot();stroke={pointer:e.pointerId,mode:drawMode,chosen:chosenBrush(e.button===2)};applyBrush(Number(cell.dataset.cell),stroke.mode,stroke.chosen);});
+board.addEventListener('pointermove',e=>{if(!stroke||e.pointerId!==stroke.pointer)return;const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]');if(cell&&board.contains(cell))applyBrush(Number(cell.dataset.cell),stroke.mode,stroke.chosen);});
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{stroke=null;});
+board.addEventListener('contextmenu',e=>e.preventDefault());
+board.addEventListener('click',e=>{const cell=e.target.closest('[data-cell]');if(cell&&e.detail===0){snapshot();applyBrush(Number(cell.dataset.cell),drawMode,chosenBrush(false));}});
+for(const id of ['date','source','plot','water'])byId(id).addEventListener('input',e=>{state[id]=e.target.value;updateExport();});
+byId('results').addEventListener('input',e=>{const {depth,key}=e.target.dataset;if(!depth||!key)return;state.results[depth]={...(state.results[depth]??{children:'',newColor:'',notes:''}),[key]:e.target.value};updateExport();});
+byId('results').addEventListener('click',e=>{const button=e.target.closest('[data-use-marks]');if(!button)return;const depth=Number(button.dataset.useMarks),counts=landingCounts(depth);state.results[depth]={...(state.results[depth]??{notes:''}),children:String(counts.children),newColor:String(counts.newColor)};renderResults();updateExport();});
+byId('download').addEventListener('click',()=>{const json=byId('json').value;if(!json)return;const url=URL.createObjectURL(new Blob([json+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${normalizeSource(state.source)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+byId('copy').addEventListener('click',async()=>{const json=byId('json');try{await navigator.clipboard.writeText(json.value);}catch{json.focus();json.select();if(!document.execCommand('copy'))return;}byId('status').textContent='已复制 JSON。';});
+renderAll();
+</script>
+</body>
+</html>
