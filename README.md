@@ -4,15 +4,13 @@
 
 **想计算花田布局？请前往 [dongwanzhi.com 花田布局计算](https://dongwanzhi.com/)。**
 
-**[填写观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)** · [数据投稿指南](CONTRIBUTING.md) · [机制与配方](references/rules.md) · [概率结果](#满浇水概率) · [AI 操作说明](SKILL.md)
+**[在线提交观测](https://kazari-qwp.github.io/petit-planet-flower-breeding/)** · [数据投稿指南](CONTRIBUTING.md) · [机制与配方](references/rules.md) · [概率结果](#满浇水概率) · [AI 操作说明](SKILL.md)
 
 ## 我想贡献一天的数据
 
-[下载花田实测记录工具](https://raw.githubusercontent.com/kazari-qwp/petit-planet-flower-breeding/main/editor/flower-research-record.html)（右键另存为 HTML，用浏览器打开） · [查看源码](editor/flower-research-record.html)
+[打开在线填报页](https://kazari-qwp.github.io/petit-planet-flower-breeding/)，填写当天各地块的观测，点击「用 GitHub 登录并提交」。首次使用需在 GitHub 授权。页面不自动保存，也不会自动下载文件，刷新前请先提交。
 
-**填写uid，上传原始图片，连续上传数据会增加数据的可信度。** 游戏 UID 和原图均为选填。网页选图仅供本地预览，请把图片粘贴或拖入 GitHub 观测表的「原始图片」栏，随表提交。
-
-可以导入已有 JSON 或手绘结算前的亲本和障碍，再标注子代。一个账号一天的多个地块合并下载为一份 JSON，粘贴到观测表中即可。请注明是否在看到结果之前就决定记录该账号。
+**填写 UID、上传原始图片、连续上传数据会增加数据的可信度。** UID 和图片均可选。直传服务未启用或网络不通时，选「备用 · 仅用 GitHub」，在 GitHub 确认并附图。也可[直接填写 GitHub 观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。
 
 有 GitHub 账号即可填表。请按结算日记录浇水次数、目标深度、子代总数和新色数。**零子代也值得记录**，只报出稀有颜色的日子会高估概率。能附上结算前的文字网格更好。**鼓励填写愿意公开的游戏 UID**，方便识别同一游戏账号、关联连续观测和排查重复。UID 选填，也可以一直沿用随机代号。请勿填写联系方式或上传含私人信息的截图。表单由维护者核对后入库。
 

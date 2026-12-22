@@ -35,7 +35,7 @@
       <input hidden id="importFile" type="file" accept=".json,application/json">
       <button type="button" id="resetDay">新建日记录</button>
     </div>
-    <p class="hint">结算日和账号由所有地块共用。导入会替换整份草稿，请先下载备份。每个地块可画一张亲本网格，留空则只报数量。草稿仅存于本浏览器。</p>
+    <p class="hint">结算日和账号由所有地块共用。导入会替换整份草稿，请先下载备份。每个地块可画一张亲本网格，留空则只报数量。不自动保存，刷新或关闭页面会清空未提交内容。</p>
     <div id="fileMessage" role="status"></div>
   </section>
   <div class="workspace">
@@ -89,18 +89,24 @@
         <label class="field">上传原始图片（选填，可多选）
           <input type="file" id="photos" accept="image/png,image/jpeg,image/webp" multiple>
         </label>
-        <p class="hint">可拖入或粘贴截图。图片仅在本页预览，不写入 JSON，刷新或更换日记录后清空。</p>
+        <p class="hint">可拖入或粘贴截图。点击提交后随记录公开，最多 6 张、合计 15 MiB。</p>
         <div id="previews"></div>
         <p id="photoStatus" class="hint" role="status"></p>
-        <a href="https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml" target="_blank" rel="noopener noreferrer">打开 GitHub 观测投稿表 ↗</a>
-        <p class="hint">将 JSON 粘贴到实测栏，再将图片拖到“原始图片”栏或逐张复制粘贴。提交后公开，请先检查画面。</p>
       </section>
       <div id="results" class="result-list"></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
-      <div class="json-heading"><label for="json">JSON 预览</label></div>
+      <label class="field">是否在看到结果前就决定记录，无论结果如何都上报？
+<select id="sampling"><option>不确定</option><option>已事先选定</option><option>看到结果后才决定投稿</option></select></label>
+<label class="field">采集方式<select id="collection"><option>其他或不确定</option><option>自己的账号直接记录</option><option>访问其他星球记录</option><option>经授权转交他人实测</option></select></label>
+<p class="hint">提交将公开你的 GitHub 用户名、观测数据和所选图片。请先检查截图。无需下载文件。</p>
+<div class="actions"><button type="button" class="primary" id="send" disabled>用 GitHub 登录并提交</button>
+<button type="button" class="secondary" id="backup" disabled>备用 · 仅用 GitHub</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<details><summary>手动备份与 JSON 预览</summary>
+<div class="json-heading"><label for="json">JSON 预览</label></div>
       <textarea id="json" rows="10" readonly placeholder="填写实测数据后自动生成"></textarea>
       <p id="path" class="output-path"></p>
-      <div class="actions"><button id="download" type="button" class="primary" disabled>下载 JSON</button><button id="copy" type="button" class="secondary" disabled>复制 JSON</button></div>
+      <div class="actions"><button id="download" type="button" class="primary" disabled>下载 JSON</button><button id="copy" type="button" class="secondary" disabled>复制 JSON</button></div></details>
     </section>
   </div>
 </main>
@@ -174,38 +180,18 @@ const families = {
   moon_rose: { name:'月季', colors:[['mauve','紫霞','#ac8fc6','#38264b'],['black_velvet','黑绒','#302838','#fff']], recipes:[['mauve','mauve','black_velvet',2]] }
 };
 const byId = id => document.getElementById(id);
-const STORAGE_KEY='petit-flower-research-editor-v1';
+
 const localDate = () => {const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
 const fresh = () => ({family:'winter_adonis',rows:7,cols:7,zoom:100,boundaryMode:'open_grass',cells:Array(49).fill(null),landings:Array(49).fill(null),selected:[0],date:localDate(),source:'',uid:'',plot:'plot-1',water:'',results:{}});
 let state=fresh();
-try {
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
-  if(saved&&families[saved.family]&&Number.isInteger(saved.rows)&&Number.isInteger(saved.cols)&&saved.rows>=3&&saved.rows<=32&&saved.cols>=3&&saved.cols<=32&&Array.isArray(saved.cells)&&saved.cells.length===saved.rows*saved.cols&&Array.isArray(saved.selected)&&saved.selected.every(i=>Number.isInteger(i)&&families[saved.family].recipes[i])&&['open_grass','walled'].includes(saved.boundaryMode)){
-    const valid=new Set(families[saved.family].colors.map(color=>color[0]));
-    if(saved.cells.every(cell=>cell===null||cell==='#'||valid.has(cell))){
-      state={...fresh(),...saved};
-      state.zoom=Number.isFinite(saved.zoom)?Math.max(40,Math.min(180,saved.zoom)):100;
-      const possibleDepths=new Set(saved.selected.map(i=>families[saved.family].recipes[i][3]));
-      state.landings=Array.from({length:saved.cells.length},(_,i)=>{
-        const mark=saved.landings?.[i];
-        return saved.cells[i]===null&&mark&&possibleDepths.has(mark.depth)&&['new','copy'].includes(mark.kind)&&valid.has(mark.color)?mark:null;
-      });
-    }
-  }
-}catch{}
+let submitting=false;
+let otherPlots=[],active=0;
 let brush=families[state.family].recipes[state.selected[0]??0][0];
 let drawMode='parent';
 let markErase=false;
 let history=[];
 let stroke=null;
 let tiles=[];
-let otherPlots=Array.isArray(state.otherPlots)?state.otherPlots:[];
-let active=Number.isInteger(state.active)?state.active:0;
-delete state.active;delete state.otherPlots;
-function persist(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...state,otherPlots,active}));}
-  catch{byId('fileMessage').textContent='本地保存失败，请下载备份。';}
-}
 function colorInfo(id){return families[state.family].colors.find(c=>c[0]===id);}
 function swatch(color){const [id,label,bg,ink]=colorInfo(color);const span=document.createElement('span');span.className='color-chip';span.style.setProperty('--chip-bg',bg);span.style.setProperty('--chip-ink',ink);span.textContent=researchSpecies[state.family].colors[id];span.title=label;return span;}
 function labelColor(color){return colorInfo(color)?.[1]??'';}
@@ -315,7 +301,7 @@ function setZoom(value,point){
   const x=Math.max(0,Math.min(1,(anchor.x-before.left)/before.width)),y=Math.max(0,Math.min(1,(anchor.y-before.top)/before.height));
   state.zoom=next;updateZoomGeometry();syncScrollControls();
   const after=board.getBoundingClientRect();scroller.scrollLeft+=after.left+x*after.width-anchor.x;scroller.scrollTop+=after.top+y*after.height-anchor.y;
-  syncScrollControls();persist();
+  syncScrollControls();
 }
 function syncScrollControls(){
   const scroller=byId('boardScroll');
@@ -453,10 +439,11 @@ function updateExport(){
   let record=null,reason='';
   try{record=buildDay(list,state.date,state.source,state.uid);}catch(e){reason=e.message;}
   byId('json').value=record?JSON.stringify(record,null,2):'';
-  byId('status').textContent=reason||'已合并 '+list.length+' 个地块，可下载投稿。';byId('status').classList.toggle('bad',Boolean(reason));
+  byId('status').textContent=reason||'已合并 '+list.length+' 个地块，可提交。';byId('status').classList.toggle('bad',Boolean(reason));
   byId('path').textContent=record?`data/records/${record.date}/${record.source}.json`:'';
-  byId('download').disabled=byId('copy').disabled=!record;
-  byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');persist();
+  byId('backup').disabled=byId('download').disabled=byId('copy').disabled=!record;
+  byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');
+  byId('send').disabled=!record||submitting;
 }
 const photos=[];
 function showPhotos(){
@@ -662,6 +649,70 @@ byId('results').addEventListener('click',e=>{const button=e.target.closest('[dat
 byId('download').addEventListener('click',()=>{const json=byId('json').value;if(!json)return;const url=URL.createObjectURL(new Blob([json+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${normalizeSource(state.source,state.uid)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 byId('copy').addEventListener('click',async()=>{const json=byId('json');try{await navigator.clipboard.writeText(json.value);}catch{json.focus();json.select();if(!document.execCommand('copy'))return;}byId('status').textContent='已复制 JSON。';});
 renderAll();
+const service='https://petit-planet-flower-records.neon-daisy-2150.chatgpt.site';
+const report=byId('feedback');
+const metadata=()=>({sampling:byId('sampling').value,collection:byId('collection').value});
+byId('backup').onclick=()=>{
+  const doc=JSON.parse(byId('json').value);
+  const dest=new URL('https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new');
+  dest.search=new URLSearchParams({template:'observation.yml',title:'[观测] '+doc.date+' '+doc.source,
+    ...metadata(),day:doc.date,source:doc.source,uid:doc.uid||'',result:JSON.stringify(doc)});
+  const big=dest.href.length>7000;
+  if(big){
+    dest.searchParams.delete('result');
+    byId('json').closest('details').open=true;
+    byId('json').select();
+    report.textContent='记录较长，请复制下方 JSON 到 GitHub 实测栏，或者下载后作为附件上传。';
+  }else report.textContent='已打开 GitHub，请检查预填记录、手动附图后确认。';
+  window.open(dest.href,'_blank','noopener,noreferrer');
+};
+byId('send').onclick=async()=>{
+  if(submitting||!byId('json').value)return;
+  const files=photos.map(p=>p.file);
+  if(files.length>6||files.reduce((n,f)=>n+f.size,0)>15*1024*1024){
+    report.textContent='图片限 6 张、合计 15 MiB。请减少图片或使用备用入口。';return;
+  }
+  const popup=window.open('about:blank','_blank','width=620,height=750');
+  if(!popup){report.textContent='请允许登录弹窗，或使用备用入口。';return;}
+  submitting=true;byId('send').disabled=true;
+  const form=new FormData();
+  form.set('record',byId('json').value);
+  form.set('metadata',JSON.stringify(metadata()));
+  files.forEach(f=>form.append('image',f));
+  let channel,timer;
+  try{
+    report.textContent='正在连接投稿服务…';
+    const res=await fetch(service+'/client',{signal:AbortSignal.timeout(7500)});
+    if(!res.ok)throw Error('直传服务暂不可用。');
+    const {client_id}=await res.json();
+    const nonce=crypto.randomUUID(),verifier=crypto.randomUUID()+crypto.randomUUID();
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+    const challenge=btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+    channel=new BroadcastChannel('flower-'+nonce);
+    const code=await new Promise((resolve,reject)=>{
+      channel.onmessage=e=>resolve(e.data);
+      timer=setTimeout(()=>reject(Error('登录超时。')),180000);
+      popup.opener=null;
+      popup.location.href='https://github.com/login/oauth/authorize?'+new URLSearchParams({client_id,state:nonce,
+        redirect_uri:new URL('callback.html',location.href).href,code_challenge:challenge,code_challenge_method:'S256'});
+      report.textContent='请在 GitHub 窗口授权。授权后将自动提交点击时的记录。';
+    });
+    if(!code)throw Error('未授权。');
+    form.set('code',code);form.set('verifier',verifier);
+    report.textContent='正在提交，请勿关闭页面…';
+    const upload=await fetch(service+'/submit',{method:'POST',body:form,signal:AbortSignal.timeout(90000)});
+    if(!upload.ok)throw Error(upload.status===409?'同一账号当天已有投稿，请先检查记录。':'未确认收件，请检查后再试。');
+    const {url}=await upload.json();
+    if(!url.startsWith('https://github.com/kazari-qwp/petit-planet-flower-breeding/'))throw Error();
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='查看记录';
+    report.replaceChildren('提交成功，等待审核。',a);
+  }catch(e){
+    report.textContent=(e.name==='Error'?e.message:'连接失败，未确认收件。')+' 表单仍在本页，可用「备用 · 仅用 GitHub」。';
+  }finally{
+    clearTimeout(timer);channel?.close();popup.close();submitting=false;updateExport();
+  }
+};
+
 </script>
 </body>
 </html>
