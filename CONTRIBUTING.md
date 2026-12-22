@@ -4,7 +4,7 @@
 
 [打开在线填报页](https://kazari-qwp.github.io/petit-planet-flower-breeding/)，填写当天各地块的观测，点击「用 GitHub 登录并提交」。首次使用需在 GitHub 授权。页面不自动保存，也不会自动下载文件，刷新前请先提交。
 
-**填写 UID、上传原始图片、连续上传数据会增加数据的可信度。** UID 和图片均可选。直传服务未启用或网络不通时，选「备用 · 仅用 GitHub」，在 GitHub 确认并附图。也可[直接填写 GitHub 观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。
+**填写 UID、上传原始图片、连续上传数据会增加数据的可信度。** UID 选填。上传截图和手绘亲本网格任选一种，也可以两种一起提交。截图由当天所有地块共用，只手绘时请为每块田画图。直传服务未启用或网络不通时，选「备用 · 仅用 GitHub」，在 GitHub 确认并附图。也可[直接填写 GitHub 观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。
 
 ## 离线备用
 

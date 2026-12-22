@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>花田实测记录</title>
   <style>
-    :root{color-scheme:light;--bg:#f5f6f2;--card:#fff;--text:#24332d;--muted:#68766d;--line:#dce3da;--accent:#32694e;--soft:#e7f0e7;--danger:#a84033;--tile:40px}
+    :root{color-scheme:only light;--bg:#f4faf9;--card:#fff;--text:#24332d;--muted:#68766d;--line:#dce3da;--accent:#087560;--soft:#e0f7ee;--danger:#a84033;--tile:40px}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.5}main{max-width:1220px;margin:auto;padding:24px 22px 40px}h1{font-size:27px;margin:0 0 20px;font-weight:720;letter-spacing:-.035em}h2{font-size:17px;margin:0 0 14px}h3,p{margin:0}.workspace{display:grid;grid-template-columns:minmax(390px,1.25fr) minmax(325px,.85fr);gap:16px;align-items:start}.left{display:grid;gap:14px}.card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 14px #263c2910}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:620;color:var(--muted)}input,select,button,textarea{font:inherit;color:var(--text)}input,select,textarea{background:white;border:1px solid #cfd9d0;border-radius:8px;padding:8px 10px;width:100%;min-width:0}button{background:white;border:1px solid #cfd9d0;border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:550}button:hover{border-color:var(--accent);background:#f5f8f4}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #75a98a;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.recipe-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.recipe{display:flex;gap:5px;align-items:center;min-height:35px;font-size:13px}.recipe small{font-size:10px;color:var(--muted);font-weight:500}.recipes select{max-width:240px}.color-chip{display:inline-grid;place-items:center;border:1px solid #172a2540;min-width:18px;height:18px;border-radius:50%;color:var(--chip-ink);background:var(--chip-bg);font-size:10px;font-weight:750}.toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.toolbar .field{width:78px}.toolbar .boundary{width:148px}.toolbar button{padding:8px 10px}.palette{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 14px}.brush{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;font-size:12px}.brush .color-chip{width:19px;height:19px}.obstacle-symbol{background:repeating-linear-gradient(135deg,#bcc7bd 0 4px,#dce3dc 4px 8px);display:inline-block;border:1px solid #aeb9ae;width:17px;height:17px;border-radius:4px}.board-scroll{max-height:550px;overflow:auto;padding:4px 0 8px;overscroll-behavior:contain}.board{display:grid;width:max-content;max-width:none;margin:auto;gap:3px;grid-template-columns:24px repeat(var(--cols),var(--tile));grid-auto-rows:var(--tile);align-items:center;touch-action:pan-x pan-y}.coord{text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.cell{display:grid;place-items:center;position:relative;width:var(--tile);height:var(--tile);border-radius:6px;border:1px solid #d7e1d6;background:#edf2eb;padding:0;touch-action:none;user-select:none;font-size:13px;font-weight:750}.cell:hover{outline:2px solid var(--accent);z-index:1}.cell.planted{color:var(--chip-ink);background:var(--chip-bg);border-color:#23312635}.cell.obstacle{background:repeating-linear-gradient(135deg,#c7d1c7 0 5px,#e1e7e0 5px 10px);border-color:#aebbae;color:#59645a}.cell.empty{color:#94a395;font-size:13px}.hint{margin-top:9px;color:var(--muted);font-size:12px}.drawing-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}.count{font-variant-numeric:tabular-nums}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-list{display:grid;gap:9px;margin-top:16px}.result{padding:11px;border-radius:10px;background:#f3f6f1;border:1px solid #e1e8df}.result h3{font-size:13px;font-weight:680;margin:0 0 8px}.result-note{margin-top:8px}.result-note input{padding:6px 8px}.result small{font-weight:500;color:var(--muted)}.json-heading{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:12px;color:var(--muted)}textarea{font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.5;resize:vertical;min-height:150px;max-height:450px;background:#f9faf8}.output-path{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--accent);word-break:break-all;margin:8px 0}.status{font-size:12px;color:var(--muted);min-height:18px;margin:8px 0}.status.bad{color:var(--danger)}.actions{display:flex;gap:8px}.primary{background:var(--accent);color:white;border-color:var(--accent);padding:9px 14px}.primary:hover{background:#25563d;color:white}.secondary{font-size:13px}.recipe-arrow{color:#7a877c}.recipe-choice{max-width:100%;overflow-wrap:anywhere}.wall-hint{display:none;color:#845a2b}.wall-hint.visible{display:block}
     .left,.card{min-width:0}.board-scroll{width:100%;max-width:100%;max-height:550px;overflow:auto;scrollbar-gutter:stable;scrollbar-color:#9eada0 #e7ece5;scrollbar-width:auto}.board-scroll::-webkit-scrollbar{width:12px;height:12px}.board-scroll::-webkit-scrollbar-track{background:#e7ece5;border-radius:8px}.board-scroll::-webkit-scrollbar-thumb{background:#9eada0;border:2px solid #e7ece5;border-radius:8px}.board-scroll::-webkit-scrollbar-thumb:hover{background:#728c78}.board-scroll::-webkit-scrollbar-corner{background:#e7ece5}.coord{height:var(--tile);display:grid;place-items:center;background:var(--card)}.coord-top{position:sticky;top:0;z-index:2}.coord-left{position:sticky;left:0;z-index:2}.coord-corner{position:sticky;top:0;left:0;z-index:3;background:var(--card)}.draw-modes{display:flex;gap:6px;margin:14px 0 0}.draw-modes button{font-size:12px}.landing-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0}.landing-controls[hidden],.palette[hidden]{display:none}.landing-controls .field{min-width:100px;max-width:180px;flex:1}.landing-controls button{font-size:12px;padding:8px}.cell.landing{border:2px dashed var(--accent);color:var(--chip-ink);background:var(--chip-bg)}.cell.landing .landing-tag{position:absolute;right:-4px;top:-5px;font-size:9px;line-height:1.15;font-weight:700;border-radius:4px;padding:2px 3px;background:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--card)}.cell.landing.copy .landing-tag{background:#6b7b8e}.landing-summary{margin:8px 0 0;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px}.landing-summary button{padding:3px 7px;font-size:11px}.drawing-message{font-size:12px;color:var(--danger);margin-top:6px}.drawing-message:empty{display:none}
     .scroll-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:5px 0 10px}.scroll-controls[hidden],.scroll-control[hidden]{display:none}.scroll-control{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:var(--muted)}.scroll-control span{white-space:nowrap}.scroll-control input{width:100%;padding:0;border:0;accent-color:var(--accent);cursor:grab;min-width:0}.scroll-control input:active{cursor:grabbing}
     .zoom-control{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:12px;color:var(--muted);flex-wrap:nowrap}.zoom-control label{white-space:nowrap}.zoom-control input{max-width:230px;border:0;padding:0;accent-color:var(--accent);cursor:grab}.zoom-control button{width:29px;height:29px;padding:0;font-size:17px;line-height:1}.zoom-control output{font-variant-numeric:tabular-nums;min-width:43px;text-align:right;color:var(--text);font-weight:650}.board{--board-scale:1;--coord-size:24px;grid-template-columns:var(--coord-size) repeat(var(--cols),var(--tile));gap:calc(3px * var(--board-scale))}.coord{font-size:clamp(8px,calc(11px * var(--board-scale)),22px)}.cell,.cell.empty{font-size:clamp(8px,calc(13px * var(--board-scale)),24px)}.cell.landing .landing-tag{font-size:clamp(6px,calc(9px * var(--board-scale)),16px);padding:calc(2px * var(--board-scale)) calc(3px * var(--board-scale));right:calc(-3px * var(--board-scale));top:calc(-4px * var(--board-scale))}.color-counts{display:grid;gap:5px;font-size:12px;color:var(--muted);margin-top:7px}.color-count-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.color-count-label{min-width:37px;font-weight:650}.color-count-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--text);font-variant-numeric:tabular-nums}.color-count-chip .color-chip{min-width:15px;height:15px;font-size:9px}.shortcuts{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7;padding-top:10px;border-top:1px solid var(--line)}.shortcuts kbd{border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--bg);font-family:inherit;color:var(--text);font-weight:650;white-space:nowrap}.shortcuts .keys{white-space:nowrap}
     @media(max-width:800px){main{padding:16px 12px 28px}.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.card{padding:14px}h1{font-size:23px;margin-bottom:15px}:root{--tile:36px}.board{margin:0 auto}.toolbar .field{width:72px}.toolbar .boundary{width:136px}.recipe{font-size:12px}.board-scroll{max-height:460px}}
-    @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a211d;--card:#252d27;--text:#e3ebe3;--muted:#a8b6ab;--line:#38483d;--accent:#8ec6a2;--soft:#304d3d;--danger:#f3a799}input,select,textarea,button{background:#202a24;border-color:#46594a}button:hover{background:#304335}.cell.empty{background:#34443a;border-color:#465c48;color:#a0ad9e}.result{background:#2d3930;border-color:#425445}.primary{background:#609b76;border-color:#609b76;color:#142719}.primary:hover{background:#77b38e;color:#142719}.wall-hint{color:#e9bb82}}
     .trust{background:var(--soft);color:var(--accent);padding:12px 15px;border-left:4px solid var(--accent);border-radius:8px;line-height:1.6}
     .proof{margin:14px 0;padding:12px;border:1px dashed #809a8a;border-radius:12px}
     .proof.drag{background:var(--soft)}.proof input{width:100%;max-width:100%}
@@ -28,12 +27,44 @@
     .color-count-chip .color-chip{width:21px;height:21px}
     .color-chip{font-size:0}
     html.no-atlas .color-chip{background:none;color:inherit;font-size:12px}
+    .proof{background:#fff;margin:0 0 16px;padding:16px;border:1px solid #b4e0d5}
+    .method-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .method-row h2,.method-row p{margin:0}
+    .method-row p{margin-top:4px;color:#46645e;font-size:13px}
+    .dropzone{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#ebfaf5;border:2px dashed #49ac90;border-radius:12px;padding:20px 12px;text-align:center;color:#255d50;cursor:pointer}
+    .dropzone:hover,.dropzone:focus-within,.proof.drag .dropzone{background:#d8f6eb;border-color:#087560}
+    .dropzone:focus-within{outline:3px solid #82d6c4}
+    .dropzone input{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer}
+    .upload-label{background:#087560;color:white;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:9px;font-size:16px;font-weight:700}
+    .dropzone small{display:block;color:#486b62;font-size:12px;margin-top:4px}
+    .toolbar .field:has(#activePlot){width:155px;max-width:100%}
+    .draw-switch{background:white;color:#086552;border-color:#75b8a9}
+    #photoStatus:empty{display:none}
+    #drawPanel[hidden]{display:none}
+    #materials{font-size:13px;color:#176553;line-height:1.6}
+    #materials.bad{color:var(--danger)}
+    .trust{background:none;border:0;margin:0 0 14px;padding:0;font-size:14px;color:#49665e}
+    #previews{grid-template-columns:repeat(auto-fill,minmax(min(163px,100%),1fr))}
+    @media(max-width:540px){.method-row button{width:100%}.dropzone{flex-direction:column}.proof{padding:12px}}
   </style>
 </head>
 <body>
 <main>
   <h1>花田实测记录</h1>
-  <p class="trust">填写 UID，上传原始图片，连续上传数据会增加数据的可信度。两项均可选，零产出也欢迎记录。</p>
+  <p class="trust">填写 UID、上传原始图片、连续上传数据会增加数据的可信度。零产出也欢迎记录。</p>
+  <section class="card proof" id="proof" aria-label="观测材料">
+    <div class="method-row">
+      <div><h2>上传图片或手动绘图</h2><p>任选一种，也可以两种一起提交。上传截图后无需画图。</p></div>
+      <button id="drawOpen" class="draw-switch" type="button" aria-controls="drawPanel" aria-expanded="false">手动绘图 ↓</button>
+    </div>
+    <label class="dropzone">
+      <input type="file" id="photos" aria-label="上传原始图片，可多选" accept="image/png,image/jpeg,image/webp" multiple>
+      <span class="upload-label"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>上传原始图片</span>
+      <span>点击选择、拖入或粘贴截图<small>PNG、JPG、WebP · 最多 6 张，共 15 MiB · 随投稿公开</small></span>
+    </label>
+    <div id="previews"></div>
+    <p id="photoStatus" class="hint" role="status"></p>
+  </section>
   <section class="card" style="margin-bottom:16px">
     <h2>同一天、同一账号的地块</h2>
     <div class="toolbar">
@@ -44,7 +75,7 @@
       <input hidden id="importFile" type="file" accept=".json,application/json">
       <button type="button" id="resetDay">新建日记录</button>
     </div>
-    <p class="hint">结算日和账号由所有地块共用。导入会替换整份草稿，请先下载备份。每个地块可画一张亲本网格，留空则只报数量。不自动保存，刷新或关闭页面会清空未提交内容。</p>
+    <p class="hint">结算日和账号由所有地块共用。导入会替换整份草稿，请先下载备份。图片由当天所有地块共用，手绘按地块分别记录。不自动保存，刷新或关闭页面会清空未提交内容。</p>
     <div id="fileMessage" role="status"></div>
   </section>
   <div class="workspace">
@@ -55,7 +86,8 @@
         <label class="field">花种<select id="family" aria-label="花种"></select></label>
         <div class="recipe-list" id="recipes" aria-label="杂交配方"></div>
       </section>
-      <section class="card" aria-labelledby="draw-heading">
+      <button type="button" id="drawToggle" class="draw-switch" aria-controls="drawPanel" aria-expanded="false">展开手动绘图</button>
+      <section class="card" id="drawPanel" hidden aria-labelledby="draw-heading">
         <h2 id="draw-heading">手动绘图</h2>
         <div class="toolbar">
           <label class="field">行数<input id="rows" type="number" min="3" max="32" step="1" value="7"></label>
@@ -86,7 +118,7 @@
       </section>
     </div>
     <section class="card" aria-labelledby="export-heading">
-      <h2 id="export-heading">导出实测 JSON</h2>
+      <h2 id="export-heading">填写观测结果</h2>
       <div class="form-grid">
         <label class="field">结算日<input id="date" type="date"></label>
         <label class="field">游戏账号代号<input id="source" placeholder="ext-mint72" maxlength="27" autocomplete="off" aria-describedby="sourceHint"><span id="sourceHint" class="hint" style="margin-top:0;font-weight:400">投稿代号使用 ext- 前缀。</span></label>
@@ -94,21 +126,14 @@
         <label class="field">地块代号<input id="plot" value="plot-1" maxlength="32"></label>
         <label class="field">好友浇水次数<select id="water"><option value="">请选择</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       </div>
-      <p class="hint">按结算前的亲本绘图，产出仅填写实际观察值。没有产出时填 0。</p>
-      <section id="proof" class="proof" aria-label="原始图片">
-        <label class="field">上传原始图片（选填，可多选）
-          <input type="file" id="photos" accept="image/png,image/jpeg,image/webp" multiple>
-        </label>
-        <p class="hint">可拖入或粘贴截图。点击提交后随记录公开，最多 6 张、合计 15 MiB。</p>
-        <div id="previews"></div>
-        <p id="photoStatus" class="hint" role="status"></p>
-      </section>
+      <p class="hint">请填写实际数量，图片不会自动识别。没有产出时填 0。</p>
       <div id="results" class="result-list"></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <label class="field">是否在看到结果前就决定记录，无论结果如何都上报？
 <select id="sampling"><option>不确定</option><option>已事先选定</option><option>看到结果后才决定投稿</option></select></label>
 <label class="field">采集方式<select id="collection"><option>其他或不确定</option><option>自己的账号直接记录</option><option>访问其他星球记录</option><option>经授权转交他人实测</option></select></label>
 <p class="hint">提交将公开你的 GitHub 用户名、观测数据和所选图片。请先检查截图。无需下载文件。</p>
+<p id="materials" role="status"></p>
 <div class="actions"><button type="button" class="primary" id="send" disabled>用 GitHub 登录并提交</button>
 <button type="button" class="secondary" id="backup" disabled>备用 · 仅用 GitHub</button></div>
 <p id="feedback" role="status" aria-live="polite"></p>
@@ -482,11 +507,34 @@ function updateExport(){
   byId('json').value=record?JSON.stringify(record,null,2):'';
   byId('status').textContent=reason||'已合并 '+list.length+' 个地块，可提交。';byId('status').classList.toggle('bad',Boolean(reason));
   byId('path').textContent=record?`data/records/${record.date}/${record.source}.json`:'';
-  byId('backup').disabled=byId('download').disabled=byId('copy').disabled=!record;
+  const drawn=list.filter(hasDrawing).length;
+  const ready=photos.length>0||drawn===list.length;
+  const parts=[];
+  if(photos.length)parts.push(photos.length+' 张原图');
+  if(drawn)parts.push(drawn+' 个地块的手绘图');
+  byId('materials').textContent=ready?'将随记录提交 '+parts.join(' 和 ')+'。':drawn?'还有地块未绘图，请补画或上传截图。':'请上传原图或手绘亲本，任选一种即可。';
+  byId('materials').classList.toggle('bad',!ready&&!!record);
+  if(record&&!ready)byId('status').textContent='观测数量已填写，请补充图片或手绘图。';
+  byId('backup').disabled=!record||!ready||submitting;
+  byId('download').disabled=byId('copy').disabled=!record;
   byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');
-  byId('send').disabled=!record||submitting;
+  byId('send').disabled=!record||!ready||submitting;
 }
 const photos=[];
+function hasDrawing(plot){return plot.cells.some(c=>c&&c!=='#')||plot.landings.some(Boolean);}
+function toggleDrawing(open,scroll=false){
+  byId('drawPanel').hidden=!open;
+  for(const id of ['drawOpen','drawToggle'])byId(id).setAttribute('aria-expanded',String(open));
+  byId('drawOpen').textContent=open?'查看手绘板 ↓':'手动绘图 ↓';
+  byId('drawToggle').textContent=open?'收起手绘板（保留已画内容）':'展开手动绘图';
+  if(open){
+    updateZoomGeometry();syncScrollControls();
+    if(scroll)byId('drawToggle').scrollIntoView({block:'start'});
+  }
+}
+byId('drawOpen').onclick=()=>toggleDrawing(true,true);
+byId('drawToggle').onclick=()=>toggleDrawing(byId('drawPanel').hidden);
+
 function showPhotos(){
   const target=byId('previews');target.replaceChildren();
   for(const item of photos){
@@ -511,6 +559,7 @@ function showPhotos(){
     };
     figure.append(img,label,copy,remove);target.append(figure);
   }
+  updateExport();
   byId('photoStatus').textContent=photos.length?'已选 '+photos.length+' 张，尚未上传到 GitHub。':'';
 }
 function addPhotos(files){
@@ -526,7 +575,7 @@ function resetPhotos(){
   byId('sampling').selectedIndex=byId('collection').selectedIndex=0;
   byId('feedback').textContent='';
   for(const item of photos)URL.revokeObjectURL(item.url);
-  photos.length=0;showPhotos();
+  photos.length=0;showPhotos();toggleDrawing(false);
 }
 byId('photos').onchange=e=>{addPhotos(e.target.files);e.target.value='';};
 const proof=byId('proof');
@@ -541,6 +590,7 @@ function activate(list,index,date,source,uid=''){
   brush=families[state.family].recipes[state.selected[0]??0][0];
   byId('fileMessage').textContent='';
   renderAll();
+  if(hasDrawing(state))toggleDrawing(true);
 }
 byId('activePlot').onchange=e=>activate(drafts(),e.target.selectedIndex,state.date,state.source,state.uid);
 byId('addPlot').onclick=()=>{
@@ -673,6 +723,7 @@ byId('scrollRows').addEventListener('input',e=>{scroller.scrollTop=Number(e.targ
 scroller.addEventListener('scroll',syncScrollControls,{passive:true});
 window.addEventListener('resize',()=>{updateZoomGeometry();syncScrollControls();});
 window.addEventListener('keydown',e=>{
+  if(byId('drawPanel').hidden)return;
   if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;
   const key=e.key.toLowerCase();if(!['1','2','q'].includes(key)||!selectedDepths().length)return;
   e.preventDefault();if(drawMode!=='landing')setDrawMode('landing');
@@ -706,7 +757,7 @@ byId('backup').onclick=()=>{
     byId('json').closest('details').open=true;
     byId('json').select();
     report.textContent='记录较长，请复制下方 JSON 到 GitHub 实测栏，或者下载后作为附件上传。';
-  }else report.textContent='已打开 GitHub，请检查预填记录、手动附图后确认。';
+  }else report.textContent='已打开 GitHub，请检查预填记录，如有原图请手动附上后确认。';
   window.open(dest.href,'_blank','noopener,noreferrer');
 };
 byId('send').onclick=async()=>{
