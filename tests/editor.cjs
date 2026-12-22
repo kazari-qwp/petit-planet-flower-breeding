@@ -18,7 +18,7 @@ for(const id of ['1','2','3','4','ext8','ext9','123456789','ext-12345678','ext-u
 assert.equal(normalizeSource('Mint72'),'ext-mint72');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const clone=obj=>JSON.parse(JSON.stringify(obj));
-const round=d=>clone(buildDay(importDay(d),d.date,d.source));
+const round=d=>clone(buildDay(importDay(d),d.date,d.source,d.uid));
 const sample=read('examples/observation.json');
 assert.deepEqual(round(sample),sample);
 const posted=read('data/records/2026-12-21/ext-ouyang.json');
@@ -39,7 +39,21 @@ bad.plots[1].id=bad.plots[0].id;
 assert.throws(()=>round(bad),/重复/);
 const only=clone(sample);delete only.plots[0].blocks;
 assert.deepEqual(round(only),only);
-const cases=[round(mixed),only];
+const withUid={...sample,uid:'001234567'};
+assert.deepEqual(round(withUid),withUid);
+assert.equal(normalizeSource('',withUid.uid),'ext-uid-001234567');
+assert.throws(()=>round({...withUid,uid:123456789}));
+const cases=[round(mixed),only,round(withUid),round({...withUid,source:'ext-uid-001234567'})];
+for(const src of ['ext-ccino','ext-ouyang']){
+  const incoming=read('data/records/2026-12-22/'+src+'.json');
+  const out=round(incoming);
+  assert.deepEqual(out.plots[0].blocks,incoming.plots[0].blocks);
+  for(const [i,r] of incoming.plots[0].results.entries()){
+    assert.equal(coords(r.notes).length,r.children);
+    assert.deepEqual(coords(out.plots[0].results[i].notes),coords(r.notes));
+  }
+  cases.push(out);
+}
 for(const [family,info] of Object.entries(vm.runInContext('families',ctx))){
  for(const [a,b,c,depth] of info.recipes){
   const d=vm.runInContext('fresh()',ctx);

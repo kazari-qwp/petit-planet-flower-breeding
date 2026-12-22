@@ -10,9 +10,24 @@
 
 [下载花田实测记录工具](https://raw.githubusercontent.com/kazari-qwp/petit-planet-flower-breeding/main/editor/flower-research-record.html)（右键另存为 HTML，用浏览器打开） · [查看源码](editor/flower-research-record.html)
 
+**填写uid，上传原始图片，连续上传数据会增加数据的可信度。** 游戏 UID 和原图均为选填。网页选图仅供本地预览，请把图片粘贴或拖入 GitHub 观测表的「原始图片」栏，随表提交。
+
 可以导入已有 JSON 或手绘结算前的亲本和障碍，再标注子代。一个账号一天的多个地块合并下载为一份 JSON，粘贴到观测表中即可。请注明是否在看到结果之前就决定记录该账号。
 
-有 GitHub 账号即可填表。请按结算日记录浇水次数、目标深度、子代总数和新色数。**零子代也值得记录**，只报出稀有颜色的日子会高估概率。能附上结算前的文字网格更好。请勿上传游戏 UID 或私人截图。表单由维护者核对后入库。
+有 GitHub 账号即可填表。请按结算日记录浇水次数、目标深度、子代总数和新色数。**零子代也值得记录**，只报出稀有颜色的日子会高估概率。能附上结算前的文字网格更好。**鼓励填写愿意公开的游戏 UID**，方便识别同一游戏账号、关联连续观测和排查重复。UID 选填，也可以一直沿用随机代号。请勿填写联系方式或上传含私人信息的截图。表单由维护者核对后入库。
+
+## 按上传者查数据
+
+[GitHub 上传者目录](data/by-uploader) · [逐地块明细 CSV](data/observations.csv) · [来源与采样台账](data/sources.csv)
+
+截至 12 月 22 日共 41 份记录文件、110 条地块与深度记录、438 株子代，其中新色 131 株、复制 307 株。上传者是 GitHub 账号，游戏账号由来源代号和可选 UID 标记。历史外源截图由维护者整理，不能据此推断玩家身份。
+
+|12 月 22 日投稿|好友浇水|子代|新色|复制|采样依据|
+|---|---:|---:|---:|---:|---|
+|[Ouyang-y](data/by-uploader/Ouyang-y) · [#4](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/4)|4/4|32|13|19|连续两天投稿，较高可信，当天未明示预选。金色新色 6 株达假设上限|
+|[jiguancheng](data/by-uploader/jiguancheng) · [#5](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/5)|0/4|4|1|3|作者填写“不确定”，计入零次好友浇水组|
+
+连续投稿单列。含连续投稿的 A+B 扩展组满浇原始计数为 120 株新色 / 392 株子代。此比值包含触顶记录，不能直接替代下方的 q 估计。
 
 ## 满浇水概率
 
@@ -90,11 +105,12 @@
 ```sh
 python scripts/validate.py --export observations.csv
 python scripts/count.py
+python scripts/catalog.py --check
 python analysis/2026-12-20/replay.py
 python scripts/replay.py
 ```
 
-- **更新统计** · validate 和 count 读取 [按日期整理的观测](data/records)。导出文件请用新文件名。count 计算生花后出现新色的概率 q，触顶时只报原始计数。
+- **更新统计** · validate 和 count 读取 [按日期整理的观测](data/records)。导出文件请用新文件名。count 计算生花后出现新色的概率 q，触顶的账号日只报原始计数，其余账号日继续统计。
 - **重放研究** · analysis 下的 replay.py 复算本页权重与参数。scripts/replay.py 使用 12 月 14 日留存的似然网格。新增数量不会自动更新生花概率 p 或判定模型权重。重新拟合需要开局布局和联合模拟，见 [方法与复算说明](references/methods.md)。
 - **交给 AI** · 让助手先读 [SKILL.md](SKILL.md)，再提供结算日期、地块、浇水和子代记录。截图留在本地核对。
 

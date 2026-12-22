@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-22",
+  "source": "ext-ccino",
+  "plots": [
+    {
+      "id": "plot-1",
+      "species": "ice",
+      "water": 0,
+      "blocks": [
+        [
+          "W.W.W.W.......",
+          "WOWOWOWOW.....",
+          "WWWWWWWWO.....",
+          "W.W.W.W.W.W.W.",
+          "WOWOWOWOWOWOWO",
+          "WWWWWWWWWWWWWW",
+          ".............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 1,
+          "notes": "落点(行,列)：复制 O(4,4)(4,14)；复制 W(4,6)；新色 H(7,2)"
+        }
+      ]
+    }
+  ]
+}

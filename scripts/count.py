@@ -25,12 +25,19 @@ for key,k in totals.items():
     cap=[0,10,8,6][key[-1]]
     if k>cap: raise ValueError(key)
     if k==cap: capped.add(key[:2])
-if capped: print('Capped source-days, raw counts only:',sorted(capped))
+if capped: print('Capped source-days (raw counts only):',sorted(capped))
+with (Path(__file__).resolve().parents[1]/'data/sources.csv').open(encoding='utf-8-sig') as f:
+    continuous={(r['date'],r['source']) for r in csv.DictReader(f) if r['sampling']=='连续投稿未明示预选'}
 for w in sorted({x[3] for x in rows}):
     group=[r for r in rows if r[3]==w]
     print('water',w,'new / total',summarise(group)[:2])
-    if w!=4 or capped:continue
-    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('AB',[x for x in group if x[4] in ('1','2','3','4') or (x[5],x[4]) in preselected]),('all',group)]:
+    if w!=4:continue
+    ab=[x for x in group if x[4] in ('1','2','3','4') or (x[5],x[4]) in preselected]
+    extra=[x for x in group if (x[5],x[4]) in continuous]
+    print('AB + continuous (raw new / total)',summarise(ab+extra)[:2])
+    group=[x for x in group if (x[5],x[4]) not in capped]
+    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('AB',[x for x in group if x[4] in ('1','2','3','4') or (x[5],x[4]) in preselected]),('all_uncapped',group)]:
+        if not sub:continue
         k,n,l=summarise(sub)
         levels=[summarise([x for x in sub if x[0]==d]) for d in (1,2,3)]
         print(label,[(a,b) for a,b,_ in levels],'shared q',round((1+k)/(2+n),6),

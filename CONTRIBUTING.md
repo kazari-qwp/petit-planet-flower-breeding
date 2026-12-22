@@ -2,20 +2,23 @@
 
 ## 使用离线记录页
 
+**填写uid，上传原始图片，连续上传数据会增加数据的可信度。** 游戏 UID 和原图均为选填。网页选图仅供本地预览，请把图片粘贴或拖入 GitHub 观测表的「原始图片」栏，随表提交。
+
 下载 [花田实测记录工具](editor/flower-research-record.html)，在浏览器中打开。每个地块可画一张 3–32 行、3–32 列的网格。支持导入该工具导出的 JSON，落点采用从 1 开始的行列坐标。多块独立网格共用一个地块编号时，请直接按 JSON 格式投稿。切换账号或日期前请下载备份，点击“新建日记录”。导出后请复核匿名代号和同日各地块合计。
 
 
 ## 方法一 · 在网页填表
 
-[打开观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。每个游戏账号每天填一份，多个地块分行写。GitHub 会公开你的用户名和表单内容。请使用随机游戏账号代号，不要填写昵称、UID、联系方式或上传原始截图。只有获得授权的数据才可公开。纠错请回复原 Issue 或注明原记录位置，避免重复。
+[打开观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。每个游戏账号每天填一份，多个地块分行写。GitHub 会公开你的用户名和表单内容。鼓励填写愿意公开的游戏 UID，选填。也可以只使用稳定的随机代号。请勿填写联系方式或上传含私人信息的截图。只有获得授权的数据才可公开。纠错请回复原 Issue 或注明原记录位置，避免重复。
 
 ## 方法二 · 提交 JSON
 
-复制 [示例文件](examples/observation.json)，把示例数据全部换成实测值。在 [网页新建文件](https://github.com/kazari-qwp/petit-planet-flower-breeding/new/main) 时填入类似 `data/records/2026-12-15/ext-mint72.json` 的路径，按提示创建分支或 Fork 并提交 Pull Request。同日同来源已有文件就直接编辑它。无需改 CSV。每个账号选一个不冲突的随机代号，以后沿用。
+复制 [示例文件](examples/observation.json)，把示例数据全部换成实测值。在 [网页新建文件](https://github.com/kazari-qwp/petit-planet-flower-breeding/new/main) 时填入类似 `data/records/2026-12-15/ext-mint72.json` 的路径，按提示创建分支或 Fork 并提交 Pull Request。同日同来源已有文件就直接编辑它。维护者会补充来源标签并生成明细。请沿用同一个游戏账号的代号。新游戏账号可只在离线工具里填写 UID，工具会生成 ext-uid-数字 作为来源代号。
 
 |字段|写法|
 |---|---|
 |date / source|结算日 YYYY-MM-DD 与账号代号，须与路径一致。新来源用 ext- 加随机小写字母或数字，全长不超过 27。历史 1–4、ext8、ext9 保留。历史外部数据未知结算日时用收到日期。|
+|uid 可省略|顶层游戏 UID 用 1–19 位数字字符串，保留前导零。使用 ext-uid-数字 时两者须一致。公开后会随记录展示，已有代号无需更名。|
 |plots / id|每个地块一项。id 用小写字母开头，可含数字和短横线，最长 32 字符。同一片共享亲本或落点的田放在一起。|
 |species / water|ice 冰凌花、ma 大花马齿苋、rose 月季。water 是本次好友浇水次数，整数 0–4。未知、同一田浇水不一致或未收录花种请走表单待核。|
 |blocks 可省略|结算前的亲本网格，多个隔离区用多个等宽字符串数组。点为空位，井号为障碍，图外默认空地。[查看图例](references/rules.md)。子代不要画进亲本网格。|
@@ -36,5 +39,6 @@
    python scripts/count.py
    ```
 3. 只从 data/records 汇总。快照校验清单 original-package.txt 对应发布前的交接包，不能用于校验改版后的仓库。库存、预测及历史网格缓存勿作为新观测追加。
-4. 事先选定、无论结果都记录的满浇外源样本经确认后，把日期、代号及来源加入 [预选清单](data/preselected.csv)。AB 统计按日期和账号匹配，不按用户名前缀推测。
-5. count 的 internal 固定为账号 1、2，all 包含所有满浇来源。不同浇水组分开。新增 p 模型数据需补齐布局、复算似然并更新带日期的报告。详见 [复算方法](references/methods.md)。
+4. 在 [来源台账](data/sources.csv) 为每份记录登记一行。按 GitHub 发帖者或 PR 作者填写 uploader，注明投稿渠道 channel、采集方式 collection、原图评论 image_reference（可空）、sampling、confidence、water_basis、unit 和原帖 reference。历史截图按整理入库者归类。好友浇水次数以每个地块的 water 为准。0 次须有依据，未知不可填 0。连续投稿可标较高可信，单独列出，未确认时不要补写事前选定。运行 `python scripts/catalog.py` 生成上传者目录和 [逐地块 CSV](data/observations.csv)，随记录一同提交。明细每行对应一个地块和目标深度，daily_new 是同账号日同深度合计，不要跨行累加。
+5. 事先选定、无论结果都记录的满浇外源样本经确认后，把日期、代号及来源加入 [预选清单](data/preselected.csv)。AB 统计按日期和账号匹配，不按用户名前缀推测。
+6. count 的 internal 固定为账号 1、2，all_uncapped 为所有未触顶的满浇来源，仅作对照。不同浇水组分开。新增 p 模型数据需补齐布局、复算似然并更新带日期的报告。详见 [复算方法](references/methods.md)。

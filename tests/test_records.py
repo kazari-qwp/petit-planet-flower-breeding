@@ -23,6 +23,14 @@ class Records(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(doc)
 
+    def test_uid(self):
+        self.doc.update(uid='001234567',source='ext-uid-001234567')
+        validate(self.doc)
+        for bad in ['1234567', 1234567, '', 'name', '9'*20]:
+            self.doc['uid']=bad
+            with self.assertRaises(ValueError):
+                validate(self.doc)
+
     def test_preselected(self):
         with (ROOT/'data/preselected.csv').open(encoding='utf-8') as f:
             keys=[(r['date'],r['source']) for r in csv.DictReader(f)]

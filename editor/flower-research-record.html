@@ -12,11 +12,19 @@
     .zoom-control{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:12px;color:var(--muted);flex-wrap:nowrap}.zoom-control label{white-space:nowrap}.zoom-control input{max-width:230px;border:0;padding:0;accent-color:var(--accent);cursor:grab}.zoom-control button{width:29px;height:29px;padding:0;font-size:17px;line-height:1}.zoom-control output{font-variant-numeric:tabular-nums;min-width:43px;text-align:right;color:var(--text);font-weight:650}.board{--board-scale:1;--coord-size:24px;grid-template-columns:var(--coord-size) repeat(var(--cols),var(--tile));gap:calc(3px * var(--board-scale))}.coord{font-size:clamp(8px,calc(11px * var(--board-scale)),22px)}.cell,.cell.empty{font-size:clamp(8px,calc(13px * var(--board-scale)),24px)}.cell.landing .landing-tag{font-size:clamp(6px,calc(9px * var(--board-scale)),16px);padding:calc(2px * var(--board-scale)) calc(3px * var(--board-scale));right:calc(-3px * var(--board-scale));top:calc(-4px * var(--board-scale))}.color-counts{display:grid;gap:5px;font-size:12px;color:var(--muted);margin-top:7px}.color-count-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.color-count-label{min-width:37px;font-weight:650}.color-count-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--text);font-variant-numeric:tabular-nums}.color-count-chip .color-chip{min-width:15px;height:15px;font-size:9px}.shortcuts{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7;padding-top:10px;border-top:1px solid var(--line)}.shortcuts kbd{border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--bg);font-family:inherit;color:var(--text);font-weight:650;white-space:nowrap}.shortcuts .keys{white-space:nowrap}
     @media(max-width:800px){main{padding:16px 12px 28px}.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.card{padding:14px}h1{font-size:23px;margin-bottom:15px}:root{--tile:36px}.board{margin:0 auto}.toolbar .field{width:72px}.toolbar .boundary{width:136px}.recipe{font-size:12px}.board-scroll{max-height:460px}}
     @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a211d;--card:#252d27;--text:#e3ebe3;--muted:#a8b6ab;--line:#38483d;--accent:#8ec6a2;--soft:#304d3d;--danger:#f3a799}input,select,textarea,button{background:#202a24;border-color:#46594a}button:hover{background:#304335}.cell.empty{background:#34443a;border-color:#465c48;color:#a0ad9e}.result{background:#2d3930;border-color:#425445}.primary{background:#609b76;border-color:#609b76;color:#142719}.primary:hover{background:#77b38e;color:#142719}.wall-hint{color:#e9bb82}}
+    .trust{background:var(--soft);color:var(--accent);padding:12px 15px;border-left:4px solid var(--accent);border-radius:8px;line-height:1.6}
+    .proof{margin:14px 0;padding:12px;border:1px dashed #809a8a;border-radius:12px}
+    .proof.drag{background:var(--soft)}.proof input{width:100%;max-width:100%}
+    .proof a{color:var(--accent);font-weight:600}
+    #previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px}
+    #previews figure{margin:8px 0;min-width:0}#previews img{width:100%;height:105px;object-fit:contain;background:var(--bg);border-radius:6px}
+    #previews figcaption{font-size:12px;overflow-wrap:anywhere}#previews button{padding:5px;font-size:12px;margin:3px}
   </style>
 </head>
 <body>
 <main>
   <h1>花田实测记录</h1>
+  <p class="trust">填写uid，上传原始图片，连续上传数据会增加数据的可信度。两项均可选，零产出也欢迎记录。</p>
   <section class="card" style="margin-bottom:16px">
     <h2>同一天、同一账号的地块</h2>
     <div class="toolbar">
@@ -71,11 +79,22 @@
       <h2 id="export-heading">导出实测 JSON</h2>
       <div class="form-grid">
         <label class="field">结算日<input id="date" type="date"></label>
-        <label class="field">匿名账号代号<input id="source" placeholder="ext-mint72" maxlength="27" autocomplete="off" aria-describedby="sourceHint"><span id="sourceHint" class="hint" style="margin-top:0;font-weight:400">投稿代号使用 ext- 前缀。</span></label>
+        <label class="field">游戏账号代号<input id="source" placeholder="ext-mint72" maxlength="27" autocomplete="off" aria-describedby="sourceHint"><span id="sourceHint" class="hint" style="margin-top:0;font-weight:400">投稿代号使用 ext- 前缀。</span></label>
+        <label class="field">游戏 UID（选填，投稿后公开）<input id="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="选填，仅填游戏数字 ID"><span class="hint">会随投稿公开。已有代号请沿用，新账号只填 UID 也可以。</span></label>
         <label class="field">地块代号<input id="plot" value="plot-1" maxlength="32"></label>
         <label class="field">好友浇水次数<select id="water"><option value="">请选择</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       </div>
       <p class="hint">按结算前的亲本绘图，产出仅填写实际观察值。没有产出时填 0。</p>
+      <section id="proof" class="proof" aria-label="原始图片">
+        <label class="field">上传原始图片（选填，可多选）
+          <input type="file" id="photos" accept="image/png,image/jpeg,image/webp" multiple>
+        </label>
+        <p class="hint">可拖入或粘贴截图。图片仅在本页预览，不写入 JSON，刷新或更换日记录后清空。</p>
+        <div id="previews"></div>
+        <p id="photoStatus" class="hint" role="status"></p>
+        <a href="https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml" target="_blank" rel="noopener noreferrer">打开 GitHub 观测投稿表 ↗</a>
+        <p class="hint">将 JSON 粘贴到实测栏，再将图片拖到“原始图片”栏或逐张复制粘贴。提交后公开，请先检查画面。</p>
+      </section>
       <div id="results" class="result-list"></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <div class="json-heading"><label for="json">JSON 预览</label></div>
@@ -157,7 +176,7 @@ const families = {
 const byId = id => document.getElementById(id);
 const STORAGE_KEY='petit-flower-research-editor-v1';
 const localDate = () => {const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
-const fresh = () => ({family:'winter_adonis',rows:7,cols:7,zoom:100,boundaryMode:'open_grass',cells:Array(49).fill(null),landings:Array(49).fill(null),selected:[0],date:localDate(),source:'',plot:'plot-1',water:'',results:{}});
+const fresh = () => ({family:'winter_adonis',rows:7,cols:7,zoom:100,boundaryMode:'open_grass',cells:Array(49).fill(null),landings:Array(49).fill(null),selected:[0],date:localDate(),source:'',uid:'',plot:'plot-1',water:'',results:{}});
 let state=fresh();
 try {
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
@@ -369,18 +388,20 @@ function landingNotes(depth,state){
     const [kind,color]=key.split(':');return `${kind==='new'?'新色':'复制'} ${researchSpecies[state.family].colors[color]}${positions.join('')}`;
   }).join('；'):'';
 }
-function normalizeSource(raw){
+function normalizeSource(raw,uid=''){
+  if(typeof uid!=='string'||(uid&&!/^[0-9]{1,19}$/.test(uid)))return '';
+  if(uid&&(!raw.trim()||raw.trim()==='ext-uid-'+uid))return 'ext-uid-'+uid;
   const value=raw.trim().toLowerCase();
   if(!value||/^(?:[1-4]|ext8|ext9)$/.test(value)||/\d{8,}|uid/i.test(value))return '';
   const slug=value.replace(/^ext-/,'');
   return /^[a-z0-9][a-z0-9-]{0,22}$/.test(slug)?'ext-'+slug:'';
 }
 function buildPlot(state){
-  const data={date:state.date,source:normalizeSource(state.source),id:state.plot.trim(),water:Number(state.water),results:[]};
+  const data={date:state.date,source:normalizeSource(state.source,state.uid),id:state.plot.trim(),water:Number(state.water),results:[]};
   let reason='';
   if(!state.selected.length)reason='请选择至少一个目标配方。';
   else if(!state.date)reason='请选择结算日。';
-  else if(!data.source)reason='请填写有效的匿名账号代号，例如 ext-mint72。';
+  else if(!data.source)reason='请填写有效的游戏账号代号，例如 ext-mint72。';
   else if(/\d{8,}|uid/i.test(data.id)||!/^[a-z][a-z0-9-]{0,31}$/.test(data.id))reason='地块代号请用小写字母开头，仅含小写字母、数字和短横线，不要填 UID。';
   else if(state.water==='')reason='请选择实际好友浇水次数。';
   for(const depth of selectedDepths(state)){
@@ -396,16 +417,17 @@ function buildPlot(state){
   }
   const garden={family:state.family,rows:state.rows,cols:state.cols,boundaryMode:state.boundaryMode,cells:state.cells.map(c=>c==='#'?null:c),obstacles:state.cells.map(c=>c==='#')};
   const record=reason?null:researchObservation(garden,data);
-  if(!record&&!reason)reason='请核对日期及备注格式，勿填 UID、链接或个人信息。';
+  if(!record&&!reason)reason='请核对日期及备注格式，UID 请填在专用栏，不要填写链接或联系方式。';
   if(reason)throw Error(reason);
   const plot=record.plots[0];
   if(!state.cells.some(Boolean)&&!state.landings.some(Boolean))delete plot.blocks;
   return plot;
 }
-function buildDay(drafts,date,source){
+function buildDay(drafts,date,source,uid=''){
+  if(typeof uid!=='string'||(uid&&!/^[0-9]{1,19}$/.test(uid)))throw Error('游戏 UID 需为 1–19 位数字。');
   const plots=[],ids=new Set(),totals=[0,0,0,0];
   for(const draft of drafts){
-    const plot=buildPlot({...draft,date,source});
+    const plot=buildPlot({...draft,date,source,uid});
     if(ids.has(plot.id))throw Error('地块代号重复，请修改 '+plot.id);
     ids.add(plot.id);
     for(const r of plot.results){
@@ -414,7 +436,7 @@ function buildDay(drafts,date,source){
     }
     plots.push(plot);
   }
-  const doc={date,source:normalizeSource(source),plots};
+  const doc={date,source:normalizeSource(source,uid),...(uid?{uid}:{}),plots};
   if(new Blob([JSON.stringify(doc,null,2)]).size>=262144)throw Error('记录超出 256 KiB，请缩小空白区域。');
   return doc;
 }
@@ -422,46 +444,92 @@ function drafts(){
   const list=otherPlots.slice();list.splice(active,0,state);return list;
 }
 function updateExport(){
-  const source=normalizeSource(state.source);
-  byId('sourceHint').textContent=source?'投稿代号为 '+source:'请用随机代号。1–4、ext8、ext9 为保留代号，勿填 UID 或连续 8 位数字。';
+  const source=normalizeSource(state.source,state.uid);
+  byId('sourceHint').textContent=source?'投稿代号为 '+source:'请填写随机代号或在 UID 栏填游戏编号。1–4、ext8、ext9 是保留代号。';
   const list=drafts(),select=byId('activePlot');
   select.replaceChildren(...list.map((d,i)=>new Option((i+1)+' · '+d.plot,i)));
   select.selectedIndex=active;
   byId('removePlot').disabled=list.length===1;
   let record=null,reason='';
-  try{record=buildDay(list,state.date,state.source);}catch(e){reason=e.message;}
+  try{record=buildDay(list,state.date,state.source,state.uid);}catch(e){reason=e.message;}
   byId('json').value=record?JSON.stringify(record,null,2):'';
   byId('status').textContent=reason||'已合并 '+list.length+' 个地块，可下载投稿。';byId('status').classList.toggle('bad',Boolean(reason));
   byId('path').textContent=record?`data/records/${record.date}/${record.source}.json`:'';
   byId('download').disabled=byId('copy').disabled=!record;
   byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');persist();
 }
-function activate(list,index,date,source){
+const photos=[];
+function showPhotos(){
+  const target=byId('previews');target.replaceChildren();
+  for(const item of photos){
+    const figure=document.createElement('figure'),img=document.createElement('img'),label=document.createElement('figcaption');
+    img.alt=item.file.name;img.src=item.url;label.textContent=item.file.name;
+    const copy=document.createElement('button'),remove=document.createElement('button');
+    copy.type=remove.type='button';copy.textContent='复制图片';remove.textContent='移除';
+    remove.onclick=()=>{URL.revokeObjectURL(item.url);photos.splice(photos.indexOf(item),1);showPhotos();};
+    copy.onclick=async()=>{
+      try{
+        let blob=item.file;
+        if(blob.type!=='image/png'){
+          await img.decode();
+          const canvas=document.createElement('canvas');
+          canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+          canvas.getContext('2d').drawImage(img,0,0);
+          blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        }
+        await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+        byId('photoStatus').textContent='已复制，请粘贴到 GitHub 原始图片栏。';
+      }catch{byId('photoStatus').textContent='无法复制，请从文件夹将原图直接拖入 GitHub 原始图片栏。';}
+    };
+    figure.append(img,label,copy,remove);target.append(figure);
+  }
+  byId('photoStatus').textContent=photos.length?'已选 '+photos.length+' 张，尚未上传到 GitHub。':'';
+}
+function addPhotos(files){
+  let skipped=0;
+  for(const file of files){
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type)){skipped++;continue;}
+    photos.push({file,url:URL.createObjectURL(file)});
+  }
+  showPhotos();
+  if(skipped)byId('photoStatus').textContent+=' 仅支持 PNG、JPEG 和 WebP。';
+}
+function resetPhotos(){
+  for(const item of photos)URL.revokeObjectURL(item.url);
+  photos.length=0;showPhotos();
+}
+byId('photos').onchange=e=>{addPhotos(e.target.files);e.target.value='';};
+const proof=byId('proof');
+proof.ondragover=e=>{e.preventDefault();proof.classList.add('drag');};
+proof.ondragleave=()=>proof.classList.remove('drag');
+proof.ondrop=e=>{e.preventDefault();proof.classList.remove('drag');addPhotos(e.dataTransfer.files);};
+document.addEventListener('paste',e=>{if(e.clipboardData?.files.length){e.preventDefault();addPhotos(e.clipboardData.files);}});
+function activate(list,index,date,source,uid=''){
   active=index;otherPlots=list.slice();
-  state={...otherPlots.splice(index,1)[0],date,source};
+  state={...otherPlots.splice(index,1)[0],date,source,uid};
   history=[];stroke=null;drawMode='parent';
   brush=families[state.family].recipes[state.selected[0]??0][0];
   byId('fileMessage').textContent='';
   renderAll();
 }
-byId('activePlot').onchange=e=>activate(drafts(),e.target.selectedIndex,state.date,state.source);
+byId('activePlot').onchange=e=>activate(drafts(),e.target.selectedIndex,state.date,state.source,state.uid);
 byId('addPlot').onclick=()=>{
   const list=drafts();let n=list.length+1;
   while(list.some(d=>d.plot.trim()==='plot-'+n))n++;
   list.push({...fresh(),plot:'plot-'+n});
-  activate(list,list.length-1,state.date,state.source);
+  activate(list,list.length-1,state.date,state.source,state.uid);
 };
 byId('removePlot').onclick=()=>{
   const list=drafts();
   if(list.length<2||!confirm('移除当前地块及其全部实测数据？'))return;
-  list.splice(active,1);activate(list,Math.min(active,list.length-1),state.date,state.source);
+  list.splice(active,1);activate(list,Math.min(active,list.length-1),state.date,state.source,state.uid);
 };
 byId('resetDay').onclick=()=>{
-  if(confirm('清空所有地块并开始新的日记录？'))activate([fresh()],0,localDate(),state.source);
+  if(confirm('清空所有地块和图片并开始新的日记录？')){resetPhotos();activate([fresh()],0,localDate(),state.source,state.uid);}
 };
 function importDay(doc){
   const fail=()=>{throw Error('请使用本工具的观测 JSON，每个地块最多一张 3–32 行列的网格。请检查账号、配方和数量。');};
-  if(!Array.isArray(doc.plots)||!doc.plots.length||typeof doc.source!=='string'||!normalizeSource(doc.source)||typeof doc.date!=='string')fail();
+  if(!Array.isArray(doc.plots)||!doc.plots.length||typeof doc.source!=='string'||!normalizeSource(doc.source,doc.uid)||typeof doc.date!=='string')fail();
   const list=doc.plots.map(p=>{
     const family=Object.keys(researchSpecies).find(k=>researchSpecies[k].species===p.species);
     if(!family||!Array.isArray(p.results)||!p.results.length||typeof p.id!=='string'||!Number.isInteger(p.water))fail();
@@ -497,7 +565,7 @@ function importDay(doc){
     }
     return d;
   });
-  buildDay(list,doc.date,doc.source);
+  buildDay(list,doc.date,doc.source,doc.uid);
   return list;
 }
 byId('importBtn').onclick=()=>byId('importFile').click();
@@ -507,14 +575,14 @@ byId('importFile').onchange=async e=>{
     if(file.size>262144)throw Error('文件超过 256 KiB。');
     const doc=JSON.parse(await file.text()),list=importDay(doc);
     if(confirm('将用 '+list.length+' 个地块替换当前全部草稿，继续吗？')){
-      activate(list,0,doc.date,doc.source);
+      resetPhotos();activate(list,0,doc.date,doc.source,doc.uid??'');
       byId('fileMessage').textContent='已导入。配方按深度勾选，围墙显示为网格中的障碍。';
     }
   }catch(err){byId('fileMessage').textContent=err instanceof SyntaxError?'JSON 格式错误。':err.message;}
   e.target.value='';
 };
 function renderAll(){
-  for(const key of ['family','rows','cols','boundary','date','source','plot','water'])byId(key).value=state[key==='boundary'?'boundaryMode':key];
+  for(const key of ['family','rows','cols','boundary','date','source','uid','plot','water'])byId(key).value=state[key==='boundary'?'boundaryMode':key];
   renderRecipes();renderPalette();renderBoard();renderResults();setDrawMode(drawMode);updateExport();byId('undo').disabled=!history.length;
 }
 for(const [id,family] of Object.entries(families)){const option=document.createElement('option');option.value=id;option.textContent=family.name;byId('family').append(option);}
@@ -588,10 +656,10 @@ board.addEventListener('pointermove',e=>{if(!stroke||e.pointerId!==stroke.pointe
 for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{stroke=null;});
 board.addEventListener('contextmenu',e=>e.preventDefault());
 board.addEventListener('click',e=>{const cell=e.target.closest('[data-cell]');if(cell&&e.detail===0){snapshot();applyBrush(Number(cell.dataset.cell),drawMode,chosenBrush(false));}});
-for(const id of ['date','source','plot','water'])byId(id).addEventListener('input',e=>{state[id]=e.target.value;updateExport();});
+for(const id of ['date','source','uid','plot','water'])byId(id).addEventListener('input',e=>{state[id]=e.target.value;updateExport();});
 byId('results').addEventListener('input',e=>{const {depth,key}=e.target.dataset;if(!depth||!key)return;state.results[depth]={...(state.results[depth]??{children:'',newColor:'',notes:''}),[key]:e.target.value};updateExport();});
 byId('results').addEventListener('click',e=>{const button=e.target.closest('[data-use-marks]');if(!button)return;const depth=Number(button.dataset.useMarks),counts=landingCounts(depth);state.results[depth]={...(state.results[depth]??{notes:''}),children:String(counts.children),newColor:String(counts.newColor)};renderResults();updateExport();});
-byId('download').addEventListener('click',()=>{const json=byId('json').value;if(!json)return;const url=URL.createObjectURL(new Blob([json+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${normalizeSource(state.source)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+byId('download').addEventListener('click',()=>{const json=byId('json').value;if(!json)return;const url=URL.createObjectURL(new Blob([json+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${normalizeSource(state.source,state.uid)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 byId('copy').addEventListener('click',async()=>{const json=byId('json');try{await navigator.clipboard.writeText(json.value);}catch{json.focus();json.select();if(!document.execCommand('copy'))return;}byId('status').textContent='已复制 JSON。';});
 renderAll();
 </script>

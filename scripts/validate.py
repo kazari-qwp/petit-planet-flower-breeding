@@ -25,10 +25,15 @@ def unique(pairs):
 
 
 def validate(doc):
-    check(type(doc) is dict and set(doc) == {'date','source','plots'}, 'document keys')
+    check(type(doc) is dict and {'date','source','plots'} <= set(doc) <= {'date','source','plots','uid'}, 'document keys')
+    if 'uid' in doc:
+        check(isinstance(doc['uid'],str) and re.fullmatch('[0-9]{1,19}',doc['uid']), 'game uid')
     day, source = doc['date'], doc['source']
     check(isinstance(day,str) and date.fromisoformat(day).isoformat() == day, 'date')
-    check(isinstance(source,str) and re.fullmatch(r'[1234]|ext[89]|ext-[a-z0-9][a-z0-9-]{0,22}',source) and not re.search(r'uid|[0-9]{8,}',source), 'source')
+    if isinstance(source,str) and source.startswith('ext-uid-'):
+        check('uid' in doc and source=='ext-uid-'+doc['uid'], 'uid mismatch')
+    else:
+        check(isinstance(source,str) and re.fullmatch(r'[1234]|ext[89]|ext-[a-z0-9][a-z0-9-]{0,22}',source) and not re.search(r'uid|[0-9]{8,}',source), 'source')
     check(type(doc['plots']) is list and doc['plots'], 'empty plots')
     ids, totals, rows = set(), Counter(), []
     for p in doc['plots']:

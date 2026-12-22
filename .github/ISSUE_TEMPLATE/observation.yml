@@ -5,7 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        这里的内容和提交者的 GitHub 用户名会公开。请用随机代号，勿填游戏 UID、昵称或联系方式。请勿上传原图。
+        这里的内容和提交者的 GitHub 用户名会公开。鼓励填写愿意公开的游戏 UID，也可只用随机代号。请勿填写联系方式或上传含私人信息的截图。
+        填写uid，上传原始图片，连续上传数据会增加数据的可信度。UID 和图片均为选填。
         可粘贴记录工具导出的 JSON，或每个地块每个目标深度写一行。如有不确定项，请在备注中注明。
   - type: dropdown
     id: sampling
@@ -18,11 +19,25 @@ body:
   - type: input
     id: source
     attributes:
-      label: 账号代号
+      label: 账号代号（已填 UID 时可省略）
       description: 自选 ext- 开头的小写字母与数字组合，同一游戏账号沿用同一代号。
       placeholder: ext-mint72
     validations:
-      required: true
+      required: false
+  - type: input
+    id: uid
+    attributes:
+      label: 游戏 UID（推荐，选填，公开展示）
+      description: 只填游戏内数字编号，已有账号代号请继续沿用。账号代号和 UID 至少填一项。
+  - type: dropdown
+    id: collection
+    attributes:
+      label: 数据采集方式
+      options:
+        - 自己的账号直接记录
+        - 访问其他星球记录
+        - 经授权转交他人实测
+        - 其他或不确定
   - type: input
     id: day
     attributes:
@@ -46,10 +61,17 @@ body:
       label: 结算前布局、子代位置与备注（选填）
       description: 一行一排，点为空地，井号为障碍。请注明字母含义、颜色疑点、其他田是否触顶，若为纠错请附上原记录编号。
       render: text
+  - type: textarea
+    id: photos
+    attributes:
+      label: 原始图片（选填）
+      description: 可拖入或粘贴多张截图。请标注地块及重叠部分，并检查画面是否适合公开。
+    validations:
+      required: false
   - type: checkboxes
     id: consent
     attributes:
       label: 公开确认
       options:
-        - label: 我有权公开这些观测，已去除个人信息，重复提交或更正已注明。
+        - label: 我有权公开这些观测，已去除不愿公开的信息，重复提交或更正已注明。
           required: true
