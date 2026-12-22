@@ -6,7 +6,15 @@ body:
     attributes:
       value: |
         这里的内容和提交者的 GitHub 用户名会公开。请用随机代号，勿填游戏 UID、昵称或联系方式。请勿上传原图。
-        每个地块每个目标深度写一行。如有不确定项，请在备注中注明。
+        可粘贴记录工具导出的 JSON，或每个地块每个目标深度写一行。如有不确定项，请在备注中注明。
+  - type: dropdown
+    id: sampling
+    attributes:
+      label: 看到结果之前是否已选定这个账号，无论结果如何都会记录？
+      options:
+        - 已事先选定
+        - 看到结果后才决定投稿
+        - 不确定
   - type: input
     id: source
     attributes:

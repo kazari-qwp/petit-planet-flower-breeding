@@ -1,6 +1,0 @@
-35 ..W.W.W.W/.OWOWOWO./W.W.W.W.W/.OWOWOWO./W.W.W.W.W/.OWOWOWO./W.W.W.W.W/.OWOWOWO./W.W.W.W..///RRRR/RWW./.WWR/RRRR
-R22 WW.W.W.W./OWO.OWOWO/WWWWWWWWW/.O..O..O./W.WW.WWWW/.O..O..O./WWWWWWWWW/.OO.O.OWO/.WWW.W.W.
-L2 WW.W.W.W.../OWO.OWOWOR./WWWWWWWWW../.O..O..O.../W.WW.WWWW../.O..O..O.../WWWWWWWWW../.OO.O.OWO../.WWW.W.W.../.........../.........../.........../.........../...........
-L4 ..W.W.W..../.OWOWOWOW../WWW.W.WOW../.O.OWOW.W../W.WWW.WOW../..O...WO.../.WWW..W.W../.OWOW.WO.../..W.WOW.WW./.........O./.........../RRRR......./RW.RW....../..WR.R.....
-T0 .W.W.W.W./OWO.OWOWO/WWWWWWWWW/.O..O..O./W.WW.WWWW/.O..O..O./WWWWWWWWW/.OO.O.OWO/.WWW.W.W.///RRR/RWR/R.R
-U .W.W.W.W./OWO.OWOWO/WWWWWWWW./.O..O..O./W.WW.WWWW/.O..O..O./WWWWWWWWW/.OO.O.OWO/.WWW.W.W.///RRRRR/.W.W./RRRRR

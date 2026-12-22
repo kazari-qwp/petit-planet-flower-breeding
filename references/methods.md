@@ -7,31 +7,12 @@
 ```sh
 python -X utf8 scripts/count.py
 python -X utf8 scripts/replay.py
-python -X utf8 scripts/day.py examples/account2.json examples/ma.json --trials 5000
-python -X utf8 scripts/plan.py examples/account2.json --days 17 --trials 300 --out candidate.json
+python -X utf8 scripts/validate.py
+python -X utf8 analysis/2026-12-20/replay.py
 ```
 
-1. count 默认从 data/records 读取，亦可传入 CSV 路径。它 检查重复键、上限和数量，复算 q。截至 2026-12-14 的快照中满浇为 13/50，共享 q=0.269231。遇到触顶会只报原始计数，需改为截尾或直接模拟。
+1. count 默认从 data/records 读取，亦可传入 CSV 路径。它检查重复键、上限和数量，复算 q。截至 2026-12-14 的快照中满浇为 13/50，共享 q=0.269231。遇到触顶会只报原始计数，需改为截尾或直接模拟。
 2. replay 从已保存的 4 份似然网格复算 12 月 14 日截面的后验，输出 replay.txt。可传 1 2 或 3 4 选种子组。它是历史快照，**不会读取新 JSON 或 CSV**。
-3. day 对任意合规布局给出库存、相邻配方对数、无空或无配偶坐标、两模型单日平均子代及加权结果。坐标依次为区、行、列，均从 1 起。A3 应为 150 对、无余株和失配株。new_H 是新增目标奶黄，copy_H 是复制的奶黄。两者分开处理。
-4. plan 适用于 ice、ma 的月度起点。可从头生成独立小组，也可加入用户提供的共享布局一起比。--days 是截止日减去今晚的日历天数，12 月 14 日到 31 日填 17。输出文件名必须未使用。结果按新金株当月实际可采朵数计，不含已有金株的固定产量。
-
-## 换自己的库存
-
-复制 examples 下的 JSON，改 stock 和 blocks。只想生成初始布局就省略 blocks。每个数组是一块等宽网格，外侧默认可落地。若有墙或道路，明确用 # 做边框。不同区不能互相抢空格，若会共享落点必须画在同一网格内。示例使用默认满浇值，可选 model 对象覆盖共享参数。
-
-```json
-{
-  "species": "ice",
-  "stock": {"W": 9, "O": 1, "H": 1},
-  "blocks": [["WWW", "WOW", "W.W"], ["WHW"]],
-  "model": {"plant_p": 0.1853, "neighbor_p": 0.086, "plant_weight": 0.3214, "q": 0.2692307692307692}
-}
-```
-
-plan 按深度 3、2、支线、上游分配，每组以少数方一株配 1 到 7 株。马齿苋可让剩余奶桃两两自交。枚举不同分配比，保留同库存输入布局。第一天按网格逐格模拟，以后用隔离小组近似，每组每天至多一株，逐株和逐邻的机会数分别为 k+1、2k。每条路径先按权重固定一种机制。入围前三和输入布局用独立随机数、四倍次数复测。MC95_halfwidth 是均值的近似模拟误差半宽，不含真实机制、参数或策略误差。默认次数只适合演示。差距小时增大次数、更换种子，或保留简单方案。
-
-这是方便迁移的基准工具。它假设能每日重排、位置充足、已知配方可用，不会自行优化共享网格，也不模拟保底或浇水加成。交接项目还用了随机退火、共享区与多日策略搜索，历史结果应按下面的专用程序复算。新布局若要突破基准，可先生成多份共享候选，调用 plan.estimate(spec,days,runs,seed) 比较，再以独立样本复测。固定参数与未来策略，不能直接横比不同版本的绝对产量。
 
 ## 概率推断
 
@@ -43,24 +24,13 @@ work/nine.cs 的 grids 使用 W 表示配方一方，O 表示另一方，H 用�
 
 ## 历史精确入口
 
-需 PowerShell 7.4 以上、.NET 8 以上；每条用新进程，在工作副本运行。prob 将重算并覆盖 work/nine1 到 nine4。布局任务未带 -Final 时写初筛文件，带 -Final 时按存档短名单复测。历史原始输出在 history 中保留。
+PowerShell 7.4 和 .NET 8 可重新计算 12 月 14 日的似然网格。以下命令会更新 work/nine1 至 nine4。
 
 ```sh
 pwsh -NoProfile -File scripts/rebuild.ps1 prob
 python -X utf8 scripts/replay.py
-pwsh -NoProfile -File scripts/rebuild.ps1 ice14 -Final
-pwsh -NoProfile -File scripts/rebuild.ps1 four -Final
-pwsh -NoProfile -File scripts/rebuild.ps1 ma -Final
 ```
-
-|任务|输入|比较范围|
-|---|---|---|
-|ice14|ice14.cs、ice14end、ice14.all、.policy、.short|12 月 14 日账号 2，66 组，复测 20 组，每机制每组 22 万首日样本|
-|four|four.cs、fourend 及 four 前缀文件|同日账号 4，73 组，35 组，每组 30 万；当时未纳入外部数据|
-|ma|fix.cs、fcheck、maFix 前缀文件|12 月 13 日更正后的账号 1，p₂ 两种情景，不能解读为逐株与逐邻|
-
-.all 每行是候选标签和布局，斜线换行、三个斜线表示隔两行。ma 两田用空格分开。输出 .final1 和 .final2 的列为任务、情景、候选、累计金花均值、相对首个保留候选的增量、增量误差半宽、主线深度 1 子代、支线子代、深度 2 子代。按各情景权重加权均值后排名。首日按低阶、支线和高阶子代数分组，复用后续路径，按剩余天数分三段调整分配，未来小块经验采样。深度 1 触顶时历史近似优先处理主线。计分为每株新金株贡献 max(0,min(5,截止日−生成日))，不计退化再利用。专用 C# 有固定库存、日期、网格步幅、状态编码和模型参数，不能直接替换库存运行。附加的退火源文件为算法参考，预生成候选已附，不需要先跑搜索。
 
 ## 日常录入
 
-以 [投稿说明](../CONTRIBUTING.md) 为准。导出的 CSV 的日期是结果日期，外部样本用收到日期。唯一键为 date、source、plot、depth。新增外部来源以 ext 开头。children 包含新色和复制，water 是 0 到 4 的整数，未知时先另存待核。保持同日同账号同深度共同上限。用户库存以最新实报为准。每次记录保留当日亲本图、可用空位与遮挡、目标配方、子代位置、颜色识别依据和变更说明，避免一张照片作为结果和次日基线被计两次。
+以 [投稿说明](../CONTRIBUTING.md) 为准。导出的 CSV 的日期是结果日期，仅在历史外部样本结算日期未知时用收到日期。唯一键为 date、source、plot、depth。新增外部来源以 ext 开头。children 包含新色和复制，water 是 0 到 4 的整数，未知时先另存待核。保持同日同账号同深度共同上限。每次记录保留当日亲本图、可用空位与遮挡、目标配方、子代位置、颜色识别依据和变更说明，避免一张照片作为结果和次日基线被计两次。

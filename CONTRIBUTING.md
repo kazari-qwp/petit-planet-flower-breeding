@@ -1,5 +1,10 @@
 # 提交花田观测
 
+## 使用离线记录页
+
+下载 [花田实测记录工具](editor/flower-research-record.html)，在浏览器中打开。每个地块可画一张 3–32 行、3–32 列的网格。支持导入该工具导出的 JSON，落点采用从 1 开始的行列坐标。多块独立网格共用一个地块编号时，请直接按 JSON 格式投稿。切换账号或日期前请下载备份，点击“新建日记录”。导出后请复核匿名代号和同日各地块合计。
+
+
 ## 方法一 · 在网页填表
 
 [打开观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。每个游戏账号每天填一份，多个地块分行写。GitHub 会公开你的用户名和表单内容。请使用随机游戏账号代号，不要填写昵称、UID、联系方式或上传原始截图。只有获得授权的数据才可公开。纠错请回复原 Issue 或注明原记录位置，避免重复。
@@ -31,4 +36,5 @@
    python scripts/count.py
    ```
 3. 只从 data/records 汇总。快照校验清单 original-package.txt 对应发布前的交接包，不能用于校验改版后的仓库。库存、预测及历史网格缓存勿作为新观测追加。
-4. count 的 internal 固定为账号 1、2，all 包含所有满浇来源。不同浇水组分开。新增 p 模型数据需补齐布局、复算似然并更新带日期的报告。详见 [复算方法](references/methods.md)。
+4. 事先选定、无论结果都记录的满浇外源样本经确认后，把日期、代号及来源加入 [预选清单](data/preselected.csv)。AB 统计按日期和账号匹配，不按用户名前缀推测。
+5. count 的 internal 固定为账号 1、2，all 包含所有满浇来源。不同浇水组分开。新增 p 模型数据需补齐布局、复算似然并更新带日期的报告。详见 [复算方法](references/methods.md)。

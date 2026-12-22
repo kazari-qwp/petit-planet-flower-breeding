@@ -17,6 +17,19 @@
 <body>
 <main>
   <h1>花田实测记录</h1>
+  <section class="card" style="margin-bottom:16px">
+    <h2>同一天、同一账号的地块</h2>
+    <div class="toolbar">
+      <label class="field">切换地块<select id="activePlot"></select></label>
+      <button type="button" id="addPlot">新增地块</button>
+      <button type="button" id="removePlot">移除当前地块</button>
+      <button type="button" id="importBtn">导入 JSON</button>
+      <input hidden id="importFile" type="file" accept=".json,application/json">
+      <button type="button" id="resetDay">新建日记录</button>
+    </div>
+    <p class="hint">结算日和账号由所有地块共用。导入会替换整份草稿，请先下载备份。每个地块可画一张亲本网格，留空则只报数量。草稿仅存于本浏览器。</p>
+    <div id="fileMessage" role="status"></div>
+  </section>
   <div class="workspace">
     <div class="left">
       <section class="card recipes" aria-labelledby="recipe-heading">
@@ -167,13 +180,19 @@ let markErase=false;
 let history=[];
 let stroke=null;
 let tiles=[];
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}}
+let otherPlots=Array.isArray(state.otherPlots)?state.otherPlots:[];
+let active=Number.isInteger(state.active)?state.active:0;
+delete state.active;delete state.otherPlots;
+function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...state,otherPlots,active}));}
+  catch{byId('fileMessage').textContent='本地保存失败，请下载备份。';}
+}
 function colorInfo(id){return families[state.family].colors.find(c=>c[0]===id);}
 function swatch(color){const [id,label,bg,ink]=colorInfo(color);const span=document.createElement('span');span.className='color-chip';span.style.setProperty('--chip-bg',bg);span.style.setProperty('--chip-ink',ink);span.textContent=researchSpecies[state.family].colors[id];span.title=label;return span;}
 function labelColor(color){return colorInfo(color)?.[1]??'';}
 function snapshot(){history.push({rows:state.rows,cols:state.cols,cells:state.cells.slice(),landings:state.landings.slice(),selected:state.selected.slice()});if(history.length>50)history.shift();byId('undo').disabled=false;}
-function landingCounts(depth){
-  const marks=state.landings.filter(mark=>mark?.depth===depth);
+function landingCounts(depth,draft=state){
+  const marks=draft.landings.filter(mark=>mark?.depth===depth);
   return {children:marks.length,newColor:marks.filter(mark=>mark.kind==='new').length};
 }
 function allLandingCounts(){return Object.fromEntries(selectedDepths().map(depth=>[depth,landingCounts(depth)]));}
@@ -317,7 +336,7 @@ function updateCounts(){
     node.append(row);
   }
 }
-function selectedDepths(){return [...new Set(state.selected.map(i=>families[state.family].recipes[i][3]))].sort((a,b)=>a-b);}
+function selectedDepths(draft=state){return [...new Set(draft.selected.map(i=>families[draft.family].recipes[i][3]))].sort((a,b)=>a-b);}
 function renderResults(){
   const node=byId('results');node.replaceChildren();
   for(const depth of selectedDepths()){
@@ -338,7 +357,7 @@ function renderResults(){
     const note=makeField('补充备注（不含 UID）','notes','text');note.classList.add('result-note');section.append(note);node.append(section);
   }
 }
-function landingNotes(depth){
+function landingNotes(depth,state){
   const groups=new Map(),offset=state.boundaryMode==='walled'?1:0;
   state.landings.forEach((mark,index)=>{
     if(!mark||mark.depth!==depth)return;
@@ -352,39 +371,148 @@ function landingNotes(depth){
 }
 function normalizeSource(raw){
   const value=raw.trim().toLowerCase();
-  if(/^(?:[1-4]|ext[a-z0-9-]{1,24})$/.test(value))return value;
-  return /^[a-z0-9][a-z0-9-]{0,22}$/.test(value)?`ext-${value}`:'';
+  if(!value||/^(?:[1-4]|ext8|ext9)$/.test(value)||/\d{8,}|uid/i.test(value))return '';
+  const slug=value.replace(/^ext-/,'');
+  return /^[a-z0-9][a-z0-9-]{0,22}$/.test(slug)?'ext-'+slug:'';
 }
-function updateExport(){
+function buildPlot(state){
   const data={date:state.date,source:normalizeSource(state.source),id:state.plot.trim(),water:Number(state.water),results:[]};
-  const sourceHint=byId('sourceHint');
-  sourceHint.textContent=data.source&&data.source!==state.source.trim()?`实际投稿代号：${data.source}`:data.source?'投稿代号格式有效。':'投稿代号使用小写字母、数字和短横线，自动添加 ext-。';
   let reason='';
   if(!state.selected.length)reason='请选择至少一个目标配方。';
   else if(!state.date)reason='请选择结算日。';
   else if(!data.source)reason='请填写有效的匿名账号代号，例如 ext-mint72。';
-  else if(!/^[a-z][a-z0-9-]{0,31}$/.test(data.id))reason='地块代号需以小写字母开头，仅使用小写字母、数字或短横线。';
+  else if(/\d{8,}|uid/i.test(data.id)||!/^[a-z][a-z0-9-]{0,31}$/.test(data.id))reason='地块代号请用小写字母开头，仅含小写字母、数字和短横线，不要填 UID。';
   else if(state.water==='')reason='请选择实际好友浇水次数。';
-  for(const depth of selectedDepths()){
+  for(const depth of selectedDepths(state)){
     const value=state.results[depth];
     if(!value||value.children===''||value.newColor===''){if(!reason)reason=`请填写深度 ${depth} 的两项实际数量，零产出填 0。`;continue;}
     const children=Number(value.children),new_color=Number(value.newColor);
     if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`深度 ${depth} 的新色数量需要在 0 至子代总数及日上限之间。`;}
-    const marked=landingCounts(depth);
+    const marked=landingCounts(depth,state);
     if(new_color<marked.newColor||children-new_color<marked.children-marked.newColor){if(!reason)reason=`深度 ${depth} 的实测数量小于已标记的对应子代数量。`;}
-    const notes=[landingNotes(depth),value.notes].filter(Boolean).join('；');
+    const notes=[landingNotes(depth,state),value.notes].filter(Boolean).join('；');
     if([...notes].length>300&&!reason)reason=`深度 ${depth} 的落点与备注超过目标仓库的 300 字限制，请缩短补充备注或分区记录。`;
     data.results.push({depth,children,new_color,...(notes?{notes}:{})});
   }
   const garden={family:state.family,rows:state.rows,cols:state.cols,boundaryMode:state.boundaryMode,cells:state.cells.map(c=>c==='#'?null:c),obstacles:state.cells.map(c=>c==='#')};
   const record=reason?null:researchObservation(garden,data);
   if(!record&&!reason)reason='请核对日期及备注格式，勿填 UID、链接或个人信息。';
+  if(reason)throw Error(reason);
+  const plot=record.plots[0];
+  if(!state.cells.some(Boolean)&&!state.landings.some(Boolean))delete plot.blocks;
+  return plot;
+}
+function buildDay(drafts,date,source){
+  const plots=[],ids=new Set(),totals=[0,0,0,0];
+  for(const draft of drafts){
+    const plot=buildPlot({...draft,date,source});
+    if(ids.has(plot.id))throw Error('地块代号重复，请修改 '+plot.id);
+    ids.add(plot.id);
+    for(const r of plot.results){
+      totals[r.depth]+=r.new_color;
+      if(totals[r.depth]>[0,10,8,6][r.depth])throw Error('深度 '+r.depth+' 的新色合计超过账号日上限。');
+    }
+    plots.push(plot);
+  }
+  const doc={date,source:normalizeSource(source),plots};
+  if(new Blob([JSON.stringify(doc,null,2)]).size>=262144)throw Error('记录超出 256 KiB，请缩小空白区域。');
+  return doc;
+}
+function drafts(){
+  const list=otherPlots.slice();list.splice(active,0,state);return list;
+}
+function updateExport(){
+  const source=normalizeSource(state.source);
+  byId('sourceHint').textContent=source?'投稿代号为 '+source:'请用随机代号。1–4、ext8、ext9 为保留代号，勿填 UID 或连续 8 位数字。';
+  const list=drafts(),select=byId('activePlot');
+  select.replaceChildren(...list.map((d,i)=>new Option((i+1)+' · '+d.plot,i)));
+  select.selectedIndex=active;
+  byId('removePlot').disabled=list.length===1;
+  let record=null,reason='';
+  try{record=buildDay(list,state.date,state.source);}catch(e){reason=e.message;}
   byId('json').value=record?JSON.stringify(record,null,2):'';
-  byId('status').textContent=reason||'已生成可投稿的 JSON。';byId('status').classList.toggle('bad',Boolean(reason));
-  byId('path').textContent=record?`data/records/${data.date}/${data.source}.json`:'';
+  byId('status').textContent=reason||'已合并 '+list.length+' 个地块，可下载投稿。';byId('status').classList.toggle('bad',Boolean(reason));
+  byId('path').textContent=record?`data/records/${record.date}/${record.source}.json`:'';
   byId('download').disabled=byId('copy').disabled=!record;
   byId('wallHint').classList.toggle('visible',state.boundaryMode==='walled');persist();
 }
+function activate(list,index,date,source){
+  active=index;otherPlots=list.slice();
+  state={...otherPlots.splice(index,1)[0],date,source};
+  history=[];stroke=null;drawMode='parent';
+  brush=families[state.family].recipes[state.selected[0]??0][0];
+  byId('fileMessage').textContent='';
+  renderAll();
+}
+byId('activePlot').onchange=e=>activate(drafts(),e.target.selectedIndex,state.date,state.source);
+byId('addPlot').onclick=()=>{
+  const list=drafts();let n=list.length+1;
+  while(list.some(d=>d.plot.trim()==='plot-'+n))n++;
+  list.push({...fresh(),plot:'plot-'+n});
+  activate(list,list.length-1,state.date,state.source);
+};
+byId('removePlot').onclick=()=>{
+  const list=drafts();
+  if(list.length<2||!confirm('移除当前地块及其全部实测数据？'))return;
+  list.splice(active,1);activate(list,Math.min(active,list.length-1),state.date,state.source);
+};
+byId('resetDay').onclick=()=>{
+  if(confirm('清空所有地块并开始新的日记录？'))activate([fresh()],0,localDate(),state.source);
+};
+function importDay(doc){
+  const fail=()=>{throw Error('请使用本工具的观测 JSON，每个地块最多一张 3–32 行列的网格。请检查账号、配方和数量。');};
+  if(!Array.isArray(doc.plots)||!doc.plots.length||typeof doc.source!=='string'||!normalizeSource(doc.source)||typeof doc.date!=='string')fail();
+  const list=doc.plots.map(p=>{
+    const family=Object.keys(researchSpecies).find(k=>researchSpecies[k].species===p.species);
+    if(!family||!Array.isArray(p.results)||!p.results.length||typeof p.id!=='string'||!Number.isInteger(p.water))fail();
+    const grid=p.blocks?.[0]??Array(7).fill('.......');
+    if(p.blocks!==undefined&&(!Array.isArray(p.blocks)||p.blocks.length!==1||!Array.isArray(p.blocks[0])))fail();
+    if(grid.length<3||grid.length>32||grid.some(row=>typeof row!=='string'||row.length<3||row.length>32||row.length!==grid[0].length))fail();
+    const d={...fresh(),family,plot:p.id,water:String(p.water),rows:grid.length,cols:grid[0].length};
+    const colors=Object.fromEntries(Object.entries(researchSpecies[family].colors).map(([a,b])=>[b,a]));
+    d.cells=[...grid.join('')].map(ch=>ch==='.'?null:ch==='#'?'#':colors[ch]??fail());
+    d.landings=d.cells.map(()=>null);
+    d.selected=[];
+    for(const r of p.results){
+      if(!researchDepths(family).includes(r.depth)||d.results[r.depth]||!Number.isSafeInteger(r.children)||!Number.isSafeInteger(r.new_color)||typeof (r.notes??'')!=='string')fail();
+      families[family].recipes.forEach((recipe,i)=>{if(recipe[3]===r.depth)d.selected.push(i);});
+      let notes=r.notes??'';
+      if(notes.startsWith('落点(行,列)：')){
+        const parts=notes.slice('落点(行,列)：'.length).split('；');
+        while(parts.length){
+          const m=/^(新色|复制) ([A-Z])((?:\(\d+,\d+\))+)$/u.exec(parts[0]);
+          if(!m)break;
+          if(!colors[m[2]])fail();
+          for(const [,x,y] of m[3].matchAll(/\((\d+),(\d+)\)/g)){
+            const i=(Number(x)-1)*d.cols+Number(y)-1;
+            if(+x<1||+x>d.rows||+y<1||+y>d.cols||d.cells[i]!==null||d.landings[i])fail();
+            d.landings[i]={kind:m[1]==='新色'?'new':'copy',color:colors[m[2]],depth:r.depth};
+          }
+          parts.shift();
+        }
+        if(parts.length===notes.slice('落点(行,列)：'.length).split('；').length)fail();
+        notes=parts.join('；');
+      }
+      d.results[r.depth]={children:String(r.children),newColor:String(r.new_color),notes};
+    }
+    return d;
+  });
+  buildDay(list,doc.date,doc.source);
+  return list;
+}
+byId('importBtn').onclick=()=>byId('importFile').click();
+byId('importFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>262144)throw Error('文件超过 256 KiB。');
+    const doc=JSON.parse(await file.text()),list=importDay(doc);
+    if(confirm('将用 '+list.length+' 个地块替换当前全部草稿，继续吗？')){
+      activate(list,0,doc.date,doc.source);
+      byId('fileMessage').textContent='已导入。配方按深度勾选，围墙显示为网格中的障碍。';
+    }
+  }catch(err){byId('fileMessage').textContent=err instanceof SyntaxError?'JSON 格式错误。':err.message;}
+  e.target.value='';
+};
 function renderAll(){
   for(const key of ['family','rows','cols','boundary','date','source','plot','water'])byId(key).value=state[key==='boundary'?'boundaryMode':key];
   renderRecipes();renderPalette();renderBoard();renderResults();setDrawMode(drawMode);updateExport();byId('undo').disabled=!history.length;

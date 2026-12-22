@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from day import RECIPES
+from recipes import RECIPES
 
 ROOT = Path(__file__).resolve().parents[1] / 'data' / 'records'
 FIELDS = 'date source plot water depth children new_color copies notes'.split()
@@ -28,14 +28,14 @@ def validate(doc):
     check(type(doc) is dict and set(doc) == {'date','source','plots'}, 'document keys')
     day, source = doc['date'], doc['source']
     check(isinstance(day,str) and date.fromisoformat(day).isoformat() == day, 'date')
-    check(isinstance(source,str) and re.fullmatch(r'[1234]|ext[a-z0-9-]{1,24}',source), 'source')
+    check(isinstance(source,str) and re.fullmatch(r'[1234]|ext[89]|ext-[a-z0-9][a-z0-9-]{0,22}',source) and not re.search(r'uid|[0-9]{8,}',source), 'source')
     check(type(doc['plots']) is list and doc['plots'], 'empty plots')
     ids, totals, rows = set(), Counter(), []
     for p in doc['plots']:
         required = {'id','species','water','results'}
         check(type(p) is dict and required <= p.keys() <= required | {'blocks'}, 'plot keys')
         pid, species, water = p['id'], p['species'], p['water']
-        check(isinstance(pid,str) and re.fullmatch('[a-z][a-z0-9-]{0,31}',pid) and pid not in ids, 'plot id')
+        check(isinstance(pid,str) and re.fullmatch('[a-z][a-z0-9-]{0,31}',pid) and not re.search(r'uid|[0-9]{8,}',pid) and pid not in ids, 'plot id')
         ids.add(pid)
         check(isinstance(species,str) and species in RECIPES, 'species')
         check(type(water) is int and 0 <= water <= 4, 'water')

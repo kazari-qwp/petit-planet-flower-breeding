@@ -8,12 +8,14 @@ if len(sys.argv)>1:
         records=list(csv.DictReader(f))
 else:
     records=load()
+with (Path(__file__).resolve().parents[1]/'data/preselected.csv').open(encoding='utf-8-sig') as f:
+    preselected={(row['date'],row['source']) for row in csv.DictReader(f)}
 seen=set(); rows=[]; totals=Counter()
 for r in records:
     d,n,k,c,w=map(int,[r['depth'],r['children'],r['new_color'],r['copies'],r['water']])
     key=(r['date'],r['source'],r['plot'],d)
     if key in seen or d not in (1,2,3) or not 0<=w<=4 or min(n,k,c)<0 or n!=k+c:raise ValueError(key)
-    seen.add(key);rows.append((d,n,k,w,r['source']))
+    seen.add(key);rows.append((d,n,k,w,r['source'],r['date']))
     totals[key[0],key[1],d]+=k
 def summarise(group):
     k=sum(v[2] for v in group); n=sum(v[1] for v in group)
@@ -28,7 +30,7 @@ for w in sorted({x[3] for x in rows}):
     group=[r for r in rows if r[3]==w]
     print('water',w,'new / total',summarise(group)[:2])
     if w!=4 or capped:continue
-    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('AB',[x for x in group if x[4] in ('1','2','3','4') or x[4].startswith('ext-b')]),('all',group)]:
+    for label,sub in [('internal',[x for x in group if x[4] in ('1','2')]),('AB',[x for x in group if x[4] in ('1','2','3','4') or (x[5],x[4]) in preselected]),('all',group)]:
         k,n,l=summarise(sub)
         levels=[summarise([x for x in sub if x[0]==d]) for d in (1,2,3)]
         print(label,[(a,b) for a,b,_ in levels],'shared q',round((1+k)/(2+n),6),

@@ -15,6 +15,24 @@ class Records(unittest.TestCase):
         self.plot=self.doc['plots'][0]
         self.result=self.plot['results'][0]
 
+    def test_identifiers(self):
+        for key,value in [('source','ext-12345678'),('source','ext-uid7'),('source','extfoo'),('id','plot-12345678')]:
+            doc=json.loads(json.dumps(self.doc))
+            target=doc if key=='source' else doc['plots'][0]
+            target[key]=value
+            with self.assertRaises(ValueError):
+                validate(doc)
+
+    def test_preselected(self):
+        with (ROOT/'data/preselected.csv').open(encoding='utf-8') as f:
+            keys=[(r['date'],r['source']) for r in csv.DictReader(f)]
+        self.assertEqual(len(set(keys)),len(keys))
+        rows=load()
+        for day,source in keys:
+            self.assertTrue(source.startswith('ext-'))
+            group=[r for r in rows if (r['date'],r['source'])==(day,source)]
+            self.assertTrue(group and all(r['water']==4 for r in group))
+
     def test_history(self):
         with (ROOT/'data/snapshots/2026-12-14/observations.csv').open(encoding='utf-8-sig') as f:
             old=list(csv.DictReader(f))
