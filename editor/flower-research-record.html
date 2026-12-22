@@ -19,12 +19,21 @@
     #previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px}
     #previews figure{margin:8px 0;min-width:0}#previews img{width:100%;height:105px;object-fit:contain;background:var(--bg);border-radius:6px}
     #previews figcaption{font-size:12px;overflow-wrap:anywhere}#previews button{padding:5px;font-size:12px;margin:3px}
+    .color-chip,.brush .color-chip{background:transparent url('flowers.png') no-repeat;background-size:2908% 2895%;width:28px;height:28px;min-width:0;border:0;overflow:hidden;color:transparent;flex:none;pointer-events:none}
+    .cell .color-chip{width:96%;height:auto;aspect-ratio:1}
+    .recipe{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center;text-align:left}
+    .recipe .trio{grid-row:span 2;display:flex;align-items:center;gap:3px;font-size:11px}
+    .recipe small{grid-column:2;font-size:12px}
+    .recipe-choice{font-weight:600}
+    .color-count-chip .color-chip{width:21px;height:21px}
+    .color-chip{font-size:0}
+    html.no-atlas .color-chip{background:none;color:inherit;font-size:12px}
   </style>
 </head>
 <body>
 <main>
   <h1>花田实测记录</h1>
-  <p class="trust">填写uid，上传原始图片，连续上传数据会增加数据的可信度。两项均可选，零产出也欢迎记录。</p>
+  <p class="trust">填写 UID，上传原始图片，连续上传数据会增加数据的可信度。两项均可选，零产出也欢迎记录。</p>
   <section class="card" style="margin-bottom:16px">
     <h2>同一天、同一账号的地块</h2>
     <div class="toolbar">
@@ -42,6 +51,7 @@
     <div class="left">
       <section class="card recipes" aria-labelledby="recipe-heading">
         <h2 id="recipe-heading">目标杂交配方</h2>
+        <p class="hint">品质（白/蓝/紫/金）按目标新花划分，与花瓣颜色分开记。白为基础品质。</p>
         <label class="field">花种<select id="family" aria-label="花种"></select></label>
         <div class="recipe-list" id="recipes" aria-label="杂交配方"></div>
       </section>
@@ -56,7 +66,7 @@
         <div class="draw-modes" aria-label="绘图模式"><button id="parentMode" type="button" aria-pressed="true">亲本绘图</button><button id="landingMode" type="button" aria-pressed="false">落点标记</button></div>
         <div id="palette" class="palette" aria-label="画笔"></div>
         <div id="landingControls" class="landing-controls" hidden>
-          <label class="field">目标深度<select id="markDepth"></select></label><label class="field">子代类型<select id="markKind"><option value="new">新色</option><option value="copy">亲本复制</option></select></label>
+          <label class="field">目标品质<select id="markDepth"></select></label><label class="field">子代类型<select id="markKind"><option value="new">新色</option><option value="copy">亲本复制</option></select></label>
           <label class="field">出苗花色<select id="markColor"></select></label><button type="button" id="eraseLanding" aria-pressed="false">擦除落点</button>
         </div>
         <div class="zoom-control"><label for="zoom">画布缩放</label><button id="zoomOut" type="button" aria-label="缩小画布">−</button><input id="zoom" type="range" min="40" max="180" step="10" value="100"><button id="zoomIn" type="button" aria-label="放大画布">+</button><output id="zoomValue" for="zoom">100%</output></div>
@@ -113,12 +123,36 @@
 <script>
 'use strict';
 /* MaaPetit flowerResearchExport.ts: shared JSON serializer */
-const researchSpecies = {
-    winter_adonis: { species: 'ice', colors: { white: 'W', orange: 'O', red: 'R', cream: 'H', blush: 'T', sky_blue: 'B', frostwhite: 'G' }, depths: [1, 2, 3] },
-    portulaca: { species: 'ma', colors: { white: 'W', purple: 'P', fuchsia: 'E', yellow: 'Y', tangerine: 'A', blush: 'T', sunset: 'G', pink_sunset: 'F' }, depths: [1, 2, 3] },
-    bellflower: { species: 'bell', colors: { white: 'W', coral: 'P', teal: 'C', yellow: 'Y', sky_blue: 'B', rose_pink: 'F', starlace: 'G' }, depths: [1, 2, 3] },
-    moon_rose: { species: 'rose', colors: { mauve: 'C', black_velvet: 'K' }, depths: [2] },
+const flowerBook = {
+  "ice": {"name":"冰凌花","colors":{"W":["白",2253,958,0],"O":["橙",2415,952,0],"R":["红",2412,1103,0],"H":["奶黄",2608,952,1],"T":["奶桃",2605,1103,1],"B":["浅蓝",2605,1254,2],"G":["寒霜",2605,1411,3]},"recipes":{"WO":[1,"H"],"WR":[1,"T"],"WH":[2,"B"],"WB":[3,"G"]}},
+  "ma": {"name":"大花马齿苋","colors":{"W":["白",293,2346,0],"P":["紫",455,2340,0],"Y":["黄",290,2497,0],"E":["嫣红",649,2340,1],"A":["炽橙",646,2491,1],"T":["奶桃",1224,2334,2],"G":["绮霞",1224,2491,3],"F":["霞粉",645,2653,3]},"recipes":{"WP":[1,"E"],"YP":[1,"A"],"WE":[2,"T"],"YT":[3,"G"],"TT":[3,"F"]}},
+  "bell": {"name":"风铃草","colors":{"W":["白",291,1609,0],"Y":["黄",288,1759,0],"C":["青",451,1754,0],"P":["浅粉",647,1603,1],"B":["浅蓝",644,1754,1],"F":["绯粉",644,1905,2],"G":["星漫",644,2062,3]},"recipes":{"WW":[1,"P"],"CY":[1,"B"],"YP":[2,"F"],"BF":[3,"G"]}},
+  "rose": {"name":"月季","colors":{"P":["粉",931,318,0],"B":["蓝",1093,312,0],"T":["青",931,480,0],"C":["紫霞",1286,312,1],"H":["奶黄",1286,474,1],"K":["黑绒",1287,632,2]},"recipes":{"PB":[1,"C"],"TT":[1,"H"],"CC":[2,"K"]}},
+  "daisy": {"name":"雏菊","colors":{"Y":["黄",280,316,0],"W":["白",442,310,0],"C":["青",279,475,0],"P":["淡粉",635,310,1],"S":["青夏",634,469,1],"V":["堇紫",635,630,2]},"recipes":{"YW":[1,"P"],"CC":[1,"S"],"SP":[2,"V"]}},
+  "lily": {"name":"百合","colors":{"W":["白",1597,318,0],"Y":["黄",1759,312,0],"C":["青",1596,477,0],"H":["灿黄",1952,312,1],"V":["紫霞",1951,471,1],"K":["黑绒",1951,633,2]},"recipes":{"WY":[1,"H"],"CC":[1,"V"],"VV":[2,"K"]}},
+  "protea": {"name":"帝王花","colors":{"P":["紫",2243,317,0],"W":["白",2406,311,0],"R":["红",2242,480,0],"T":["奶桃",2599,311,1],"M":["瑰茶",2597,474,1],"S":["炽夏",2596,632,2]},"recipes":{"PW":[1,"T"],"RR":[1,"M"],"MM":[2,"S"]}},
+  "amaryllis": {"name":"朱顶红","colors":{"R":["红",281,975,0],"W":["白",443,969,0],"O":["橘",279,1134,0],"T":["奶桃",636,969,1],"Y":["雀黄",634,1128,1],"S":["青夏",635,1289,2]},"recipes":{"RW":[1,"T"],"OO":[1,"Y"],"YY":[2,"S"]}},
+  "sunflower": {"name":"向日葵","colors":{"R":["红",930,971,0],"Y":["黄",1092,965,0],"G":["绿",928,1134,0],"O":["炽橙",1285,965,1],"H":["奶黄",1283,1128,1],"P":["淡粉",1284,1286,2]},"recipes":{"RY":[1,"O"],"GG":[1,"H"],"HO":[2,"P"]}},
+  "agapanthus": {"name":"百子莲","colors":{"W":["白",1599,958,0],"B":["蓝",1761,952,0],"P":["紫",1759,1103,0],"L":["蓝白",1954,952,1],"T":["奶桃",1952,1103,1],"K":["黑绒",1952,1254,2],"S":["摇篮",1952,1412,2]},"recipes":{"WB":[1,"L"],"WP":[1,"T"],"TP":[2,"K"],"WL":[2,"S"]}},
+  "dahlia": {"name":"小丽花","colors":{"O":["橙",931,1600,0],"Y":["黄",1093,1594,0],"C":["青",928,1751,0],"P":["淡粉",1286,1594,1],"H":["奶黄",1283,1745,1],"V":["嫣紫",1283,1896,2],"T":["奶桃",1283,2053,2]},"recipes":{"OY":[1,"P"],"CY":[1,"H"],"PP":[2,"V"],"PH":[2,"T"]}},
+  "canna": {"name":"美人蕉","colors":{"O":["橙",1608,1737,0],"R":["红",1770,1731,0],"Y":["黄",1606,1888,0],"T":["奶桃",1963,1731,1],"F":["炽金",1961,1882,1],"J":["玉金",2559,1880,2],"G":["香槟",2559,1723,3]},"recipes":{"OR":[1,"T"],"YY":[1,"F"],"FF":[2,"J"],"TJ":[3,"G"]}},
+  "violet": {"name":"紫罗兰","colors":{"P":["粉",1608,2224,0],"V":["紫",1770,2218,0],"C":["青",1768,2368,0],"R":["嫣红",1964,2218,1],"Y":["鹅黄",1961,2368,1],"N":["嫣夜",1961,2520,2],"S":["星什",2564,2213,3],"K":["雾绒",2565,2370,3]},"recipes":{"PV":[1,"R"],"PC":[1,"Y"],"RV":[2,"N"],"YN":[3,"S"],"NN":[3,"K"]}}
 };
+const researchSpecies={}, families={};
+const legacy={
+ ice:['winter_adonis',{W:'white',O:'orange',R:'red',H:'cream',T:'blush',B:'sky_blue',G:'frostwhite'}],
+ ma:['portulaca',{W:'white',P:'purple',Y:'yellow',E:'fuchsia',A:'tangerine',T:'blush',G:'sunset',F:'pink_sunset'}],
+ bell:['bellflower',{W:'white',P:'coral',C:'teal',Y:'yellow',B:'sky_blue',F:'rose_pink',G:'starlace'}],
+ rose:['moon_rose',{C:'mauve',K:'black_velvet'}]
+};
+for(const [species,book] of Object.entries(flowerBook)){
+  const [family,ids]=legacy[species]||[species,{}];
+  const id=c=>ids[c]||c;
+  const recipes=Object.entries(book.recipes).map(([pair,[d,c]])=>[id(pair[0]),id(pair[1]),id(c),d]);
+  const colors=Object.entries(book.colors).map(([c,[name,x,y,d]])=>[id(c),name,['#f8f4e8','#b2e2e4','#dbb7e9','#f5df9d'][d],'#2b3340',x,y,d]);
+  researchSpecies[family]={species,colors:Object.fromEntries(Object.keys(book.colors).map(c=>[id(c),c])),depths:[...new Set(recipes.map(r=>r[3]))]};
+  families[family]={name:book.name,colors,recipes};
+}
 function researchDepths(family) {
     return researchSpecies[family]?.depths ?? [];
 }
@@ -172,18 +206,14 @@ function researchObservation(garden, input) {
 }
 
 
-// The palette uses MaaPetit color IDs. Recipe depths and supported colors follow the research repository.
-const families = {
-  winter_adonis: { name:'冰凌花', colors:[['white','白','#f4f6f9','#2b3340'],['orange','橙','#ed9857','#452309'],['red','红','#ef7274','#462025'],['cream','奶黄','#f7e7a8','#47360d'],['blush','奶桃','#f6c0cb','#4b2731'],['sky_blue','浅蓝','#a7d5f2','#173b52'],['frostwhite','寒霜','#dceeff','#1e3954']], recipes:[['white','orange','cream',1],['white','red','blush',1],['white','cream','sky_blue',2],['white','sky_blue','frostwhite',3]] },
-  portulaca: { name:'大花马齿苋', colors:[['white','白','#f4f6f9','#2b3340'],['purple','紫','#ad8edc','#382759'],['fuchsia','嫣红','#e5689c','#4b1831'],['yellow','黄','#f8d66b','#513a13'],['tangerine','炽橙','#ef995a','#4e2006'],['blush','奶桃','#f6c0cb','#4b2731'],['sunset','绮霞','#f1ad6b','#452909'],['pink_sunset','霞粉','#f07fa4','#4d1a31']], recipes:[['white','purple','fuchsia',1],['yellow','purple','tangerine',1],['white','fuchsia','blush',2],['yellow','blush','sunset',3],['blush','blush','pink_sunset',3]] },
-  bellflower: { name:'风铃草', colors:[['white','白','#f4f6f9','#2b3340'],['coral','浅粉','#f4b4bc','#4b2731'],['teal','青','#8bc9bd','#153f3b'],['yellow','黄','#f8d66b','#513a13'],['sky_blue','淡蓝','#a7d5f2','#173b52'],['rose_pink','绯粉','#e981ad','#4b1831'],['starlace','星漫','#c9b5ee','#352759']], recipes:[['white','white','coral',1],['teal','yellow','sky_blue',1],['yellow','coral','rose_pink',2],['sky_blue','rose_pink','starlace',3]] },
-  moon_rose: { name:'月季', colors:[['mauve','紫霞','#ac8fc6','#38264b'],['black_velvet','黑绒','#302838','#fff']], recipes:[['mauve','mauve','black_velvet',2]] }
-};
 const byId = id => document.getElementById(id);
 
 const localDate = () => {const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
 const fresh = () => ({family:'winter_adonis',rows:7,cols:7,zoom:100,boundaryMode:'open_grass',cells:Array(49).fill(null),landings:Array(49).fill(null),selected:[0],date:localDate(),source:'',uid:'',plot:'plot-1',water:'',results:{}});
 let state=fresh();
+const atlas=new Image();
+atlas.onerror=()=>document.documentElement.classList.add('no-atlas');
+atlas.src='flowers.png';
 let submitting=false;
 let otherPlots=[],active=0;
 let brush=families[state.family].recipes[state.selected[0]??0][0];
@@ -193,7 +223,16 @@ let history=[];
 let stroke=null;
 let tiles=[];
 function colorInfo(id){return families[state.family].colors.find(c=>c[0]===id);}
-function swatch(color){const [id,label,bg,ink]=colorInfo(color);const span=document.createElement('span');span.className='color-chip';span.style.setProperty('--chip-bg',bg);span.style.setProperty('--chip-ink',ink);span.textContent=researchSpecies[state.family].colors[id];span.title=label;return span;}
+function swatch(color){
+  const [id,label,,,x,y,d]=colorInfo(color),family=families[state.family];
+  const span=document.createElement('span');
+  span.className='color-chip';
+  span.style.backgroundPosition=((x-50)/2808*100)+'% '+((y-50)/2795*100)+'%';
+  span.title=(family.name==='紫罗兰'&&label==='紫'?'':label)+family.name+' · 品质：'+'白蓝紫金'[d];
+  span.setAttribute('aria-label',span.title);
+  span.textContent=researchSpecies[state.family].colors[id];
+  return span;
+}
 function labelColor(color){return colorInfo(color)?.[1]??'';}
 function snapshot(){history.push({rows:state.rows,cols:state.cols,cells:state.cells.slice(),landings:state.landings.slice(),selected:state.selected.slice()});if(history.length>50)history.shift();byId('undo').disabled=false;}
 function landingCounts(depth,draft=state){
@@ -217,11 +256,13 @@ function renderRecipes(){
   families[state.family].recipes.forEach(([a,b,result,depth],index)=>{
     const button=document.createElement('button');button.type='button';button.className='recipe';button.setAttribute('aria-pressed',String(state.selected.includes(index)));button.setAttribute('aria-label',`${labelColor(a)} + ${labelColor(b)} → ${labelColor(result)}`);
     const title=document.createElement('span');title.className='recipe-choice';title.textContent=`${labelColor(a)} + ${labelColor(b)} → ${labelColor(result)}`;
-    const level=document.createElement('small');level.textContent=`深度 ${depth}`;
-    button.append(swatch(result),title,level);button.addEventListener('click',()=>{
+    const level=document.createElement('small');level.textContent=`品质：${'白蓝紫金'[depth]}`;
+    const trio=document.createElement('span');trio.className='trio';
+    trio.append(swatch(a),'×',swatch(b),'→',swatch(result));
+    button.append(trio,title,level);button.addEventListener('click',()=>{
       const next=state.selected.includes(index)?state.selected.filter(i=>i!==index):[...state.selected,index];
       if(!next.some(i=>families[state.family].recipes[i][3]===depth)&&state.landings.some(mark=>mark?.depth===depth)){
-        byId('drawingMessage').textContent='该深度已有落点，请先擦除这些落点再取消配方。';return;
+        byId('drawingMessage').textContent='该品质已有落点，请先擦除这些落点再取消配方。';return;
       }
       state.selected=next;
       renderRecipes();renderLandingControls();renderResults();updateExport();
@@ -242,7 +283,7 @@ function renderLandingControls(){
   const depths=selectedDepths(),depthSelect=byId('markDepth'),colorSelect=byId('markColor');
   const oldDepth=Number(depthSelect.value),oldColor=colorSelect.value;
   depthSelect.replaceChildren();
-  for(const depth of depths){const option=document.createElement('option');option.value=depth;option.textContent=`深度 ${depth}`;depthSelect.append(option);}
+  for(const depth of depths){const option=document.createElement('option');option.value=depth;option.textContent=`品质：${'白蓝紫金'[depth]}`;depthSelect.append(option);}
   if(depths.includes(oldDepth))depthSelect.value=oldDepth;
   const routes=state.selected.map(i=>families[state.family].recipes[i]).filter(r=>r[3]===Number(depthSelect.value));
   const colors=[...new Set(routes.flatMap(r=>byId('markKind').value==='new'?[r[2]]:[r[0],r[1]]))];
@@ -267,12 +308,12 @@ function renderCell(index){
   if(value==='#'){cell.classList.add('obstacle');cell.textContent='#';cell.setAttribute('aria-label',`${r} 行 ${c} 列 障碍`);}
   else if(mark){
     const [,title,bg,ink]=colorInfo(mark.color),tag=document.createElement('span');
-    cell.classList.add('landing',mark.kind);cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.textContent=researchSpecies[state.family].colors[mark.color];
+    cell.classList.add('landing',mark.kind);cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.replaceChildren(swatch(mark.color));
     tag.className='landing-tag';tag.textContent=mark.kind==='new'?'新':'复';cell.append(tag);
-    cell.setAttribute('aria-label',`${r} 行 ${c} 列 深度 ${mark.depth} ${mark.kind==='new'?'新色':'复制'} ${title}`);
+    cell.setAttribute('aria-label',`${r} 行 ${c} 列 品质：${'白蓝紫金'[mark.depth]} ${mark.kind==='new'?'新色':'复制'} ${title}`);
   }
   else if(value===null){cell.classList.add('empty');cell.textContent='·';cell.setAttribute('aria-label',`${r} 行 ${c} 列 空地`);}
-  else{const [,title,bg,ink]=colorInfo(value);cell.classList.add('planted');cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.textContent=researchSpecies[state.family].colors[value];cell.setAttribute('aria-label',`${r} 行 ${c} 列 ${title}`);}
+  else{const [,title,bg,ink]=colorInfo(value);cell.classList.add('planted');cell.style.setProperty('--chip-bg',bg);cell.style.setProperty('--chip-ink',ink);cell.replaceChildren(swatch(value));cell.setAttribute('aria-label',`${r} 行 ${c} 列 ${title}`);}
   cell.title=cell.getAttribute('aria-label');
 }
 function renderBoard(){
@@ -349,7 +390,7 @@ function renderResults(){
     const resultNames=[...new Set(selected.map(r=>labelColor(r[2])))].join(' / ');
     const data=state.results[depth]??{children:'',newColor:'',notes:''};
     const section=document.createElement('div');section.className='result';
-    const heading=document.createElement('h3');heading.textContent=`深度 ${depth} · ${resultNames}`;section.append(heading);
+    const heading=document.createElement('h3');heading.textContent=`品质：${'白蓝紫金'[depth]} · ${resultNames}`;section.append(heading);
     const fields=document.createElement('div');fields.className='form-grid';
     function makeField(label,key,type){const wrapper=document.createElement('label');wrapper.className='field';wrapper.textContent=label;const input=document.createElement('input');input.type=type;input.dataset.depth=depth;input.dataset.key=key;input.value=data[key]??'';if(type==='number'){input.min=0;input.step=1;if(key==='newColor')input.max=[0,10,8,6][depth];}else{input.maxLength=300;input.placeholder='可选，记录出苗位置或疑点';}wrapper.append(input);return wrapper;}
     fields.append(makeField('子代总数（含复制）','children','number'),makeField('配方新色数','newColor','number'));section.append(fields);
@@ -392,13 +433,13 @@ function buildPlot(state){
   else if(state.water==='')reason='请选择实际好友浇水次数。';
   for(const depth of selectedDepths(state)){
     const value=state.results[depth];
-    if(!value||value.children===''||value.newColor===''){if(!reason)reason=`请填写深度 ${depth} 的两项实际数量，零产出填 0。`;continue;}
+    if(!value||value.children===''||value.newColor===''){if(!reason)reason=`请填写品质：${'白蓝紫金'[depth]} 的两项实际数量，零产出填 0。`;continue;}
     const children=Number(value.children),new_color=Number(value.newColor);
-    if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`深度 ${depth} 的新色数量需要在 0 至子代总数及日上限之间。`;}
+    if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`品质：${'白蓝紫金'[depth]} 的新色数量需要在 0 至子代总数及日上限之间。`;}
     const marked=landingCounts(depth,state);
-    if(new_color<marked.newColor||children-new_color<marked.children-marked.newColor){if(!reason)reason=`深度 ${depth} 的实测数量小于已标记的对应子代数量。`;}
+    if(new_color<marked.newColor||children-new_color<marked.children-marked.newColor){if(!reason)reason=`品质：${'白蓝紫金'[depth]} 的实测数量小于已标记的对应子代数量。`;}
     const notes=[landingNotes(depth,state),value.notes].filter(Boolean).join('；');
-    if([...notes].length>300&&!reason)reason=`深度 ${depth} 的落点与备注超过目标仓库的 300 字限制，请缩短补充备注或分区记录。`;
+    if([...notes].length>300&&!reason)reason=`品质：${'白蓝紫金'[depth]} 的落点与备注超过目标仓库的 300 字限制，请缩短补充备注或分区记录。`;
     data.results.push({depth,children,new_color,...(notes?{notes}:{})});
   }
   const garden={family:state.family,rows:state.rows,cols:state.cols,boundaryMode:state.boundaryMode,cells:state.cells.map(c=>c==='#'?null:c),obstacles:state.cells.map(c=>c==='#')};
@@ -418,7 +459,7 @@ function buildDay(drafts,date,source,uid=''){
     ids.add(plot.id);
     for(const r of plot.results){
       totals[r.depth]+=r.new_color;
-      if(totals[r.depth]>[0,10,8,6][r.depth])throw Error('深度 '+r.depth+' 的新色合计超过账号日上限。');
+      if(totals[r.depth]>[0,10,8,6][r.depth])throw Error('品质：'+'白蓝紫金'[r.depth]+' 的新色合计超过账号日上限。');
     }
     plots.push(plot);
   }
@@ -482,6 +523,8 @@ function addPhotos(files){
   if(skipped)byId('photoStatus').textContent+=' 仅支持 PNG、JPEG 和 WebP。';
 }
 function resetPhotos(){
+  byId('sampling').selectedIndex=byId('collection').selectedIndex=0;
+  byId('feedback').textContent='';
   for(const item of photos)URL.revokeObjectURL(item.url);
   photos.length=0;showPhotos();
 }
@@ -563,7 +606,7 @@ byId('importFile').onchange=async e=>{
     const doc=JSON.parse(await file.text()),list=importDay(doc);
     if(confirm('将用 '+list.length+' 个地块替换当前全部草稿，继续吗？')){
       resetPhotos();activate(list,0,doc.date,doc.source,doc.uid??'');
-      byId('fileMessage').textContent='已导入。配方按深度勾选，围墙显示为网格中的障碍。';
+      byId('fileMessage').textContent='已导入。配方按品质勾选，围墙显示为网格中的障碍。';
     }
   }catch(err){byId('fileMessage').textContent=err instanceof SyntaxError?'JSON 格式错误。':err.message;}
   e.target.value='';
@@ -672,6 +715,7 @@ byId('send').onclick=async()=>{
   if(files.length>6||files.reduce((n,f)=>n+f.size,0)>15*1024*1024){
     report.textContent='图片限 6 张、合计 15 MiB。请减少图片或使用备用入口。';return;
   }
+  if(location.protocol==='file:'){byId('backup').click();return;}
   const popup=window.open('about:blank','_blank','width=620,height=750');
   if(!popup){report.textContent='请允许登录弹窗，或使用备用入口。';return;}
   submitting=true;byId('send').disabled=true;

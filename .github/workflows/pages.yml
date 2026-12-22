@@ -20,7 +20,7 @@ jobs:
       - run: |
           mkdir _site
           cp editor/flower-research-record.html _site/index.html
-          cp editor/callback.html _site/
+          cp editor/flowers.png editor/callback.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -7,7 +7,7 @@ body:
       value: |
         这里的内容和提交者的 GitHub 用户名会公开。鼓励填写愿意公开的游戏 UID，也可只用随机代号。请勿填写联系方式或上传含私人信息的截图。
         填写uid，上传原始图片，连续上传数据会增加数据的可信度。UID 和图片均为选填。
-        可粘贴记录工具导出的 JSON，或每个地块每个目标深度写一行。如有不确定项，请在备注中注明。
+        可粘贴记录工具导出的 JSON，或每个地块每个目标品质写一行。如有不确定项，请在备注中注明。
   - type: dropdown
     id: sampling
     attributes:
@@ -48,11 +48,11 @@ body:
   - type: textarea
     id: result
     attributes:
-      label: 地块、花种、亲本配方、好友浇水次数、目标深度、子代总数、新色数
+      label: 地块、花种、亲本配方、好友浇水次数、目标品质（白/蓝/紫/金）、子代总数、新色数
       description: 复制也算子代。混合田共用地块名，归因不明可注明待核。只提交实测。
       placeholder: |
-        north 冰凌花 白橙 4 1 3 1
-        south 月季 紫霞自交 2 2 0 0
+        north 冰凌花 白橙 4 蓝 3 1
+        south 月季 紫霞自交 2 紫 0 0
     validations:
       required: true
   - type: textarea

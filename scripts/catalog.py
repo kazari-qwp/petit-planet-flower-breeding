@@ -6,7 +6,7 @@ from validate import ROOT, CAP, load
 
 DATA = ROOT.parent
 OUT = DATA / "by-uploader"
-SPECIES = dict(ice="冰凌花", ma="大花马齿苋", bell="风铃草", rose="月季")
+from recipes import SPECIES
 
 def sources():
     with (DATA/"sources.csv").open(encoding="utf8") as f:
@@ -60,7 +60,7 @@ def generate():
             lines += [f"## [{day}](../../records/{day}/{s}.json) · {s}"+ref,"",
                       f"{m['channel']} · 采集方式 {m['collection']} · {m['unit']} · 游戏 UID {d.get('uid','未提供')}","",
                       f"采样方式 {m['sampling']} · 采样依据或可信度 {m['confidence']} · 浇水依据 {m['water_basis']}","",
-                      "|地块|花种|好友浇水|深度|子代|新色|复制|亲本网格|同深度当日新色|","|---|---|---:|---:|---:|---:|---:|---|---|"]
+                      "|地块|花种|好友浇水|品质|子代|新色|复制|亲本网格|同品质当日新色|","|---|---|---:|---:|---:|---:|---:|---|---|"]
             totals=defaultdict(int)
             for p in d["plots"]:
                 for r in p["results"]:totals[r["depth"]]+=r["new_color"]
@@ -72,13 +72,13 @@ def generate():
                                    m["water_basis"],m["unit"],link,p["id"],p["species"],p["water"],t,a,b,a-b,
                                    len(p.get("blocks",[])),totals[t],CAP[t],int(totals[t]==CAP[t])])
                     cap=f"{totals[t]}/{CAP[t]}"+(" 达假设上限" if totals[t]==CAP[t] else "")
-                    lines.append(f"|{p['id']}|{SPECIES[p['species']]}|{p['water']}/4|{t}|{a}|{b}|{a-b}|{'有' if p.get('blocks') else '无'}|{cap}|")
+                    lines.append(f"|{p['id']}|{SPECIES[p['species']]}|{p['water']}/4|{'白蓝紫金'[t]}|{a}|{b}|{a-b}|{'有' if p.get('blocks') else '无'}|{cap}|")
             lines.append("")
         index.append(f"|[{user}]({user}/README.md)|{len(items)}|{n}|{k}|{n-k}|")
         pages[OUT/user/"README.md"]="\n".join(lines)
     index+=["","## 统计口径","","- 记录文件按日期和来源代号去重。早期外源编号仅在当天有效，12 月 17 日按截图分组。记录文件数不能当作独立玩家数。",
     "- 采样可信度只描述选样依据。连续投稿的可信度较高，但与明确预选分列。事后分享和未确认样本只入原始汇总。历史预选组沿用原研究分类，不声称逐条重新确认。",
-    "- 好友浇水 0 次是实报数值。浇水依据区分自报、确认、历史记录和沿用假设。每行按地块和目标深度记录，同日上限合并计算。",
+    "- 好友浇水 0 次是实报数值。浇水依据区分自报、确认、历史记录和沿用假设。每行按地块和目标品质记录，同日上限合并计算。",
     "- [来源台账](../sources.csv)与[原始观测](../records)为唯一输入。索引由 python scripts/catalog.py 生成，不重复计数。",""]
     pages[OUT/"README.md"]="\n".join(index)
     pages[DATA/"observations.csv"]=buffer.getvalue()
