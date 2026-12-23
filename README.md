@@ -10,9 +10,9 @@
 
 **品质（白／蓝／紫／金）** 依次对应记录中的 `depth` 值 0、1、2、3。白是基础品质。统计按配方目标新花的品质分组，和花瓣颜色分开记。
 
-[打开在线填报页](https://kazari-qwp.github.io/petit-planet-flower-breeding/)，填写当天各地块的观测，点击「用 GitHub 登录并提交」。首次使用需在 GitHub 授权。页面不自动保存，也不会自动下载文件，刷新前请先提交。
+[打开在线填报页](https://kazari-qwp.github.io/petit-planet-flower-breeding/)，填写当天各地块的观测，点击「在 GitHub 确认提交」，登录 GitHub 后核对预填内容并提交。页面不自动保存，也不会自动下载文件，刷新前请先提交。
 
-**填写 UID、上传原始图片、连续上传数据会增加数据的可信度。** UID 选填。上传截图和手绘亲本网格任选一种，也可以两种一起提交。截图由当天所有地块共用，只手绘时请为每块田画图。授权前连不上直传服务时，页面会自动打开 GitHub 预填表单。也可直接选「在 GitHub 确认提交」。请手动附图，超长记录按提示粘贴 JSON，再在 GitHub 确认提交。也可[直接填写 GitHub 观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。
+**填写 UID、上传原始图片、连续上传数据会增加数据的可信度。** UID 选填。截图和手绘亲本网格任选一种，也可同时提供。只手绘时请为每块田画图。截图仅在本地预览，请用「复制图片」粘贴到 GitHub 的「原始图片」栏，或直接拖入原图。超长记录按提示粘贴 JSON。也可[直接填写 GitHub 观测表](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new?template=observation.yml)。
 
 有 GitHub 账号即可填表。请按结算日记录浇水次数、目标品质、子代总数和新色数。**零子代也值得记录**，只报出稀有颜色的日子会高估概率。能附上结算前的文字网格更好。**鼓励填写愿意公开的游戏 UID**，方便识别同一游戏账号、关联连续观测和排查重复。UID 选填，也可以一直沿用随机代号。请勿填写联系方式或上传含私人信息的截图。表单由维护者核对后入库。
 
