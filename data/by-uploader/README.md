@@ -5,7 +5,7 @@
 |GitHub 上传者|记录文件|子代|新色|复制|
 |---|---:|---:|---:|---:|
 |[jiguancheng](jiguancheng/README.md)|1|4|1|3|
-|[kazari-qwp](kazari-qwp/README.md)|38|375|107|268|
+|[kazari-qwp](kazari-qwp/README.md)|40|416|115|301|
 |[Ouyang-y](Ouyang-y/README.md)|2|59|23|36|
 
 ## 统计口径

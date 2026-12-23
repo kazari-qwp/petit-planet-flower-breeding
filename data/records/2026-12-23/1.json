@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-23",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-gold",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "YYYYYYYYY",
+          "TTTTTTTTT",
+          "Y..Y.Y..Y",
+          "TTTTTTTTT",
+          "Y..Y.Y..Y",
+          "TTTTTTTTT",
+          "YYYYYYYYY"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 12,
+          "new_color": 1,
+          "notes": "确认新色霞粉 F 1，复制 T 5、Y 6。含奶桃自交。"
+        }
+      ]
+    },
+    {
+      "id": "ma-red-1",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 6,
+          "new_color": 2,
+          "notes": "从左至右第1条。分条按图估计，三条合计确认新色 T 3、复制 E 5、W 4。复制 E 3、W 1"
+        }
+      ]
+    },
+    {
+      "id": "ma-red-2",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 1,
+          "notes": "从左至右第2条。分条按图估计，三条合计确认新色 T 3、复制 E 5、W 4。复制 E 2"
+        }
+      ]
+    },
+    {
+      "id": "ma-red-3",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW",
+          "EE",
+          "WW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 0,
+          "notes": "从左至右第3条。分条按图估计，三条合计确认新色 T 3、复制 E 5、W 4。复制 W 3"
+        }
+      ]
+    }
+  ]
+}
