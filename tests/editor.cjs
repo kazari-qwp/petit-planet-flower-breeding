@@ -69,3 +69,4 @@ for(const [family,info] of Object.entries(vm.runInContext('families',ctx))){
 execFileSync(process.env.PYTHON||'python',['-X','utf8','-c',
  "import sys,json;sys.path.insert(0,'scripts');from validate import validate;[validate(d) for d in json.load(sys.stdin)]"],{input:JSON.stringify(cases)});
 console.log(cases.length+' editor exports validated');
+require('./submission.cjs');

@@ -132,10 +132,10 @@
       <label class="field">是否在看到结果前就决定记录，无论结果如何都上报？
 <select id="sampling"><option>不确定</option><option>已事先选定</option><option>看到结果后才决定投稿</option></select></label>
 <label class="field">采集方式<select id="collection"><option>其他或不确定</option><option>自己的账号直接记录</option><option>访问其他星球记录</option><option>经授权转交他人实测</option></select></label>
-<p class="hint">提交将公开你的 GitHub 用户名、观测数据和所选图片。请先检查截图。无需下载文件。</p>
+<p class="hint">提交将公开你的 GitHub 用户名、观测数据和所选图片。请先检查截图。直传连接失败时会转到 GitHub，请手动附图并确认提交。</p>
 <p id="materials" role="status"></p>
 <div class="actions"><button type="button" class="primary" id="send" disabled>用 GitHub 登录并提交</button>
-<button type="button" class="secondary" id="backup" disabled>备用 · 仅用 GitHub</button></div>
+<button type="button" class="secondary" id="backup" disabled>在 GitHub 确认提交</button></div>
 <p id="feedback" role="status" aria-live="polite"></p>
 <details><summary>手动备份与 JSON 预览</summary>
 <div class="json-heading"><label for="json">JSON 预览</label></div>
@@ -746,11 +746,11 @@ renderAll();
 const service='https://petit-planet-flower-records.neon-daisy-2150.chatgpt.site';
 const report=byId('feedback');
 const metadata=()=>({sampling:byId('sampling').value,collection:byId('collection').value});
-byId('backup').onclick=()=>{
-  const doc=JSON.parse(byId('json').value);
+function openIssue(doc,meta,popup,reason=''){
+  if(popup)popup.opener=null;
   const dest=new URL('https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/new');
   dest.search=new URLSearchParams({template:'observation.yml',title:'[观测] '+doc.date+' '+doc.source,
-    ...metadata(),day:doc.date,source:doc.source,uid:doc.uid||'',result:JSON.stringify(doc)});
+    ...meta,day:doc.date,source:doc.source,uid:doc.uid||'',result:JSON.stringify(doc)});
   const big=dest.href.length>7000;
   if(big){
     dest.searchParams.delete('result');
@@ -758,28 +758,46 @@ byId('backup').onclick=()=>{
     byId('json').select();
     report.textContent='记录较长，请复制下方 JSON 到 GitHub 实测栏，或者下载后作为附件上传。';
   }else report.textContent='已打开 GitHub，请检查预填记录，如有原图请手动附上后确认。';
-  window.open(dest.href,'_blank','noopener,noreferrer');
-};
+  if(popup)popup.location.replace(dest.href);
+  else window.open(dest.href,'_blank','noopener,noreferrer');
+  const link=document.createElement('a');
+  link.href=dest.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='重新打开 GitHub';
+  report.replaceChildren(reason+report.textContent+(big?' 有图片请手动附上。':'')+' ',link);
+}
+byId('backup').onclick=()=>openIssue(JSON.parse(byId('json').value),metadata());
+async function getClient(){
+  const res=await fetch(service+'/client',{signal:AbortSignal.timeout(5000)});
+  if(!res.ok)throw Error();
+  const {client_id}=await res.json();
+  if(typeof client_id!=='string'||!client_id.trim())throw Error();
+  return client_id;
+}
 byId('send').onclick=async()=>{
   if(submitting||!byId('json').value)return;
   const files=photos.map(p=>p.file);
   if(files.length>6||files.reduce((n,f)=>n+f.size,0)>15*1024*1024){
-    report.textContent='图片限 6 张、合计 15 MiB。请减少图片或使用备用入口。';return;
+    report.textContent='图片限 6 张、合计 15 MiB。请减少图片或在 GitHub 确认提交。';return;
   }
   if(location.protocol==='file:'){byId('backup').click();return;}
   const popup=window.open('about:blank','_blank','width=620,height=750');
-  if(!popup){report.textContent='请允许登录弹窗，或使用备用入口。';return;}
+  if(!popup){report.textContent='请允许登录弹窗，或在 GitHub 确认提交。';return;}
   submitting=true;byId('send').disabled=true;
   const form=new FormData();
   form.set('record',byId('json').value);
   form.set('metadata',JSON.stringify(metadata()));
   files.forEach(f=>form.append('image',f));
-  let channel,timer;
+  let channel,timer,redirected=false;
   try{
     report.textContent='正在连接投稿服务…';
-    const res=await fetch(service+'/client',{signal:AbortSignal.timeout(7500)});
-    if(!res.ok)throw Error('直传服务暂不可用。');
-    const {client_id}=await res.json();
+    let client_id;
+    try{client_id=await getClient();}
+    catch{
+      if(popup.closed){report.textContent='窗口已关闭，未提交。';return;}
+      openIssue(JSON.parse(form.get('record')),JSON.parse(form.get('metadata')),popup,
+        '直传连接失败，已切换到 GitHub，尚未提交。');
+      redirected=true;
+      return;
+    }
     const nonce=crypto.randomUUID(),verifier=crypto.randomUUID()+crypto.randomUUID();
     const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
     const challenge=btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
@@ -802,9 +820,9 @@ byId('send').onclick=async()=>{
     const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='查看记录';
     report.replaceChildren('提交成功，等待审核。',a);
   }catch(e){
-    report.textContent=(e.name==='Error'?e.message:'连接失败，未确认收件。')+' 表单仍在本页，可用「备用 · 仅用 GitHub」。';
+    report.textContent=(e.name==='Error'?e.message:'连接失败，未确认收件。')+' 表单仍在本页，请先核对投稿记录，避免重复提交。';
   }finally{
-    clearTimeout(timer);channel?.close();popup.close();submitting=false;updateExport();
+    clearTimeout(timer);channel?.close();if(!redirected)popup.close();submitting=false;updateExport();
   }
 };
 

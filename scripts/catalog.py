@@ -24,7 +24,7 @@ def sources():
             raise ValueError(key)
         if any(not v or any(c in v for c in "|\r\n") for k,v in r.items() if k not in ("reference","image_reference")):
             raise ValueError(key)
-        if r["image_reference"] and not re.fullmatch(re.escape(r["reference"])+r"#issuecomment-[0-9]+",r["image_reference"]):
+        if r["image_reference"] and not re.fullmatch(re.escape(r["reference"])+r"(?:#issuecomment-[0-9]+)?",r["image_reference"]):
             raise ValueError(key)
         if (r["channel"].startswith("Issue") or r["reference"]) and not re.fullmatch(r"https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/[0-9]+",r["reference"]):
             raise ValueError(key)
@@ -56,7 +56,7 @@ def generate():
             link=m["reference"]
             ref=f" · [Issue #{link.split('/')[-1]}]({link})" if link else ""
             if m["image_reference"]:
-                ref+=f" · [原图评论]({m['image_reference']})"
+                ref+=f" · [原图]({m['image_reference']})"
             lines += [f"## [{day}](../../records/{day}/{s}.json) · {s}"+ref,"",
                       f"{m['channel']} · 采集方式 {m['collection']} · {m['unit']} · 游戏 UID {d.get('uid','未提供')}","",
                       f"采样方式 {m['sampling']} · 采样依据或可信度 {m['confidence']} · 浇水依据 {m['water_basis']}","",

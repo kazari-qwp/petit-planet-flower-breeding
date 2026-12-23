@@ -29,9 +29,14 @@ def beta(k,n,q):
  return (a+b)/2
 data=here.parents[1]/'data'
 pre={(r['date'],r['source']) for r in csv.DictReader((data/'preselected.csv').open(encoding='utf8'))}
+from collections import Counter
+totals=Counter()
+for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
+ totals[row['date'],row['source'],row['depth']]+=int(row['new_color'])
+capped={(day,src) for (day,src,depth),v in totals.items() if v>={1:10,2:8,3:6}[int(depth)]}
 n=k=0
 for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
- if row['date']<='2026-12-23' and row['water']=='4' and (row['source'] in ('1','2','3','4') or (row['date'],row['source']) in pre):
+ if (row['date'],row['source']) not in capped and row['date']<='2026-12-23' and row['water']=='4' and (row['source'] in ('1','2','3','4') or (row['date'],row['source']) in pre):
   n+=int(row['children']);k+=int(row['new_color'])
 q=(k+1)/(n+2)
 print('q',k,n,q,[beta(k,n,z) for z in (.025,.975)])
