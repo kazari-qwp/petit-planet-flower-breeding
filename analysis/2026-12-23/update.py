@@ -2,6 +2,7 @@
 from pathlib import Path
 import math, json, csv
 here=Path(__file__).resolve().parent
+cutoff=globals().get('cutoff',here.name)
 old=here.parent/'2026-12-20'
 def lines(p):return [x.split() for x in p.read_text('utf-8-sig').splitlines()]
 def quant(w,q):
@@ -36,13 +37,14 @@ for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
 capped={(day,src) for (day,src,depth),v in totals.items() if v>={1:10,2:8,3:6}[int(depth)]}
 n=k=0
 for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
- if (row['date'],row['source']) not in capped and row['date']<='2026-12-23' and row['water']=='4' and (row['source'] in ('1','2','3','4') or (row['date'],row['source']) in pre):
+ if (row['date'],row['source']) not in capped and row['date']<=cutoff and row['water']=='4' and (row['source'] in ('1','2','3','4') or (row['date'],row['source']) in pre):
   n+=int(row['children']);k+=int(row['new_color'])
 q=(k+1)/(n+2)
 print('q',k,n,q,[beta(k,n,z) for z in (.025,.975)])
-for line in lines(here/'hits.txt'):
- g,N,*counts=map(int,line)
- ll[g]+=sum(math.log(max(.001,c)/N) for c in counts)
+for folder in [here]+([here.parent/cutoff] if cutoff!=here.name else []):
+ for line in lines(folder/'hits.txt'):
+  g,N,*counts=map(int,line)
+  ll[g]+=sum(math.log(max(.001,c)/N) for c in counts)
 p,ci=summary(ll)
 print('p',p,ci,'new copy miss',p*q,p*(1-q),1-p)
 
