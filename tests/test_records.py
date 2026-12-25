@@ -35,11 +35,24 @@ class Records(unittest.TestCase):
         with (ROOT/'data/preselected.csv').open(encoding='utf-8') as f:
             keys=[(r['date'],r['source']) for r in csv.DictReader(f)]
         self.assertEqual(len(set(keys)),len(keys))
+        with (ROOT/'data/sources.csv').open(encoding='utf8') as f:
+            tags={(r['date'],r['source']):r['sampling'] for r in csv.DictReader(f)}
+        self.assertEqual(set(keys), {k for k,v in tags.items() if v in ('历史预选组','事前选定')})
         rows=load()
         for day,source in keys:
             self.assertTrue(source.startswith('ext-'))
             group=[r for r in rows if (r['date'],r['source'])==(day,source)]
-            self.assertTrue(group and all(r['water']==4 for r in group))
+            self.assertTrue(group)
+            if tags[day,source]=='历史预选组':
+                self.assertTrue(all(r['water']==4 for r in group))
+            else:
+                self.assertTrue(all(r['water'] in range(5) for r in group))
+
+    def test_mixed_water(self):
+        group=[r for r in load() if (r['date'],r['source'])==('2026-12-24','ext-ouyang')]
+        self.assertEqual({(r['plot'],r['water']) for r in group},
+                         {('plot-1',4),('plot-2',1),('plot-3',3)})
+        self.assertEqual(sum(r['children'] for r in group if r['water']!=4),0)
 
     def test_history(self):
         with (ROOT/'data/snapshots/2026-12-14/observations.csv').open(encoding='utf-8-sig') as f:

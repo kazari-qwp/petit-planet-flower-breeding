@@ -30,6 +30,9 @@ def beta(k,n,q):
  return (a+b)/2
 data=here.parents[1]/'data'
 pre={(r['date'],r['source']) for r in csv.DictReader((data/'preselected.csv').open(encoding='utf8'))}
+if cutoff < '2026-12-25':
+ # Late submissions first included in the Dec 25 quantity and color fits.
+ pre.difference_update({('2026-12-24','ext-yuyu'),('2026-12-24','ext-ouyang')})
 from collections import Counter
 totals=Counter()
 for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
@@ -41,7 +44,7 @@ for row in csv.DictReader((data/'observations.csv').open(encoding='utf-8-sig')):
   n+=int(row['children']);k+=int(row['new_color'])
 q=(k+1)/(n+2)
 print('q',k,n,q,[beta(k,n,z) for z in (.025,.975)])
-for folder in [here]+([here.parent/cutoff] if cutoff!=here.name else []):
+for folder in sorted(f for f in here.parent.iterdir() if here.name <= f.name <= cutoff and (f/'hits.txt').exists()):
  for line in lines(folder/'hits.txt'):
   g,N,*counts=map(int,line)
   ll[g]+=sum(math.log(max(.001,c)/N) for c in counts)

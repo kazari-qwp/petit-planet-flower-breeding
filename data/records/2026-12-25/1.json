@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-top",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "YTYTYTYTYTYTYTYTYTYTY",
+          "YTYTYTYTYTYTYTYTYTY.Y"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 9,
+          "new_color": 2,
+          "notes": "第一排第3格、第四排第5格为绮霞。两条合计确认新色绮霞 2、复制奶桃 5、黄 10。"
+        }
+      ]
+    },
+    {
+      "id": "ma-bottom",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "YTYTYTYTYTYTYTYTYTY",
+          "YTYTYTYTYTYTYTYTYTY"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 8,
+          "new_color": 0,
+          "notes": "下田复制 8。分条归属按图。"
+        }
+      ]
+    }
+  ]
+}

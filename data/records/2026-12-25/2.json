@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-25",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice-top",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWWWWWWWWWWWWWWWWWW",
+          "WBWBWBWBWBWBWBWBWBW",
+          "W.W.WWW.W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 4,
+          "new_color": 2,
+          "notes": "图1上田与图2下田重叠只计一次，第三行第6格为昨日留白亲本。寒霜 2、复制浅蓝 1、白 1。"
+        }
+      ]
+    },
+    {
+      "id": "ice-middle",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWWWWWWWWWWWWWWWWWW",
+          "WBWBWBWBWBWBWBWBWBW",
+          "W.W.W.W.W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 5,
+          "new_color": 0,
+          "notes": "图1中田，复制浅蓝 4、白 1。"
+        }
+      ]
+    },
+    {
+      "id": "ice-bottom",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWWWWWWWWWWWWWWWWWW",
+          "WBWBWBWBWBWBWBWBWBW",
+          "W.W.W.W.W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 4,
+          "new_color": 1,
+          "notes": "图1下田，寒霜 1、复制浅蓝 1、白 2。"
+        }
+      ]
+    },
+    {
+      "id": "ice-small",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "....W.W.W..",
+          "WWWWWBWBWWW",
+          "WBWBWBWBWBW",
+          "W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 3,
+          "new_color": 2,
+          "notes": "图2右中，寒霜 2、复制白 1。四块合计确认寒霜 5，复制及分田按图。"
+        }
+      ]
+    },
+    {
+      "id": "violet-pink",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          ".P.P.P..",
+          "CPCPCPCP",
+          "CPCPCPC.",
+          ".P.P.P.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 0,
+          "notes": "图2左上复制青 3。"
+        }
+      ]
+    },
+    {
+      "id": "violet-red",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "V.V.V.V",
+          "VRVRVRV",
+          "VRVRVRV",
+          "V.V.V.V"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 0,
+          "notes": "图2左下复制普通紫 2、嫣红 2。"
+        }
+      ]
+    },
+    {
+      "id": "violet-gold",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "NNN",
+          ".YN"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 1,
+          "notes": "图2右上星什 1。与寒霜合计金品质新色 6。"
+        }
+      ]
+    }
+  ]
+}

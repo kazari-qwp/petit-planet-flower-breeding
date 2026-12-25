@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-24",
+  "source": "ext-ouyang",
+  "plots": [
+    {
+      "id": "plot-1",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "..............................",
+          ".W.W.W.W.W.W.W.W.W.W.W.W......",
+          ".WBWBWBWBWBWBWBWBWBWBWBW......",
+          ".WBWBWBWBWBWBWBWBWBWBWBW......",
+          "..............................",
+          "..............................",
+          ".W.W.W.W.W.W.W.W.W.W.W.W......",
+          ".WBWBWBWBWBWBWBWBWBWBWBW......",
+          ".WBWBWBWBWBWBWBWBWBWBWBW......",
+          "..............................",
+          "..............................",
+          "..............................",
+          "...W...W...W..HW..HW..HW......",
+          "...WHWHWHWHWHWHWHWHWHWHW......",
+          "...WHWHWHWHWHWHWHWHWHWHW......",
+          ".....W...W...W..HW..HW........",
+          "..............................",
+          "...W...W...W...W..HW..HW......",
+          "...WHWHWHWHWHWHWHWHWHWHW......",
+          "...WHWHWHWHWHWHWHWHWHWHW......",
+          ".....W...W...W..HW..HW........",
+          ".............................."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 17,
+          "new_color": 4,
+          "notes": "落点(行,列)：复制 H(13,9)(13,14)(16,12)(16,13)(16,16)(16,19)(17,18)(18,14)(21,7)(21,8)；新色 B(17,21)(18,17)(21,19)(22,14)；复制 W(21,5)(21,16)(21,20)"
+        },
+        {
+          "depth": 3,
+          "children": 16,
+          "new_color": 6,
+          "notes": "落点(行,列)：新色 G(2,3)(5,12)(5,13)(10,6)(10,12)(10,24)；复制 W(5,8)(5,10)(5,20)(7,9)(7,13)(10,17)；复制 B(5,21)(5,23)(7,5)(10,20)"
+        }
+      ]
+    },
+    {
+      "id": "plot-2",
+      "species": "violet",
+      "water": 1,
+      "blocks": [
+        [
+          "............",
+          ".PPPPPPPPPP.",
+          ".VVCCCCCCCC.",
+          "............"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-3",
+      "species": "bell",
+      "water": 3,
+      "blocks": [
+        [
+          ".....",
+          ".W.W.",
+          ".W.W.",
+          ".W.W.",
+          "....."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    }
+  ]
+}
