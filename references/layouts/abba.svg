@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="122" viewBox="0 0 446 122">
+  <title>两行相同，每行依次为白、浅蓝、浅蓝、白，重复两次</title>
+  <rect width="446" height="122" rx="12" fill="#fff"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#163440">
+    <g transform="translate(34 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(88 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(142 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(196 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(250 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(304 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(358 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(412 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(34 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(88 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(142 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(196 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(250 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+    <g transform="translate(304 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(358 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+    <g transform="translate(412 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+  </g>
+</svg>

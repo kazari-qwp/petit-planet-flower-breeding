@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="176" viewBox="0 0 446 176">
+  <title>第一、三行各种三组黄和奶桃，组间空一格，第二行全空</title>
+  <rect width="446" height="176" rx="12" fill="#fff"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#163440">
+    <g transform="translate(34 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(88 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+    <g transform="translate(142 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(196 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(250 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+    <g transform="translate(304 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(358 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(412 34)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+    <g transform="translate(34 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(88 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(142 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(196 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(250 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(304 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(358 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(412 88)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(34 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(88 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+    <g transform="translate(142 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(196 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(250 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+    <g transform="translate(304 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+    <g transform="translate(358 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffe284" stroke="#d6dfdf"/><text y="6">黄</text></g>
+    <g transform="translate(412 142)"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#ffd5c2" stroke="#d6dfdf"/><text y="6">奶桃</text></g>
+  </g>
+</svg>
