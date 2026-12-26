@@ -1,0 +1,15 @@
+{
+  "player": "寒夜冰凝",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 09:04:08",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "",
+  "images": [
+    "01.jpg"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "player": "坏气少年",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 11:33:10",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "当日出花总数：金6 紫8 蓝4",
+  "images": [
+    "01.jpg"
+  ]
+}

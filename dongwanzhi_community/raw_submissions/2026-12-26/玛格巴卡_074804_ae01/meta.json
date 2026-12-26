@@ -1,0 +1,17 @@
+{
+  "player": "玛格巴卡",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 07:48:04",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "",
+  "images": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg"
+  ]
+}

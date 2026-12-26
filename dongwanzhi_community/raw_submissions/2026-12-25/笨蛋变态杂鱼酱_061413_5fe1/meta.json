@@ -1,0 +1,16 @@
+{
+  "player": "笨蛋变态杂鱼酱",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-25",
+  "submittedAt": "2026-12-25 06:14:13",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "分左右两张拍的，紫花达到上限",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}

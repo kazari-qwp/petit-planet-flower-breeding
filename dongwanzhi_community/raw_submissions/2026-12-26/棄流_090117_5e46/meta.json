@@ -1,0 +1,15 @@
+{
+  "player": "棄流",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 09:01:17",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "",
+  "images": [
+    "01.jpg"
+  ]
+}

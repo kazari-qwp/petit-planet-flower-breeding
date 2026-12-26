@@ -1,0 +1,52 @@
+﻿plot_id,layout_category,species,n_rare,obs_children,obs_new_color,capped,note
+1226_xiaolai_1v1,1226_1v1,ice,34,13,2,False,blind_audited_batch1_to_5
+1226_paprika_7p1,1226_7plus1,ice,20,10,5,False,blind_audited_batch1_to_5
+1226_qiguo_7p1,1226_7plus1,ice,4,1,1,False,blind_audited_batch1_to_5
+1226_hanye_7p1,1226_7plus1,ice,12,5,2,False,blind_audited_batch1_to_5
+1226_hanye_424,1226_424,ice,22,10,3,False,blind_audited_batch1_to_5
+1226_moli_424,1226_424,ice,14,5,3,False,blind_audited_batch1_to_5
+1226_zhaoye_424,1226_424,ice,18,5,1,False,blind_audited_batch1_to_5
+1226_10_424,1226_424,ice,12,4,1,False,blind_audited_batch1_to_5
+1226_qiguo_B_2abab,1226_2row_ABAB,ice,14,5,4,False,blind_audited_batch1_to_5
+1226_qiguo_H_2abab,1226_2row_ABAB,ice,24,10,0,False,blind_audited_batch1_to_5
+1226_yening_B_2abab,1226_2row_ABAB,ice,21,10,4,False,blind_audited_batch1_to_5
+1226_ninan_B_2abab,1226_2row_ABAB,ice,28,8,1,False,blind_audited_batch1_to_5
+1226_ninan_H_2abab,1226_2row_ABAB,ice,14,6,0,False,blind_audited_batch1_to_5
+1226_xiaomian_O_2abab,1226_2row_ABAB,ice,24,11,0,False,blind_audited_batch1_to_5
+1226_hanye_B_2abab,1226_2row_ABAB,ice,16,5,1,False,blind_audited_batch1_to_5
+1226_jingzhongyue_2abab,1226_2row_ABAB,ice,64,16,0,False,blind_audited_batch1_to_5
+1226_lutang_B_2chk,1226_2row_ABAB,ice,22,4,2,False,blind_audited_batch1_to_5
+1226_ste1n_2aabb,1226_2row_AABB,ice,48,12,3,False,blind_audited_batch1_to_5
+1226_chendian_B_2aabb,1226_2row_AABB,ice,60,5,2,False,blind_audited_batch1_to_5
+1226_chendian_HO_2aabb,1226_2row_AABB,ice,58,7,0,False,blind_audited_batch1_to_5
+1226_fengyao_B_2aabb,1226_2row_AABB,ice,52,12,5,False,blind_audited_batch1_to_5
+1226_huaiqi_B_2aabb,1226_2row_AABB,ice,30,9,4,False,blind_audited_batch1_to_5
+1226_ruimu_B_2aabb,1226_2row_AABB,ice,48,13,3,False,blind_audited_batch1_to_5
+1226_kui_B_2aabb,1226_2row_AABB,ice,40,9,4,False,blind_audited_batch1_to_5
+1226_paprika_2aabb,1226_2row_AABB,ice,13,4,1,False,blind_audited_batch1_to_5
+1226_ovo_2aabb,1226_2row_AABB,ice,30,7,1,False,blind_audited_batch1_to_5
+1226_lanqiao_2aabb,1226_2row_AABB,ice,18,1,0,False,blind_audited_batch1_to_5
+1226_10_H_2aabb,1226_2row_AABB,ice,24,5,0,False,blind_audited_batch1_to_5
+1226_ouyang_B_2aabb,1226_2row_AABB,ice,78,16,6,True,blind_audited_batch1_to_5
+1226_ouyang_H_2aabb,1226_2row_AABB,ice,62,14,0,False,blind_audited_batch1_to_5
+1226_zhi_3aabb,1226_3row_AABB,ice,35,7,3,False,blind_audited_batch1_to_5
+1226_chaoxi_3aabb,1226_3row_AABB,ice,34,9,1,False,blind_audited_batch1_to_5
+1226_jiushaoye_3aabb,1226_3row_AABB,ice,50,7,0,False,blind_audited_batch1_to_5
+1226_nanyu_3aabb,1226_3row_AABB,ice,96,15,2,False,blind_audited_batch1_to_5
+1226_anan_B_3aabb,1226_3row_AABB,ice,29,5,4,False,blind_audited_batch1_to_5
+1226_anan_H_3aabb,1226_3row_AABB,ice,30,3,0,False,blind_audited_batch1_to_5
+1226_chuini_3aabb,1226_3row_AABB,ice,35,2,0,False,blind_audited_batch1_to_5
+1226_moli_H_3aabb,1226_3row_AABB,ice,42,4,0,False,blind_audited_batch1_to_5
+1226_huibao_B_3aabb,1226_3row_AABB,ice,27,4,2,False,blind_audited_batch1_to_5
+1226_huibao_O_3aabb,1226_3row_AABB,ice,72,5,0,False,blind_audited_batch1_to_5
+1226_nufeng_B_3aabb,1226_3row_AABB,ice,48,7,1,False,blind_audited_batch1_to_5
+1226_yisu_B_3aabb,1226_3row_AABB,ice,62,7,4,False,blind_audited_batch1_to_5
+1226_youzi_B_3aabb,1226_3row_AABB,ice,42,10,4,False,blind_audited_batch1_to_5
+1226_yufeng_B_3aabb,1226_3row_AABB,ice,69,15,6,True,blind_audited_batch1_to_5
+1226_xuanmao_B_3aabb,1226_3row_AABB,ice,54,9,4,True,blind_audited_batch1_to_5
+1226_bendan_3aabb,1226_3row_AABB,ice,41,7,1,False,blind_audited_batch1_to_5
+1226_bendan_3abab,1226_3row_ABAB,ice,24,7,3,False,blind_audited_batch1_to_5
+1226_b6_MIS_1v1,1226_1v1,ice,21,9,1,False,21 isolated 1v1 boxes (0 diagonal spawns)
+1226_b6_fanjixue_2aabb,1226_2row_AABB,ice,7,4,2,False,small 7B+7W 2-row ABBA
+1226_b6_hanhan_2aabb,1226_2row_AABB,ice,58,16,2,False,continuous player switched from 7+1 to 2-row ABBA
+1226_b6_Fine_3aabb,1226_3row_AABB,ice,54,4,2,False,3-row ABBA ice blue strip

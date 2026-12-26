@@ -1,0 +1,15 @@
+{
+  "player": "10",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 08:17:36",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "",
+  "images": [
+    "01.jpg"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "player": "Acerola",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-24",
+  "submittedAt": "2026-12-24 09:45:14",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "亚服 左右两张",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}

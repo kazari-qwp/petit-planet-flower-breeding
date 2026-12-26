@@ -1,0 +1,16 @@
+{
+  "player": "Ouyang",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-25",
+  "submittedAt": "2026-12-25 11:37:18",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "现在应该更符合先锁双亲了，最优布局应该是小鱼干给的？https://github.com/kazari-qwp/petit-planet-flower-breeding",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}

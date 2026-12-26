@@ -1,0 +1,16 @@
+{
+  "player": "祈愿财运绵绵",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-24",
+  "submittedAt": "2026-12-24 19:40:13",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "图1冰凌花，图2马觅齿花，冰凌花今天终于生了，马觅齿今天是第三朵金花了，前两朵是炽霞，今天这一朵是霞粉，老师的算法还是有用的，希望今天的数据能给你带来用处",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}

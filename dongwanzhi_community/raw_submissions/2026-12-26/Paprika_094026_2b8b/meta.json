@@ -1,0 +1,19 @@
+{
+  "player": "Paprika",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-26",
+  "submittedAt": "2026-12-26 09:40:26",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "花田比较大，附了张整体布局，合计20组7围1（1蓝+7白）*20，剩余14白+13蓝采用最新1v1摆法",
+  "images": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
+  ]
+}

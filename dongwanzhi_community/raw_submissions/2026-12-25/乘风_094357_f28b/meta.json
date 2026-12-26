@@ -1,0 +1,16 @@
+{
+  "player": "乘风",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-25",
+  "submittedAt": "2026-12-25 09:43:57",
+  "water_full": true,
+  "capStatus": "under_cap",
+  "capStatusLabel": "未达上限",
+  "no_cap": true,
+  "note": "两张有重叠部分，无其他花田",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}

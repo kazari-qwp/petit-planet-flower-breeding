@@ -1,0 +1,18 @@
+{
+  "player": "大宝",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-25",
+  "submittedAt": "2026-12-25 08:29:12",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "冰凌花好像只能提供出金的，紫的情况，7围1出的好像是比以前少了。。原本还想数自交，有点乱就没数。",
+  "images": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg"
+  ]
+}

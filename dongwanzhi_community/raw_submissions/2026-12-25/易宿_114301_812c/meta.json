@@ -1,0 +1,16 @@
+{
+  "player": "易宿",
+  "species": "ice",
+  "speciesName": "冰凌花",
+  "date": "2026-12-25",
+  "submittedAt": "2026-12-25 11:43:01",
+  "water_full": true,
+  "capStatus": "reached_cap",
+  "capStatusLabel": "已达上限",
+  "no_cap": false,
+  "note": "左图是昨天，右图是今天，金花和紫花全部长满",
+  "images": [
+    "01.jpg",
+    "02.jpg"
+  ]
+}
