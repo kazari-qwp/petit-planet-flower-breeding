@@ -1,0 +1,27 @@
+all
+1 131 Pearson, z of statistic, upper tail, equivalent two-sided sigma 167.06 2.5385 0.008602035833505826 2.627478180630428
+0 131 Pearson, z of statistic, upper tail, equivalent two-sided sigma 225.99 6.3115 6.539902536064142e-08 5.403373657047182
+main
+1 130 Pearson, z of statistic, upper tail, equivalent two-sided sigma 167.06 2.6218 0.007070083400837193 2.693525042506748
+0 130 Pearson, z of statistic, upper tail, equivalent two-sided sigma 225.94 6.4027 4.643417265015192e-08 5.464450958563058
+uncapped
+1 114 Pearson, z of statistic, upper tail, equivalent two-sided sigma 110.94 -0.2347 0.5796108241944249 0.5539532740840833
+0 114 Pearson, z of statistic, upper tail, equivalent two-sided sigma 197.34 5.9891 2.4875801862167435e-07 5.158634018131647
+new
+1 10 Pearson, z of statistic, upper tail, equivalent two-sided sigma 43.83 8.0416 4.4836968522738113e-07 5.0471839199308475
+0 10 Pearson, z of statistic, upper tail, equivalent two-sided sigma 59.72 10.917 3.233873990867886e-08 5.528279038663511
+no16
+1 130 Pearson, z of statistic, upper tail, equivalent two-sided sigma 135.94 0.4188 0.3277465137550645 0.9786630118061861
+0 130 Pearson, z of statistic, upper tail, equivalent two-sided sigma 225.92 6.4014 4.6707821759476134e-08 5.463408444916747
+own26
+1 7 Pearson, z of statistic, upper tail, equivalent two-sided sigma 7.86 0.2486 0.34874617854835527 0.9370240664449248
+0 7 Pearson, z of statistic, upper tail, equivalent two-sided sigma 17.1 2.6519 0.022616581025190922 2.279850090154032
+new without16
+1 9 Pearson, z of statistic, upper tail, equivalent two-sided sigma 12.71 0.9352 0.16686393273036634 1.3823510680940294
+0 9 Pearson, z of statistic, upper tail, equivalent two-sided sigma 59.65 11.6943 1.559531495667459e-08 5.654882251244379
+16 reroll lower tail 1.3414929144844767e-08
+16 discard 53.28156394395016 4.948938601248589 1.137947967805275e-07
+16 purple<=13, gold<=15 0.000278579307715757 1.1456522146163197e-05
+16 predictive lower tail incl p uncertainty, beta proxy 5.7961104470090586e-08
+2 gold zone
+20.56895833333333 0.3940067954124097
