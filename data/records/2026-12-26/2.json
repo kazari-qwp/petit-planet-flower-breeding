@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-26",
+  "source": "2",
+  "plots": [
+    {
+      "id": "ice-top",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WBBWWBBW",
+          "WBBWWB.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 2,
+          "notes": "图1，上田。各田相对本田第一行第一列编号，上沿为行0，左外侧为列0。寒霜(0,5)(3,4)。三田合计确认寒霜6，位置按图。"
+        }
+      ]
+    },
+    {
+      "id": "ice-middle",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WBBWWBBWWBBWWBBW",
+          "WBBWWBBWWBBWWBBW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 8,
+          "new_color": 1,
+          "notes": "寒霜(1,0)；浅蓝(0,3)(0,5)(0,14)；白(0,7)(0,15)(3,3)(3,12)。"
+        }
+      ]
+    },
+    {
+      "id": "ice-bottom",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WBBWWBBWWBBWWBBW",
+          "WBBWWBBWWBBWWBBW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 8,
+          "new_color": 3,
+          "notes": "寒霜(1,0)(0,8)(0,10)；浅蓝(0,12)(3,12)；白(0,3)(2,17)(3,14)。"
+        }
+      ]
+    },
+    {
+      "id": "violet-red",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "VRRVVRRV",
+          "VRRVVRRV"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "图1右上，复制普通紫2。"
+        }
+      ]
+    },
+    {
+      "id": "violet-pink",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "CPPCCPPCCPPC",
+          "CPPCCPPCCP.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 2,
+          "notes": "图2左侧，确认鹅黄2，复制青2。"
+        }
+      ]
+    },
+    {
+      "id": "violet-gold",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "N.N.N",
+          "..N.N"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "图2右侧5株均确认是亲本，按花苞颜色暂记嫣夜，零产出。"
+        }
+      ]
+    }
+  ]
+}

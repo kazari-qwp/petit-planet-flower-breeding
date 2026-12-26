@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-ouyang",
+  "plots": [
+    {
+      "id": "plot-ice",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          "......................",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          "......................",
+          "......................",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          "......................",
+          "......................",
+          ".............HWWHHWWH.",
+          ".............HWWHHWWH.",
+          "......................"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 13,
+          "new_color": 4,
+          "notes": "落点(行,列)：新色 B(13,2)(16,5)(21,16)(21,19)；复制 H(13,6)(16,12)(17,10)(17,19)；复制 W(13,12)(13,19)(20,20)(24,19)(24,21)"
+        },
+        {
+          "depth": 3,
+          "children": 15,
+          "new_color": 6,
+          "notes": "落点(行,列)：复制 B(2,1)(4,11)(5,4)(8,8)；复制 W(4,17)(10,1)(12,5)(12,8)(12,19)；新色 G(5,17)(6,22)(8,6)(8,21)(9,12)(12,17)"
+        }
+      ]
+    },
+    {
+      "id": "plot-violet",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "............",
+          ".PVVPPVVPPV.",
+          ".PVVPPVVPPV.",
+          "............"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 3,
+          "notes": "落点(行,列)：新色 R(1,6)(4,5)(4,6)；浇水次数不确定，可能比4次少，冰凌花是满的"
+        }
+      ]
+    }
+  ]
+}

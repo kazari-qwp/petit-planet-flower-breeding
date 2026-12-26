@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-self",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "..TT.TT.TT.TT.TT",
+          "..TT.TT.TT.TT.TT",
+          "................",
+          "T.TT.TT.TT.TT.TT",
+          "T.TT.TT.TT.TT.TT"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 10,
+          "new_color": 2,
+          "notes": "图3，账号1。十块2×2和左下两株，共42株奶桃。外围花苞按图计10株，确认霞粉2，余8按复制；未指定霞粉落点。"
+        }
+      ]
+    }
+  ]
+}
