@@ -51,7 +51,7 @@
 <body>
 <main>
   <h1>花田实测记录</h1>
-  <p class="trust">填写 UID、上传原始图片、连续上传数据会增加数据的可信度。零产出也欢迎记录。</p>
+  <p class="trust">杂交机制仍待验证。请按实测填写，零产出也欢迎记录。若超过表单校验上限，请保留原数并另开普通 Issue。</p>
   <section class="card proof" id="proof" aria-label="观测材料">
     <div class="method-row">
       <div><h2>选择图片或手动绘图</h2><p>任选一种，也可以两种一起提交。选图后无需画图，图片仅在本页预览，请复制到 GitHub。</p></div>
@@ -459,7 +459,7 @@ function buildPlot(state){
     const value=state.results[depth];
     if(!value||value.children===''||value.newColor===''){if(!reason)reason=`请填写品质：${'白蓝紫金'[depth]} 的两项实际数量，零产出填 0。`;continue;}
     const children=Number(value.children),new_color=Number(value.newColor);
-    if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`品质：${'白蓝紫金'[depth]} 的新色数量需要在 0 至子代总数及日上限之间。`;}
+    if(!Number.isSafeInteger(children)||!Number.isSafeInteger(new_color)||new_color<0||children<new_color||new_color>[0,10,8,6][depth]){if(!reason)reason=`品质：${'白蓝紫金'[depth]} 的新色数量需要在 0 至子代总数及表单校验上限之间。`;}
     const marked=landingCounts(depth,state);
     if(new_color<marked.newColor||children-new_color<marked.children-marked.newColor){if(!reason)reason=`品质：${'白蓝紫金'[depth]} 的实测数量小于已标记的对应子代数量。`;}
     const notes=[landingNotes(depth,state),value.notes].filter(Boolean).join('；');
@@ -483,7 +483,7 @@ function buildDay(drafts,date,source,uid=''){
     ids.add(plot.id);
     for(const r of plot.results){
       totals[r.depth]+=r.new_color;
-      if(totals[r.depth]>[0,10,8,6][r.depth])throw Error('品质：'+'白蓝紫金'[r.depth]+' 的新色合计超过账号日上限。');
+      if(totals[r.depth]>[0,10,8,6][r.depth])throw Error('品质：'+'白蓝紫金'[r.depth]+' 的新色合计超过表单的账号日校验上限。');
     }
     plots.push(plot);
   }
