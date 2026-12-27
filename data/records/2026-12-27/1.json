@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-27",
+  "source": "1",
+  "plots": [
+    {
+      "id": "ma-self",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "T.TT.TT.TT.TT.TT.TT",
+          "T.TT.TT.TT.TT.TT.TT",
+          "...................",
+          "..TT.TT.TT.TT.TT.TT",
+          "..TT.TT.TT.TT.TT.TT"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 11,
+          "new_color": 3,
+          "notes": "图1。12个2×2方块加左上竖排2株，共50株奶桃。确认霞粉3，按图在(1,11)、(5,11)、(4,20)，余8株奶桃复制。行列从亲本网格左上角(1,1)起。"
+        }
+      ]
+    }
+  ]
+}
