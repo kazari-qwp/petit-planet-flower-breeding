@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-twentynine",
+  "plots": [
+    {
+      "id": "plot-1",
+      "species": "ice",
+      "water": 2,
+      "blocks": [
+        [
+          "..............",
+          ".HWWHHWWHHWWH.",
+          ".HWWHHWWHHWWH.",
+          "..............",
+          "..............",
+          ".HWWHHWWHHWWH.",
+          ".HWWHHWWHHWWH.",
+          "..............",
+          "..............",
+          ".HWWHHWWHHWWH.",
+          ".HWWWHWWHHWWH.",
+          ".............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 10,
+          "new_color": 6,
+          "notes": "落点(行,列)：新色 B(4,11)(5,11)(8,8)(9,2)(9,8)(12,4)；复制 H(5,5)(12,3)(12,11)；复制 W(5,7)"
+        }
+      ]
+    },
+    {
+      "id": "plot-2",
+      "species": "bell",
+      "water": 2,
+      "blocks": [
+        [
+          ".............",
+          ".WW.WW.WW.WW.",
+          ".WW.WW.WW.WW.",
+          ".............",
+          ".WW.WW.WW.WW.",
+          ".WW.WW.WW.W..",
+          "............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 9,
+          "new_color": 3,
+          "notes": "落点(行,列)：新色 P(1,2)(4,12)(5,4)；复制 W(1,12)(2,7)(3,10)(4,8)(6,4)(7,6)"
+        }
+      ]
+    },
+    {
+      "id": "plot-3",
+      "species": "violet",
+      "water": 3,
+      "blocks": [
+        [
+          "CC.",
+          "PP.",
+          "PP.",
+          "CC.",
+          "...",
+          "...",
+          "PP.",
+          "VV.",
+          "VV.",
+          "PP.",
+          "...",
+          "...",
+          "R..",
+          "V..",
+          "VV.",
+          "RR."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 R(8,3)；复制 V(13,2)"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4",
+      "species": "bell",
+      "water": 3,
+      "blocks": [
+        [
+          ".Y.",
+          ".C.",
+          ".CC",
+          ".YY",
+          ".YY",
+          ".CC",
+          "...",
+          "...",
+          ".P.",
+          ".Y.",
+          ".YY",
+          ".PP"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 P(11,1)"
+        }
+      ]
+    },
+    {
+      "id": "plot-5",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "........",
+          ".BB.....",
+          ".WW.....",
+          ".WW..W..",
+          ".BB..BB.",
+          ".BB..BB.",
+          ".WW..WW.",
+          ".WW..WW.",
+          ".BB..BB.",
+          ".BB..BB.",
+          ".WW..WW.",
+          ".WW..WW.",
+          ".BB..BB.",
+          ".BB..BB.",
+          ".WW..WW.",
+          ".WW..WW.",
+          ".BB..BB.",
+          "........"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 7,
+          "new_color": 3,
+          "notes": "落点(行,列)：复制 B(4,7)(6,8)；新色 G(6,4)(8,5)(13,8)；复制 W(11,5)(17,5)"
+        }
+      ]
+    }
+  ],
+  "uid": "800037874"
+}

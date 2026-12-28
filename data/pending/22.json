@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-ouyang",
+  "plots": [
+    {
+      "id": "plot-ice",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          ".WBBWWBBWWBBWWBBWWBBW.",
+          "......................",
+          ".WHHWWHHWWHHWWBBWWBBW.",
+          ".WHHWWHHWWHHWWBBWWBBW.",
+          "......................",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          "......................",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          ".HWWHHWWHHWWHHWWHHWWH.",
+          "......................",
+          ".............HWWHHWWH.",
+          ".............HWWHHWWH.",
+          "......................",
+          "......................",
+          "......................"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 19,
+          "new_color": 6,
+          "notes": "落点(行,列)：复制 W(10,11)(16,18)(19,6)；新色 B(13,4)(13,8)(14,1)(16,2)(16,17)(19,8)；复制 H(13,6)(13,10)(16,4)(16,9)(16,16)(17,22)(19,4)(19,10)(19,17)(22,18)"
+        },
+        {
+          "depth": 3,
+          "children": 14,
+          "new_color": 6,
+          "notes": "落点(行,列)：复制 W(1,5)(1,17)(4,19)(7,2)(10,6)(13,16)；新色 G(1,14)(4,18)(7,11)(7,12)(7,13)(13,14)；复制 B(4,13)(4,14)"
+        }
+      ]
+    },
+    {
+      "id": "plot-violet",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          "............",
+          ".PVVPPVRPPR.",
+          ".PVVPPVRPPV.",
+          "............"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 P(4,3)；浇水次数不确定，可能比4次少，冰凌花是满的"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-hc",
+  "uid": "102920324",
+  "plots": [
+    {
+      "id": "p01",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWWWWWWWW",
+          "WBWBWBWBW",
+          "W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "按 #18 配图绿色新增格复核，行列从 1 起。复制 W(3,2)(3,8)"
+        }
+      ]
+    },
+    {
+      "id": "p02a",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "WWWWWWWWWWW",
+          "WHWHWHWHWHW",
+          "W.W.W.W.W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "按 #18 配图绿色新增格复核，行列从 1 起。共享连排，复制 W(3,6)"
+        }
+      ]
+    },
+    {
+      "id": "p02b",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "HWWHHWWHHW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "按 #18 配图绿色新增格复核，行列从 1 起。ABBA，复制 H(0,4) 在田外上方"
+        }
+      ]
+    },
+    {
+      "id": "p03a",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "....OO...",
+          ".....W...",
+          "..O.OOO..",
+          "...WOW...",
+          "O.O.OOO..",
+          ".W...W...",
+          "OOO..OO..",
+          ".WOW..W..",
+          "..OOOOOOO",
+          "...W.WOW.",
+          "....O.O.."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 1,
+          "notes": "按 #18 配图绿色新增格复核，行列从 1 起。退火混排，新色 H(8,1)，复制 O(7,5)(8,6)(10,5)"
+        }
+      ]
+    },
+    {
+      "id": "p03b",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "OWWOOWWOOWWO",
+          "............",
+          "............",
+          "OWWOOWWOOWWO",
+          "............",
+          "............",
+          "OWWOOWWOOWWO"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 1,
+          "notes": "按 #18 配图绿色新增格复核，行列从 1 起。ABBA，新色 H(7,0)，复制 O(2,4)(5,9)(8,9)，含田外落点"
+        }
+      ]
+    }
+  ]
+}

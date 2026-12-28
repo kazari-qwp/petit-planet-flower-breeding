@@ -4,9 +4,13 @@
 
 |GitHub 上传者|记录文件|子代|新色|复制|
 |---|---:|---:|---:|---:|
-|[jiguancheng](jiguancheng/README.md)|3|13|6|7|
+|[29twentynine29](29twentynine29/README.md)|3|97|42|55|
+|[harveysu1107-web](harveysu1107-web/README.md)|2|48|20|28|
+|[huangchen-0123](huangchen-0123/README.md)|1|12|2|10|
+|[jiguancheng](jiguancheng/README.md)|5|33|12|21|
 |[kazari-qwp](kazari-qwp/README.md)|48|566|156|410|
 |[Ouyang-y](Ouyang-y/README.md)|9|248|89|159|
+|[temple-dian](temple-dian/README.md)|1|27|10|17|
 
 ## 统计口径
 

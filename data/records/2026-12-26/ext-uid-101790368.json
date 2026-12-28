@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-uid-101790368",
+  "uid": "101790368",
+  "plots": [
+    {
+      "id": "mossrose-2n1",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "................................",
+          ".YTYTYTYTYTYTYTYTYTYTYTYTYTYTYTY",
+          ".YTYTYTYTYTYTYTYTYTYTYTYTYTYTYTY",
+          "................................"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 15,
+          "new_color": 6,
+          "notes": "落点(行,列)：复制 T(1,4)(1,6)(1,27)(1,31)(4,13)(4,19)(4,21)；新色 G(1,11)(1,14)(4,16)(4,26)(4,32)；新色 F(1,29)；复制 Y(4,3)(4,9)"
+        }
+      ]
+    },
+    {
+      "id": "mossrose-2n2",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "........",
+          "TYTYTYY.",
+          "TYTYTYT.",
+          "........"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 Y(1,6)；复制 T(4,1)；连续2x38 2n马齿苋金花阵"
+        }
+      ]
+    }
+  ]
+}

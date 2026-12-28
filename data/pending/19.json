@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-26",
+  "source": "ext-uid-100089168",
+  "uid": "100089168",
+  "plots": [
+    {
+      "id": "plot-1",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 47,
+          "new_color": 2
+        }
+      ]
+    },
+    {
+      "id": "plot-2",
+      "species": "ma",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 10,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 86,
+          "new_color": 4
+        }
+      ]
+    },
+    {
+      "id": "plot-3",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 52,
+          "new_color": 1
+        },
+        {
+          "depth": 2,
+          "children": 16,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0
+        }
+      ]
+    }
+  ]
+}

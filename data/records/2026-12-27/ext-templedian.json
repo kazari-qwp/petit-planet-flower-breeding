@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-27",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "a",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          ".VV.",
+          ".RR.",
+          ".RR.",
+          ".VV.",
+          ".VV.",
+          ".RR.",
+          ".RR.",
+          ".VV.",
+          ".VV.",
+          ".PR.",
+          ".PP.",
+          ".VV.",
+          ".VV.",
+          ".PP."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "按正文及原图估计，PV 新色 R(9,1)，复制 V(12,1)。四次浇水均按 A 至 F。"
+        },
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 2,
+          "notes": "混合配方按邻近亲本推定，RV 新色 N(5,1)(10,4)，复制 R(3,1)、V(8,1)。坐标和分组有不确定性。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          ".VV.",
+          ".PP.",
+          ".PP.",
+          ".VV.",
+          ".VV.",
+          ".PP.",
+          ".PP.",
+          ".VV.",
+          ".VV.",
+          ".PP.",
+          ".CC.",
+          ".VV."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 2,
+          "notes": "新色 Y(11,1)、R(8,4)；复制 V(10,4)"
+        }
+      ]
+    },
+    {
+      "id": "c-dahlia",
+      "species": "dahlia",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "C 黄、橙小丽花；复制 Y(2,1)(3,4)"
+        }
+      ]
+    },
+    {
+      "id": "c-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "C 美人蕉橙×红、黄×黄；复制 O(8,1)，黄×黄区零产出"
+        }
+      ]
+    },
+    {
+      "id": "c-violet",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "C 鹅黄×嫣夜；复制 N(11,4)"
+        }
+      ]
+    },
+    {
+      "id": "c-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "C 奶桃×紫；复制 T(12,1)"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 6,
+          "new_color": 2,
+          "notes": "新色 G(9,1)(1,4)；复制 B(3,1)、W(4,4)(6,4)(13,4)"
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 7,
+          "new_color": 3,
+          "notes": "新色 G(9,1)(12,1)(9,4)；复制 B(8,1)(1,4)(3,4)、W(6,4)"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "寒霜同色种植，仅观察复制，depth=3 指寒霜品质，无新色目标。下方单株为原有植株。"
+        }
+      ]
+    }
+  ]
+}
