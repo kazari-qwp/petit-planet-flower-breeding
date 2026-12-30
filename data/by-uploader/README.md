@@ -4,13 +4,15 @@
 
 |GitHub 上传者|记录文件|子代|新色|复制|
 |---|---:|---:|---:|---:|
-|[29twentynine29](29twentynine29/README.md)|3|97|42|55|
-|[harveysu1107-web](harveysu1107-web/README.md)|2|48|20|28|
+|[29twentynine29](29twentynine29/README.md)|5|163|66|97|
+|[chmmao](chmmao/README.md)|2|41|13|28|
+|[harveysu1107-web](harveysu1107-web/README.md)|8|183|72|111|
 |[huangchen-0123](huangchen-0123/README.md)|1|12|2|10|
-|[jiguancheng](jiguancheng/README.md)|5|33|12|21|
+|[jiguancheng](jiguancheng/README.md)|8|66|21|45|
 |[kazari-qwp](kazari-qwp/README.md)|48|566|156|410|
 |[Ouyang-y](Ouyang-y/README.md)|9|248|89|159|
-|[temple-dian](temple-dian/README.md)|1|27|10|17|
+|[temple-dian](temple-dian/README.md)|4|101|34|67|
+|[Uesugiun-del](Uesugiun-del/README.md)|1|5|1|4|
 
 ## 统计口径
 

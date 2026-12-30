@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-30",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "a",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 10,
+          "new_color": 2,
+          "notes": "紫×嫣红：新色嫣夜2，复制紫5、嫣红3。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 1,
+          "notes": "紫×嫣红：嫣夜1；左侧嫣红2靠近已有嫣红，暂作复制，亦可能来自粉×紫，待核。"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 1,
+          "notes": "嫣夜×嫣夜、鹅黄×嫣夜。左侧自上而下：嫣夜1（复制）、雾绒1（新色）。"
+        }
+      ]
+    },
+    {
+      "id": "d-dahlia",
+      "species": "dahlia",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 2,
+          "notes": "黄×橙：淡粉2，黄1。"
+        }
+      ]
+    },
+    {
+      "id": "d-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "橙×红：左右各复制橙1。"
+        }
+      ]
+    },
+    {
+      "id": "e-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 0,
+          "notes": "奶桃×紫、白×蓝白：两侧各紫1、蓝白1，按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "e-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "下方黄美人蕉区：右侧黄1，按黄×黄目标记录。"
+        }
+      ]
+    }
+  ]
+}

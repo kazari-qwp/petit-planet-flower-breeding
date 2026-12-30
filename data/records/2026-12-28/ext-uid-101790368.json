@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-28",
+  "source": "ext-uid-101790368",
+  "uid": "101790368",
+  "plots": [
+    {
+      "id": "mossrose-gf-2n1",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          "................................",
+          ".TYTYTYTYTYTYTYTYTYTYTYTYTYTYTYT",
+          "TTYTYTYTYTYTYTYTYTYTYTYTYTYTYTYT",
+          "................................"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 9,
+          "new_color": 4,
+          "notes": "落点(行,列)：新色 G(1,8)(1,20)(1,31)(4,14)；复制 Y(1,13)(1,29)(4,23)；复制 T(1,24)(4,16)；连续2n 2x49马齿苋冲金 (1)"
+        }
+      ]
+    },
+    {
+      "id": "mossrose-gf-2n2",
+      "species": "ma",
+      "water": 4,
+      "blocks": [
+        [
+          ".....................",
+          "YTYTYTYTYTYTYTYTTT...",
+          "YTYTYTYTYTYTYTYTYT...",
+          "....................."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 10,
+          "new_color": 1,
+          "notes": "落点(行,列)：复制 T(1,2)(1,12)(4,3)(4,7)(4,10)(4,16)；新色 G(1,6)；复制 Y(1,14)(4,4)(4,8)；连续2n 2x49马齿苋冲金 (2)"
+        }
+      ]
+    },
+    {
+      "id": "ice-h-2n",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".....................",
+          ".WOWOWOWOWOWOWOWOWOW.",
+          ".WOWOWOWOWOWOWOOOWOW.",
+          "....................."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 8,
+          "new_color": 6,
+          "notes": "落点(行,列)：新色 H(1,3)(1,7)(1,9)(1,11)(4,6)(4,10)；复制 W(4,8)(4,19)"
+        }
+      ]
+    },
+    {
+      "id": "ice-g-71",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".....",
+          ".WWW.",
+          ".WBW.",
+          ".W.W.",
+          "....."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 G(4,3)"
+        }
+      ]
+    },
+    {
+      "id": "ice-b",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".............",
+          ".WHWHWHWHWHW.",
+          ".WHWHWWWHWWW.",
+          "............."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "这片花田已经3天未出现任何新花，对应马齿苋金花田连续3天8朵奶桃复制子代顶满紫花上限，推测杂交花判定存在先后顺序，尚不明确是花种还是位置"
+        }
+      ]
+    },
+    {
+      "id": "bellflower-p-22",
+      "species": "bell",
+      "water": 4,
+      "blocks": [
+        [
+          ".......",
+          ".WW.WW.",
+          ".WW.WW.",
+          ".......",
+          ".WW.WW.",
+          ".WW.WW.",
+          ".......",
+          ".WW.WW.",
+          ".WW.WW.",
+          ".......",
+          ".WW....",
+          ".WW....",
+          "......."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 3,
+          "notes": "落点(行,列)：新色 P(4,2)(6,1)(9,1)；复制 W(8,4)"
+        }
+      ]
+    },
+    {
+      "id": "bellflower-b",
+      "species": "bell",
+      "water": 4,
+      "blocks": [
+        [
+          "......",
+          ".C.YC.",
+          ".Y.YC.",
+          "......"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 B(2,3)；复制 C(3,6)"
+        }
+      ]
+    }
+  ]
+}

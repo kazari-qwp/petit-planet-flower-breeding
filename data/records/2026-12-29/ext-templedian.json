@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-29",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "a",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          ".VV.",
+          ".RR.",
+          ".RR.",
+          ".VV.",
+          ".VV.",
+          ".RR.",
+          ".RR.",
+          ".VV.",
+          ".VV.",
+          ".RR.",
+          ".RR.",
+          ".VV.",
+          ".VV.",
+          ".RR."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 6,
+          "new_color": 3,
+          "notes": "嫣红×紫；新色 N×3，复制 R×3。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "species": "violet",
+      "water": 4,
+      "blocks": [
+        [
+          ".CC.",
+          ".PP.",
+          ".PP.",
+          ".CC.",
+          ".CC.",
+          ".PP.",
+          ".PP.",
+          ".VV.",
+          ".VV.",
+          ".PP.",
+          ".PP.",
+          ".VV.",
+          ".VV.",
+          ".PP."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 1,
+          "notes": "粉×青、粉×紫；新色 Y×1，复制 P×2、C×1。"
+        }
+      ]
+    },
+    {
+      "id": "c-dahlia",
+      "species": "dahlia",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "黄×橙；复制 O×2。"
+        }
+      ]
+    },
+    {
+      "id": "c-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "橙×红；复制 O×1。"
+        }
+      ]
+    },
+    {
+      "id": "c-violet",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "鹅黄×嫣夜、嫣夜×嫣夜；复制 Y、N 各 1 株。"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "奶桃×紫、白×蓝白；按落点暂计复制 T、L 各 1 株。"
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 3,
+          "new_color": 2,
+          "notes": "白×浅蓝；新色 G×2，复制 B×1。"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB.",
+          ".BB.",
+          ".WW.",
+          ".WW.",
+          ".BB."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 7,
+          "new_color": 4,
+          "notes": "白×浅蓝；新色 G×4，复制 W×3。"
+        }
+      ]
+    }
+  ]
+}

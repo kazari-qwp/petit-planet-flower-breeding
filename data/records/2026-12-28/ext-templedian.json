@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-28",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "plot-a",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 3,
+          "notes": "按已知嫣红×紫配方暂推嫣夜新色 3 株；亲本网格未逐格确认，归因待复核。"
+        }
+      ]
+    },
+    {
+      "id": "plot-b",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 5,
+          "new_color": 3,
+          "notes": "按投稿暂推目标配方归并，布局待核。粉紫罗兰 2 株，暂按复制计。嫣红紫罗兰 3 株，暂按粉×紫配方新色计；归因待复核。"
+        }
+      ]
+    },
+    {
+      "id": "plot-c-violet",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "嫣夜紫罗兰 2 株，暂按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "plot-c-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "奶桃百子莲 2 株，暂按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "plot-d-ice",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 5,
+          "new_color": 1,
+          "notes": "按投稿暂推目标配方归并，布局待核。白冰凌花复制 3 株（D1 第 1、3、4 株）。浅蓝冰凌花复制 1 株（D2）。寒霜冰凌花 1 株，暂按白×浅蓝配方新色计；归因待复核。"
+        }
+      ]
+    },
+    {
+      "id": "plot-e-ice",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 5,
+          "new_color": 1,
+          "notes": "按投稿暂推目标配方归并，布局待核。白冰凌花复制 2 株（E2 第 2、4 株）。浅蓝冰凌花复制 2 株（E2 第 1、3 株）。寒霜冰凌花 1 株，暂按白×浅蓝配方新色计；归因待复核。"
+        }
+      ]
+    },
+    {
+      "id": "plot-f-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "黄美人蕉区域未出子代。"
+        }
+      ]
+    },
+    {
+      "id": "plot-f-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "白百子莲与蓝白百子莲区域未出子代。"
+        }
+      ]
+    }
+  ]
+}

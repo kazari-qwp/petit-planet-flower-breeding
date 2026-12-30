@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-28",
+  "source": "ext-ccino",
+  "plots": [
+    {
+      "id": "plot-1",
+      "species": "ice",
+      "water": 0,
+      "blocks": [
+        [
+          "####################",
+          "#..................#",
+          "#.W.W.W.W.W.W.W.W..#",
+          "#.WBWBWBWHWHWHWHW..#",
+          "#.WWWWWWWWWWWWWWW..#",
+          "#.WHWHWHWHWHW......#",
+          "#.W.W.W.W.W.W......#",
+          "#..................#",
+          "#.OWOWOWOWOWOWOWOW.#",
+          "#.OWOWOWOWOWOWOWOW.#",
+          "#..................#",
+          "#.....OWOWOWOWOWOW.#",
+          "#.WOW.OWOWOWOWOWOW.#",
+          "#.WOW..............#",
+          "#..................#",
+          "#.WOW.WOW.WOW.WOW..#",
+          "#.WOW.WOW.WOW.WOW..#",
+          "#..................#",
+          "####################"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 9,
+          "new_color": 2,
+          "notes": "落点(行,列)：复制 O(8,9)(11,11)(11,12)(14,17)；复制 W(11,9)(14,8)(17,14)；新色 H(15,7)(16,10)"
+        },
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 H(6,2)"
+        },
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 B(4,2)"
+        }
+      ]
+    }
+  ]
+}

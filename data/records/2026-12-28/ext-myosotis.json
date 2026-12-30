@@ -1,0 +1,72 @@
+{
+  "source": "ext-myosotis",
+  "date": "2026-12-28",
+  "uid": "700001161",
+  "plots": [
+    {
+      "id": "ice-1",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 12,
+          "new_color": 3,
+          "notes": "浅蓝居中四角白 14 组"
+        }
+      ]
+    },
+    {
+      "id": "ice-2",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 8,
+          "new_color": 3,
+          "notes": "奶黄白独立配对 22 组"
+        }
+      ]
+    },
+    {
+      "id": "violet-1",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "粉青四角 1 组"
+        }
+      ]
+    },
+    {
+      "id": "violet-2",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "粉紫四角 3 组"
+        }
+      ]
+    },
+    {
+      "id": "violet-3",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 1,
+          "notes": "粉紫青混合 1 组，鹅黄"
+        }
+      ]
+    }
+  ]
+}

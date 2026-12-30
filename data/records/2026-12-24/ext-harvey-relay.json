@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-24",
+  "source": "ext-harvey-relay",
+  "plots": [
+    {
+      "id": "ice-h-aa3b3b",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "......................",
+          "...O...O..O...........",
+          ".WOOWWOOWWO...........",
+          ".WOOWWOOWWO...........",
+          "......................",
+          "...O...O...O...O......",
+          ".WOOWWOOWWOOWWOOWWO...",
+          ".WOOWWOOWWOOWWOOWWOOW.",
+          "..O...O...O...O...O...",
+          "......................"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 12,
+          "new_color": 4,
+          "notes": "落点(行,列)：复制 W(2,7)(2,10)(6,2)(6,5)(9,8)；复制 O(5,3)(6,9)(9,13)；新色 H(5,7)(5,11)(6,11)(9,16)"
+        }
+      ]
+    },
+    {
+      "id": "ice-b-aabb",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          "..................",
+          "...HWWHHWWHHWWHHW.",
+          ".WHHWWHHWWHHWWHHW.",
+          ".................."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 6,
+          "new_color": 1,
+          "notes": "落点(行,列)：复制 H(1,6)(1,8)(4,6)(4,8)；复制 W(3,1)；新色 B(4,10)"
+        }
+      ]
+    },
+    {
+      "id": "ice-g-71",
+      "species": "ice",
+      "water": 4,
+      "blocks": [
+        [
+          ".....",
+          ".WWW.",
+          ".WBW.",
+          ".W.W.",
+          "....."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 B(1,3)"
+        }
+      ]
+    }
+  ]
+}

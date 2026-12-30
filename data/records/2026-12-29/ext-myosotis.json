@@ -1,0 +1,85 @@
+{
+  "source": "ext-myosotis",
+  "date": "2026-12-29",
+  "uid": "700001161",
+  "plots": [
+    {
+      "id": "ice-1",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 7,
+          "new_color": 2,
+          "notes": "浅蓝居中四角白 16 组"
+        }
+      ]
+    },
+    {
+      "id": "ice-2",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 6,
+          "new_color": 3,
+          "notes": "奶黄白独立配对 15 组，另有 1 株白复制在两区交界，未分田"
+        }
+      ]
+    },
+    {
+      "id": "ice-3",
+      "species": "ice",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0,
+          "notes": "浅蓝白独立配对 5 组，仅计明确归属"
+        }
+      ]
+    },
+    {
+      "id": "violet-1",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "粉青 1 对 2 共 3 组"
+        }
+      ]
+    },
+    {
+      "id": "violet-2",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "粉紫 1 对 3 及 1 对 2 共 7 组"
+        }
+      ]
+    },
+    {
+      "id": "violet-3",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "嫣红居中四角紫 1 组"
+        }
+      ]
+    }
+  ]
+}
