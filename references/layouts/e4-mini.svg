@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="164" viewBox="0 0 290 164" role="img">
+<title>E4 假设下的错位 ABA 单组，白 4 株，浅蓝 2 株，灰格留空</title>
+<rect width="290" height="164" rx="12" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" fill="#163440">
+<text x="12" y="28" font-size="17">错位 ABA 单组</text>
+<text x="278" y="27" font-size="14" text-anchor="end" fill="#287369">E4 假设</text>
+<g text-anchor="middle" font-size="18">
+<g transform="translate(37 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(91 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(145 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(199 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(253 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(37 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(91 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(145 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(199 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(253 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+</g></g></svg>

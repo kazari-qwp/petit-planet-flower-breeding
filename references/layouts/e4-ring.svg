@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="218" viewBox="0 0 286 218" role="img">
+<title>E4 假设下的小菱环，白 2 株，浅蓝 2 株，灰格留空</title>
+<rect width="286" height="218" rx="12" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" fill="#163440">
+<text x="12" y="28" font-size="17">小菱环</text>
+<text x="274" y="27" font-size="14" text-anchor="end" fill="#287369">E4 假设</text>
+<g text-anchor="middle" font-size="18">
+<g transform="translate(89 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(143 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(197 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(89 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(143 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(197 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(89 179)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(143 179)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(197 179)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+</g></g></svg>

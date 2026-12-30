@@ -1,0 +1,16 @@
+AB ABAB/ABAB/#### 4 3 60000 1
+ABA ABA#/ABA#/#### 4 3 60000 1
+ABBA ABBA/ABBA/#### 4 3 60000 1
+chess AB/BA/## 4 6 60000 1
+split AAAA/BBBB/#### 4 3 60000 1
+one AB/## 6 6 60000 1
+pair AB#/### 6 4 60000 1
+X A#A#/#B##/A#A#/#### 3 3 60000 1
+offset A#/#B 6 6 60000 1
+dense AAA#/B#BB 6 3 60000 1
+square AB#/AB#/### 4 4 60000 1
+cross #A#/B#B/#A# 4 4 60000 1
+road ABAB/ABAB/####/BABA/BABA/#### 2 3 60000 1
+ABA-double ABA##/ABA##/##### 4 3 60000 1
+diagonal ABAB/AB## 6 3 60000 1
+cycle #A##/B#B#/#A##/#### 3 3 60000 1

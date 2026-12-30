@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="164" viewBox="0 0 452 164" role="img">
+<title>E4 假设下的AB 对齐双排，白 8 株，浅蓝 8 株，灰格留空</title>
+<rect width="452" height="164" rx="12" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" fill="#163440">
+<text x="12" y="28" font-size="17">AB 对齐双排</text>
+<text x="440" y="27" font-size="14" text-anchor="end" fill="#287369">E4 假设</text>
+<g text-anchor="middle" font-size="18">
+<g transform="translate(37 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(91 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(145 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(199 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(253 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(307 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(361 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(415 71)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(37 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(91 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(145 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(199 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(253 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(307 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+<g transform="translate(361 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="6">白</text></g>
+<g transform="translate(415 125)"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="6">浅蓝</text></g>
+</g></g></svg>

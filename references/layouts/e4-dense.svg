@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="240" viewBox="0 0 572 240" role="img">
+<title>E4 假设下的每四格留一空，白 18 株，浅蓝 18 株，灰格留空</title>
+<rect width="572" height="240" rx="12" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" fill="#163440">
+<text x="12" y="28" font-size="17">每四格留一空</text>
+<text x="560" y="27" font-size="14" text-anchor="end" fill="#287369">E4 假设</text>
+<g text-anchor="middle" font-size="15">
+<g transform="translate(33 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(79 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(125 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(171 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(217 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(263 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(309 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(355 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(401 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(447 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(493 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(539 67)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(33 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(79 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(125 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(171 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(217 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(263 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(309 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(355 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(401 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(447 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(493 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(539 113)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(33 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(79 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(125 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(171 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(217 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(263 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(309 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(355 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(401 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(447 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(493 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#ffffff" stroke="#d6dfdf"/><text y="5">白</text></g>
+<g transform="translate(539 159)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(33 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(79 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(125 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(171 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(217 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(263 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(309 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(355 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(401 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(447 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#edf1ee" stroke="#d6dfdf"/><circle r="3.5"/></g>
+<g transform="translate(493 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+<g transform="translate(539 205)"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#9de3f5" stroke="#d6dfdf"/><text y="5">浅蓝</text></g>
+</g></g></svg>
