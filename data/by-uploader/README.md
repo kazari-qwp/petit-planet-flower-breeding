@@ -11,8 +11,9 @@
 |[jiguancheng](jiguancheng/README.md)|8|66|21|45|
 |[kazari-qwp](kazari-qwp/README.md)|48|566|156|410|
 |[Ouyang-y](Ouyang-y/README.md)|9|248|89|159|
-|[temple-dian](temple-dian/README.md)|4|101|34|67|
-|[Uesugiun-del](Uesugiun-del/README.md)|1|5|1|4|
+|[temple-dian](temple-dian/README.md)|6|141|42|99|
+|[Uesugiun-del](Uesugiun-del/README.md)|2|13|3|10|
+|[Ycituss](Ycituss/README.md)|2|40|14|26|
 
 ## 统计口径
 

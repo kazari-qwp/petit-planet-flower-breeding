@@ -8,11 +8,13 @@
 
 - [#22](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/22) · 2026-12-26 · [ext-ouyang](22.json)　正文与附件均填 12 月 26 日，共 34 株。同账号的 #16 当日已收录 31 株。待确认是更正还是另一天的记录，紫罗兰浇水次数也待确认。
 
-## 12 月 30 日补充观测
+## 补充观测
 
-以下合计 38 株，已保存在[补充表](../supplementary.csv)。空值表示未知。
+可确定日期、尚未纳入逐田统计的记录合计 79 株，已保存在[补充表](../supplementary.csv)。空值表示未知。
 
-- [#41](41.md) 同一匿名账号 12 月 27 日的 8 株，好友浇水次数未知。
+- [#41 原填](41.md) 经 [#49](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/49) 确认好友浇水 1 次，8 株已转入[逐田库](../records/2026-12-27/ext-3qmwtg54.json)，从补充表移除。[#49 三份匿名表](49.md) 未确认结算跨度及浇水类型，另存，不进任何合计。
+- [#51](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/51) 与 [#53](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/53) 是同一预选账号两天的实际品质小计，好友浇水均为零。附件共 106 张图片，未提供逐配方新色与复制拆分。
+- [#55](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/55) 共 18 株，逐田表计 15 株，补充表另计小丽花 2 株与矮牵牛 1 株，保留 D 田零产出。
 - [#43](https://github.com/kazari-qwp/petit-planet-flower-breeding/issues/43) 18 株中 17 株已分田，另 1 株白色复制在两田交界。
 - [#48](48.md) 满浇阵列 26 株，另有非满浇 3 株。浅蓝有新色和复制两种可能，按原文保留合计，不将 7 株都当成新色。全岛品质白 10、蓝 7、紫 8、金 4。
 

@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-30",
+  "source": "ext-ycitus",
+  "plots": [
+    {
+      "id": "plot-1-ma",
+      "species": "ma",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-1-violet",
+      "species": "violet",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 N(2,5)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-1-rose",
+      "species": "rose",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 C(1,6)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-1-lily",
+      "species": "lily",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-1-daisy",
+      "species": "daisy",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 S(8,7)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-1-sunflower",
+      "species": "sunflower",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 O(10,5)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-2-sunflower",
+      "species": "sunflower",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 O(2,1)(1,16)；复制 H(2,3)(2,8)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-2-protea",
+      "species": "protea",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-2-amaryllis",
+      "species": "amaryllis",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 S(4,5)；同区块其他花种见相邻地块"
+        }
+      ]
+    },
+    {
+      "id": "plot-2-rose",
+      "species": "rose",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 C(4,2)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-2-lily",
+      "species": "lily",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "落点(行,列)：复制 V(7,14)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-3-protea",
+      "species": "protea",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 S(3,1)；同区块其他花种见相邻地块"
+        }
+      ]
+    },
+    {
+      "id": "plot-3-amaryllis",
+      "species": "amaryllis",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4-canna",
+      "species": "canna",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4-violet",
+      "species": "violet",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4-ice",
+      "species": "ice",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4-ma",
+      "species": "ma",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-4-bell",
+      "species": "bell",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-5-bell",
+      "species": "bell",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-5-canna",
+      "species": "canna",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-5-ice",
+      "species": "ice",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 3,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-6-agapanthus",
+      "species": "agapanthus",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    },
+    {
+      "id": "plot-6-rose",
+      "species": "rose",
+      "water": 0,
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 1,
+          "notes": "落点(行,列)：新色 C(6,8)；同区块其他花种见相邻地块"
+        },
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0
+        }
+      ]
+    }
+  ]
+}

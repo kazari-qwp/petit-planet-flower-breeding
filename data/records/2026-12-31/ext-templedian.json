@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-31",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "a",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 4,
+          "new_color": 3,
+          "notes": "嫣红×紫。新色嫣夜3（左2、底1），复制紫1（右）。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 0,
+          "notes": "粉×青区域：左青2、右青1。"
+        },
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "嫣红×紫区域：左嫣红1、紫1，按落点暂计复制，目标分组待核。"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 6,
+          "new_color": 1,
+          "notes": "鹅黄×嫣夜、嫣夜×嫣夜。新色星什1，雾绒0；复制嫣夜4、鹅黄1。"
+        }
+      ]
+    },
+    {
+      "id": "d-violet",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "嫣夜×嫣夜，左侧嫣夜1。"
+        }
+      ]
+    },
+    {
+      "id": "d-dahlia",
+      "species": "dahlia",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 1,
+          "new_color": 0,
+          "notes": "淡粉×奶黄，右侧奶黄1，按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "e-dahlia",
+      "species": "dahlia",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 3,
+          "new_color": 1,
+          "notes": "黄×橙。左侧淡粉1、黄1，右侧黄1。"
+        }
+      ]
+    },
+    {
+      "id": "e-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "橙×红，未见新增。"
+        }
+      ]
+    },
+    {
+      "id": "f-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 0,
+          "notes": "奶桃×紫、白×蓝白。白1、蓝白2（含田内1），按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "f-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "黄×黄，左右各黄1。"
+        }
+      ]
+    }
+  ]
+}

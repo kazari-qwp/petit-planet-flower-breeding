@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-27",
+  "source": "ext-3qmwtg54",
+  "plots": [
+    {
+      "id": "a-wrw",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WRW..WRW..WRW",
+          ".............",
+          ".............",
+          "RWR..WRW..WRW",
+          ".............",
+          ".............",
+          "WRW..WRW..WRW",
+          ".............",
+          ".............",
+          "WRW.......WRW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 4,
+          "new_color": 0,
+          "notes": "白复制 3 在 (1,10)、(5,6)、(8,2)；红复制 1 在 (4,10)。"
+        }
+      ]
+    },
+    {
+      "id": "a-wr-gap",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WR"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "没有新花。右边紧挨一格空泥地，不清楚是没种还是收走了一株。"
+        }
+      ]
+    },
+    {
+      "id": "a-wo",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WO...OW",
+          ".......",
+          ".......",
+          ".......",
+          ".......",
+          ".....OW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 0,
+          "notes": "橙复制 1 在 (2,2)。"
+        }
+      ]
+    },
+    {
+      "id": "a-hw",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "HW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "没有新花。"
+        }
+      ]
+    },
+    {
+      "id": "a-owo",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "OWO"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "没有新花。"
+        }
+      ]
+    },
+    {
+      "id": "b-wow",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WOW",
+          "...",
+          "...",
+          "OWO",
+          "...",
+          "...",
+          "OWO",
+          "...",
+          "...",
+          "WOW",
+          "...",
+          "...",
+          "WOW",
+          "...",
+          "...",
+          "OWO",
+          "...",
+          "...",
+          "WOW"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 1,
+          "notes": "橙复制 1 在 (6,2)；奶黄新色 1 在 (17,2)。"
+        }
+      ]
+    },
+    {
+      "id": "b-wo",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WO.",
+          "...",
+          "...",
+          "WO.",
+          "...",
+          "...",
+          "WO.",
+          "...",
+          "...",
+          "...",
+          "...",
+          "...",
+          "WO.",
+          "...",
+          "...",
+          "WO."
+        ]
+      ],
+      "results": [
+        {
+          "depth": 1,
+          "children": 1,
+          "new_color": 1,
+          "notes": "奶黄新色 1 在 (7,3)。"
+        }
+      ]
+    },
+    {
+      "id": "c-seven",
+      "species": "ice",
+      "water": 1,
+      "blocks": [
+        [
+          "WWW",
+          "WHW",
+          "W.W"
+        ]
+      ],
+      "results": [
+        {
+          "depth": 2,
+          "children": 0,
+          "new_color": 0,
+          "notes": "没有新花。"
+        }
+      ]
+    }
+  ]
+}

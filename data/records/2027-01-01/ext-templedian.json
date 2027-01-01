@@ -1,0 +1,90 @@
+{
+  "date": "2027-01-01",
+  "source": "ext-templedian",
+  "plots": [
+    {
+      "id": "a",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 2,
+          "new_color": 0,
+          "notes": "紫×嫣红：左侧嫣红2，按复制计。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 3,
+          "new_color": 1,
+          "notes": "紫×嫣红：左嫣红、嫣夜，右紫，暂计嫣夜新色1。"
+        },
+        {
+          "depth": 3,
+          "children": 1,
+          "new_color": 0,
+          "notes": "顶部嫣夜亲本区：顶端新增嫣夜1，暂计复制，未重复计入左右侧。"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "species": "violet",
+      "water": 4,
+      "results": [
+        {
+          "depth": 3,
+          "children": 2,
+          "new_color": 0,
+          "notes": "嫣夜、鹅黄亲本区：左侧嫣夜、鹅黄各1。"
+        }
+      ]
+    },
+    {
+      "id": "e-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 2,
+          "new_color": 0,
+          "notes": "橙×红，左橙、右红各1。"
+        }
+      ]
+    },
+    {
+      "id": "f-agapanthus",
+      "species": "agapanthus",
+      "water": 4,
+      "results": [
+        {
+          "depth": 2,
+          "children": 5,
+          "new_color": 2,
+          "notes": "奶桃×紫、白×蓝白。左紫、摇篮；右奶桃、紫、摇篮。新色摇篮2。"
+        }
+      ]
+    },
+    {
+      "id": "f-canna",
+      "species": "canna",
+      "water": 4,
+      "results": [
+        {
+          "depth": 1,
+          "children": 0,
+          "new_color": 0,
+          "notes": "下方黄美人蕉区未见子代。"
+        }
+      ]
+    }
+  ]
+}
