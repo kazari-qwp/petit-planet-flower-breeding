@@ -111,7 +111,7 @@
         <div id="colorCounts" class="color-counts" aria-label="按颜色统计"></div>
         <div class="shortcuts" aria-label="快捷键说明">
           <span><kbd>左键</kbd> <span id="drawingHint">标记亲本</span>，按住拖动连续绘制</span><span><kbd>右键</kbd> 点击或拖动擦除</span>
-          <span class="keys"><kbd>1</kbd> 新色&nbsp; <kbd>2</kbd> 复制&nbsp; <kbd>Q</kbd> 亲本复制1 → 亲本复制2 → 新色</span><span class="keys"><kbd>Ctrl</kbd> + 滚轮 缩放</span>
+          <span class="keys"><kbd>1</kbd> 新色&nbsp; <kbd>2</kbd> 复制&nbsp; <kbd>Q</kbd> 循环切换所有亲本复制色和新色</span><span class="keys"><kbd>Ctrl</kbd> + 滚轮 缩放</span>
         </div>
         <p id="drawingMessage" class="drawing-message" role="status"></p>
         <p id="wallHint" class="hint wall-hint">封闭围墙会在导出的网格外增加一圈 #，记录落点时行列坐标各加 1。</p>
@@ -725,13 +725,14 @@ window.addEventListener('keydown',e=>{
   if(byId('drawPanel').hidden)return;
   if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;
   const key=e.key.toLowerCase();if(!['1','2','q'].includes(key)||!selectedDepths().length)return;
-  e.preventDefault();if(drawMode!=='landing')setDrawMode('landing');
+  e.preventDefault();const entering=drawMode!=='landing';
+  if(entering)setDrawMode('landing');
   const kind=byId('markKind'),color=byId('markColor');
   if(key==='q'){
-    if(kind.value==='copy'&&color.selectedIndex===0&&color.options.length>1){
-      color.selectedIndex=1;
+    if(!entering&&color.selectedIndex>=0&&color.selectedIndex+1<color.options.length){
+      color.selectedIndex++;
     }else{
-      kind.value=kind.value==='new'?'copy':'new';
+      kind.value=entering||kind.value==='new'?'copy':'new';
       color.selectedIndex=-1;
     }
   }else kind.value=key==='1'?'new':'copy';
