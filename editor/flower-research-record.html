@@ -90,8 +90,8 @@
       <section class="card" id="drawPanel" hidden aria-labelledby="draw-heading">
         <h2 id="draw-heading">手动绘图</h2>
         <div class="toolbar">
-          <label class="field">行数<input id="rows" type="number" min="3" max="32" step="1" value="7"></label>
-          <label class="field">列数<input id="cols" type="number" min="3" max="32" step="1" value="7"></label>
+          <label class="field">行数<input id="rows" type="number" min="3" max="64" step="1" value="7"></label>
+          <label class="field">列数<input id="cols" type="number" min="3" max="64" step="1" value="7"></label>
           <label class="field boundary">外围地形<select id="boundary"><option value="open_grass">开放草地</option><option value="walled">封闭围墙</option></select></label>
           <button id="expand" type="button" title="保留原有布局，外围增加一圈空地">扩一圈</button><button id="undo" type="button" disabled>撤销</button><button id="clear" type="button">清空</button>
         </div>
@@ -111,7 +111,7 @@
         <div id="colorCounts" class="color-counts" aria-label="按颜色统计"></div>
         <div class="shortcuts" aria-label="快捷键说明">
           <span><kbd>左键</kbd> <span id="drawingHint">标记亲本</span>，按住拖动连续绘制</span><span><kbd>右键</kbd> 点击或拖动擦除</span>
-          <span class="keys"><kbd>1</kbd> 新色&nbsp; <kbd>2</kbd> 复制&nbsp; <kbd>Q</kbd> 切换子代类型</span><span class="keys"><kbd>Ctrl</kbd> + 滚轮 缩放</span>
+          <span class="keys"><kbd>1</kbd> 新色&nbsp; <kbd>2</kbd> 复制&nbsp; <kbd>Q</kbd> 循环切换所有亲本复制色和新色</span><span class="keys"><kbd>Ctrl</kbd> + 滚轮 缩放</span>
         </div>
         <p id="drawingMessage" class="drawing-message" role="status"></p>
         <p id="wallHint" class="hint wall-hint">封闭围墙会在导出的网格外增加一圈 #，记录落点时行列坐标各加 1。</p>
@@ -607,14 +607,14 @@ byId('resetDay').onclick=()=>{
   if(confirm('清空所有地块和图片并开始新的日记录？')){resetPhotos();activate([fresh()],0,localDate(),state.source,state.uid);}
 };
 function importDay(doc){
-  const fail=()=>{throw Error('请使用本工具的观测 JSON，每个地块最多一张 3–32 行列的网格。请检查账号、配方和数量。');};
+  const fail=()=>{throw Error('请使用本工具的观测 JSON，每个地块最多一张 3–64 行列的网格。请检查账号、配方和数量。');};
   if(!Array.isArray(doc.plots)||!doc.plots.length||typeof doc.source!=='string'||!normalizeSource(doc.source,doc.uid)||typeof doc.date!=='string')fail();
   const list=doc.plots.map(p=>{
     const family=Object.keys(researchSpecies).find(k=>researchSpecies[k].species===p.species);
     if(!family||!Array.isArray(p.results)||!p.results.length||typeof p.id!=='string'||!Number.isInteger(p.water))fail();
     const grid=p.blocks?.[0]??Array(7).fill('.......');
     if(p.blocks!==undefined&&(!Array.isArray(p.blocks)||p.blocks.length!==1||!Array.isArray(p.blocks[0])))fail();
-    if(grid.length<3||grid.length>32||grid.some(row=>typeof row!=='string'||row.length<3||row.length>32||row.length!==grid[0].length))fail();
+    if(grid.length<3||grid.length>64||grid.some(row=>typeof row!=='string'||row.length<3||row.length>64||row.length!==grid[0].length))fail();
     const d={...fresh(),family,plot:p.id,water:String(p.water),rows:grid.length,cols:grid[0].length};
     const colors=Object.fromEntries(Object.entries(researchSpecies[family].colors).map(([a,b])=>[b,a]));
     d.cells=[...grid.join('')].map(ch=>ch==='.'?null:ch==='#'?'#':colors[ch]??fail());
@@ -671,7 +671,7 @@ byId('family').addEventListener('change',event=>{
   state.family=next;state.cells=Array(state.rows*state.cols).fill(null);state.landings=Array(state.rows*state.cols).fill(null);state.selected=[0];state.results={};history=[];brush=families[next].recipes[0][0];renderAll();
 });
 for(const key of ['rows','cols'])byId(key).addEventListener('change',()=>{
-  const rows=Math.max(3,Math.min(32,Math.trunc(Number(byId('rows').value)||state.rows))),cols=Math.max(3,Math.min(32,Math.trunc(Number(byId('cols').value)||state.cols)));
+  const rows=Math.max(3,Math.min(64,Math.trunc(Number(byId('rows').value)||state.rows))),cols=Math.max(3,Math.min(64,Math.trunc(Number(byId('cols').value)||state.cols)));
   if(rows!==state.rows||cols!==state.cols){
     snapshot();const before=allLandingCounts(),oldRows=state.rows,oldCols=state.cols;
     const resize=values=>Array.from({length:rows*cols},(_,i)=>{const r=Math.floor(i/cols),c=i%cols;return r<oldRows&&c<oldCols?values[r*oldCols+c]:null;});
@@ -725,8 +725,17 @@ window.addEventListener('keydown',e=>{
   if(byId('drawPanel').hidden)return;
   if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest?.('input,select,textarea,[contenteditable=true]'))return;
   const key=e.key.toLowerCase();if(!['1','2','q'].includes(key)||!selectedDepths().length)return;
-  e.preventDefault();if(drawMode!=='landing')setDrawMode('landing');
-  byId('markKind').value=key==='q'?(byId('markKind').value==='new'?'copy':'new'):key==='1'?'new':'copy';
+  e.preventDefault();const entering=drawMode!=='landing';
+  if(entering)setDrawMode('landing');
+  const kind=byId('markKind'),color=byId('markColor');
+  if(key==='q'){
+    if(!entering&&color.selectedIndex>=0&&color.selectedIndex+1<color.options.length){
+      color.selectedIndex++;
+    }else{
+      kind.value=entering||kind.value==='new'?'copy':'new';
+      color.selectedIndex=-1;
+    }
+  }else kind.value=key==='1'?'new':'copy';
   markErase=false;byId('eraseLanding').setAttribute('aria-pressed','false');renderLandingControls();
 });
 function chosenBrush(erase){return drawMode==='parent'?(erase?'erase':brush):erase||markErase?null:{depth:Number(byId('markDepth').value),kind:byId('markKind').value,color:byId('markColor').value};}
